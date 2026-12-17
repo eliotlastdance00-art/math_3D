@@ -92,6 +92,17 @@ it('gives the same section whatever the order of the points', () => {
   expect(dot(one.section.normal, two.section.normal)).toBeCloseTo(-1, 9);
 });
 
+it('knows on which face each side lies', () => {
+  const faces = (list: readonly [Mark, Mark, Mark]) => {
+    const result = cut(cube, marks(cube, list));
+    if (!result.ok) throw new Error(result.reason);
+    return result.section.faces.map((on) => on.length).sort();
+  };
+  expect(faces([['C', 'D', 3], ['B', 'B₁', 3], ['A₁', 'D₁', 3]])).toEqual([1, 1, 1, 1, 1, 1]);
+  // Here one side is the whole edge B₁C₁, shared by two faces.
+  expect(faces([['B₁', 'C₁', 2], ['A', 'A₁', 3], ['D', 'D₁', 3]])).toEqual([1, 1, 1, 2]);
+});
+
 describe('edge points', () => {
   it('measures from the vertex you name', () => {
     const b = cube.labels.indexOf('B');

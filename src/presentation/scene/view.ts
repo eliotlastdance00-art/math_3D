@@ -1,7 +1,7 @@
 import { at } from '../../domain/at';
 import type { EdgePoint } from '../../domain/section';
 import type { Edge, Solid, SolidKind } from '../../domain/solids';
-import type { Vec3 } from '../../domain/vector';
+import { scale, type Vec3 } from '../../domain/vector';
 
 /** How the solid is turned, in radians. Matches a three.js Euler `[pitch, yaw, 0]`. */
 export interface View {
@@ -43,6 +43,26 @@ export function turn([x, y, z]: Vec3, { yaw, pitch }: View): Vec3 {
     y * Math.cos(pitch) - depth * Math.sin(pitch),
     y * Math.sin(pitch) + depth * Math.cos(pitch),
   ];
+}
+
+/** How squarely the fresh face must look at the viewer, from 0 (edge on) to 1. */
+const CUT_FACING = 0.45;
+
+/**
+ * The smallest turn after which the cut is clearly seen. `facing` is the direction
+ * the cut face of the piece that stays looks in: the plane's normal or its opposite.
+ */
+export function viewOfCut(normal: Vec3, view: View): { view: View; facing: Vec3 } {
+  const pitch = 0.5;
+  const options = [normal, scale(normal, -1)].flatMap((facing) =>
+    Array.from({ length: 63 }, (_, i) => {
+      const turned = (i - 31) / 10;
+      const next = { yaw: view.yaw + turned, pitch };
+      const missing = Math.max(0, CUT_FACING - turn(facing, next)[2]);
+      return { view: next, facing, cost: Math.abs(turned) + missing * 100 };
+    }),
+  );
+  return options.reduce((best, option) => (option.cost < best.cost ? option : best));
 }
 
 /** Pixels per centimetre: the solid fits whichever way it is turned. */

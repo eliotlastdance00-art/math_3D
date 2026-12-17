@@ -1,4 +1,5 @@
-import { lazy, Suspense, useRef, type KeyboardEvent, type PointerEvent } from 'react';
+import { lazy, Suspense, useRef, type KeyboardEvent, type PointerEvent, type RefObject } from 'react';
+import type { Pieces } from '../../application/cutting';
 import {
   hopPoint,
   replacePoint,
@@ -25,7 +26,7 @@ const REACH = 30;
 /** Pixels of turning for one press of an arrow key. */
 const KEY_TURN = 16;
 
-interface Props {
+interface ControlsProps {
   solid: Solid;
   points: Points;
   view: View;
@@ -33,16 +34,23 @@ interface Props {
   onView: (view: View) => void;
 }
 
-export function CutStage(props: Props) {
+interface Props extends ControlsProps {
+  ref: RefObject<HTMLDivElement | null>;
+  pieces: Pieces | null;
+  gap: number;
+}
+
+export function CutStage({ ref, pieces, gap, ...controls }: Props) {
   const { m } = useI18n();
-  const [ref, size] = useSize<HTMLDivElement>();
+  const { solid, view } = controls;
+  const size = useSize(ref);
   return (
     <div className="canvas" ref={ref}>
       {size && (
         <ErrorBoundary fallback={<p className="stage-note">{m.noScene}</p>}>
           <Suspense fallback={<p className="stage-note">{m.sceneLoading}</p>}>
-            <SolidScene solid={props.solid} view={props.view} scale={scaleFor(props.solid, size)} />
-            <Controls {...props} size={size} />
+            <SolidScene solid={solid} pieces={pieces} gap={gap} view={view} scale={scaleFor(solid, size)} />
+            <Controls {...controls} size={size} />
           </Suspense>
         </ErrorBoundary>
       )}
@@ -59,7 +67,7 @@ interface Drag {
 }
 
 /** An SVG layer over the drawing: it catches the pointer and holds the three points. */
-function Controls({ solid, points, view, onPoints, onView, size }: Props & { size: Size }) {
+function Controls({ solid, points, view, onPoints, onView, size }: ControlsProps & { size: Size }) {
   const { m, n } = useI18n();
   const drag = useRef<Drag | null>(null);
   const scale = scaleFor(solid, size);

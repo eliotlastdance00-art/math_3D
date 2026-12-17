@@ -3,7 +3,7 @@ import { startPoints } from '../../application/points';
 import { DEFAULT_SPECS, KINDS } from '../../application/solids';
 import { pointAt } from '../../domain/section';
 import { buildSolid } from '../../domain/solids';
-import { isEdgeVisible, nearestEdgePoints, scaleFor, startView, toScreen, turn, turnBy } from './view';
+import { isEdgeVisible, nearestEdgePoints, scaleFor, startView, toScreen, turn, turnBy, viewOfCut } from './view';
 
 const size = { width: 700, height: 500 };
 
@@ -30,6 +30,17 @@ it.each([
   const solid = buildSolid(DEFAULT_SPECS[kind]);
   const seen = solid.edges.filter((edge) => isEdgeVisible(solid, edge, startView(kind)));
   expect([seen.length, solid.edges.length - seen.length]).toEqual([visible, hidden]);
+});
+
+it('turns every possible cut towards the viewer', () => {
+  for (let up = -1; up <= 1; up += 0.1) {
+    for (let around = 0; around < 6.3; around += 0.2) {
+      const flat = Math.sqrt(Math.max(0, 1 - up * up));
+      const normal = [flat * Math.cos(around), up, flat * Math.sin(around)] as const;
+      const { view, facing } = viewOfCut(normal, { yaw: -0.5, pitch: 0.48 });
+      expect(turn(facing, view)[2]).toBeGreaterThan(0.4);
+    }
+  }
 });
 
 describe.each(KINDS)('%s', (kind) => {

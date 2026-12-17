@@ -8,8 +8,22 @@ import { tk } from './locales/tk';
 export interface Messages {
   pageTitle: string;
   heading: string;
-  intro: string;
-  cutSoon: string;
+  ask: string;
+  how: string;
+  /** With 3, 4, 5 and 6 sides. */
+  polygons: readonly [string, string, string, string];
+  yes: (polygon: string) => string;
+  no: (polygon: string) => string;
+  /** After a point moved: the guess no longer applies. */
+  now: (polygon: string) => string;
+  /** Always true: a plane leaves at most one side on a face. Do not write "sides = faces cut". */
+  why: (faces: number, sides: number) => string;
+  shapeCaption: string;
+  shapeLabel: (polygon: string, lengths: string) => string;
+  area: (sign: '=' | '≈', value: string) => string;
+  join: string;
+  separate: string;
+  retry: string;
   tip: string;
   sceneLoading: string;
   noScene: string;

@@ -24,6 +24,8 @@ export interface Section {
   flat: readonly { x: number; y: number }[];
   /** `sides[i]` joins corner `i` to the next one. */
   sides: readonly number[];
+  /** The solid's faces each side lies on: one, or two when the side is a whole edge. */
+  faces: readonly (readonly number[])[];
   area: number;
 }
 
@@ -76,30 +78,40 @@ export function cut(solid: Solid, points: readonly [EdgePoint, EdgePoint, EdgePo
   return { ok: true, section: measure(normal, origin, corners(solid, normal, origin)) };
 }
 
+/** A corner of the section and the solid's faces that meet there. */
+interface Corner {
+  point: Vec3;
+  faces: readonly number[];
+}
+
 /** Where the plane meets the edges. A vertex on the plane counts once, not once per edge. */
-function corners(solid: Solid, normal: Vec3, origin: Vec3): Vec3[] {
+function corners(solid: Solid, normal: Vec3, origin: Vec3): Corner[] {
   const tolerance = toleranceOf(solid);
   const heights = solid.vertices.map((v) => dot(normal, sub(v, origin)));
-  const touched = solid.vertices.filter((_, i) => Math.abs(at(heights, i)) <= tolerance);
-  const crossed = solid.edges.flatMap(({ a, b }) => {
+  const touched = solid.vertices.flatMap((point, i) => {
+    if (Math.abs(at(heights, i)) > tolerance) return [];
+    return [{ point, faces: solid.faces.flatMap((face, f) => (face.includes(i) ? [f] : [])) }];
+  });
+  const crossed = solid.edges.flatMap(({ a, b, faces }) => {
     const [from, to] = [at(heights, a), at(heights, b)];
     const apart = Math.abs(from) > tolerance && Math.abs(to) > tolerance && from * to < 0;
     if (!apart) return [];
     const start = at(solid.vertices, a);
-    return [add(start, sub(at(solid.vertices, b), start), from / (from - to))];
+    const point = add(start, sub(at(solid.vertices, b), start), from / (from - to));
+    return [{ point, faces }];
   });
   return [...touched, ...crossed];
 }
 
-function measure(normal: Vec3, origin: Vec3, found: readonly Vec3[]): Section {
-  const centre = mean(found);
-  const right = unit(sub(at(found, 0), centre));
+function measure(normal: Vec3, origin: Vec3, found: readonly Corner[]): Section {
+  const centre = mean(found.map(({ point }) => point));
+  const right = unit(sub(at(found, 0).point, centre));
   const up = cross(normal, right);
   const placed = found
-    .map((point) => {
+    .map(({ point, faces }) => {
       const x = dot(sub(point, centre), right);
       const y = dot(sub(point, centre), up);
-      return { point, x, y, angle: Math.atan2(y, x) };
+      return { point, faces, x, y, angle: Math.atan2(y, x) };
     })
     .sort((p, q) => p.angle - q.angle);
 
@@ -110,6 +122,7 @@ function measure(normal: Vec3, origin: Vec3, found: readonly Vec3[]): Section {
     polygon: placed.map((p) => p.point),
     flat: placed.map(({ x, y }) => ({ x, y })),
     sides: placed.map((p, i) => Math.hypot(next(i).x - p.x, next(i).y - p.y)),
+    faces: placed.map((p, i) => p.faces.filter((face) => next(i).faces.includes(face))),
     area: placed.reduce((sum, p, i) => sum + p.x * next(i).y - next(i).x * p.y, 0) / 2,
   };
 }
