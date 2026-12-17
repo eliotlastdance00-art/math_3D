@@ -22,6 +22,8 @@ test('a wrong guess says what came out', async ({ page }) => {
   await open(page);
   await button(page, 'üçburçluk').click();
   await expect(result(page)).toHaveText('Ýok, altyburçluk çykdy');
+  // It also says that the button was a guess, and what really decides the shape.
+  await expect(page.getByText('Seniň çaklamaň: üçburçluk. Kesigiň şeklini üýtgetmek üçin P, Q, R')).toBeVisible();
 });
 
 test('the pieces join, leaving the line of the cut, and part again', async ({ page }) => {
@@ -54,14 +56,14 @@ test('a point moved after the cut changes the answer, not the guess', async ({ p
   await expect(point(page, 'Q')).toBeFocused();
 });
 
-test('trying again asks the question; focus follows both ways', async ({ page }) => {
+test('a new task asks the question again; focus follows both ways', async ({ page }) => {
   await open(page);
   await button(page, 'altyburçluk').focus();
   await page.keyboard.press('Enter');
   await expect(result(page)).toHaveText(/^Dogry/);
   await expect(result(page)).toBeFocused();
   await page.keyboard.press('Tab');
-  await expect(button(page, 'Ýene synap gör')).toBeFocused();
+  await expect(button(page, 'Täze ýumuş')).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(result(page)).toHaveText('Kesik näçeburçluk bolar?');
   await expect(result(page)).toBeFocused();

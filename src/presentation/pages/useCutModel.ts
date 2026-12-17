@@ -1,8 +1,9 @@
 import { useMemo, useRef, useState } from 'react';
 import { cutPieces } from '../../application/cutting';
-import { startPoints, type Points } from '../../application/points';
+import { carryPoints, startPoints, type Points } from '../../application/points';
 import { DEFAULT_SPECS } from '../../application/solids';
-import { buildSolid, type Solid, type SolidKind } from '../../domain/solids';
+import { newTask } from '../../application/task';
+import { buildSolid, type Solid, type SolidKind, type SolidSpec } from '../../domain/solids';
 import type { Vec3 } from '../../domain/vector';
 import type { Outcome } from '../organisms/CutPanel';
 import { startView, viewOfCut, type View } from '../scene/view';
@@ -16,7 +17,7 @@ const PARTING_FROM = 0.35;
 
 interface Cutting {
   guess: number;
-  /** A point moved after the guess, so right or wrong no longer applies. */
+  /** A point or a size changed after the guess, so right or wrong no longer applies. */
   moved: boolean;
   facing: Vec3;
   apart: boolean;
@@ -32,9 +33,17 @@ interface Model {
   gap: number;
 }
 
+const uncut = (solid: Solid, points: Points): Model => ({
+  solid,
+  points,
+  view: startView(solid.spec.kind),
+  cutting: null,
+  gap: 0,
+});
+
 function fresh(kind: SolidKind): Model {
   const solid = buildSolid(DEFAULT_SPECS[kind]);
-  return { solid, points: startPoints(solid), view: startView(kind), cutting: null, gap: 0 };
+  return uncut(solid, startPoints(solid));
 }
 
 const ease = (t: number) => t * t * (3 - 2 * t);
@@ -46,9 +55,20 @@ const isSame = (a: Points, b: Points) =>
 function withPoints(old: Model, points: Points): Model {
   // While a point is held still, the pointer keeps sending the same place.
   if (isSame(old.points, points)) return old;
-  if (!old.cutting) return { ...old, points };
-  const { facing } = cutPieces(old.solid, points, old.cutting.facing);
-  return { ...old, points, cutting: { ...old.cutting, facing, moved: true } };
+  return recut({ ...old, points });
+}
+
+function withSpec(old: Model, spec: SolidSpec): Model {
+  const solid = buildSolid(spec);
+  return recut({ ...old, solid, points: carryPoints(old.solid, solid, old.points) });
+}
+
+/** After a change the plane lies elsewhere, so the old guess is no longer judged. */
+function recut(model: Model): Model {
+  const { solid, points, cutting } = model;
+  if (!cutting) return model;
+  const { facing } = cutPieces(solid, points, cutting.facing);
+  return { ...model, cutting: { ...cutting, facing, moved: true } };
 }
 
 export function useCutModel() {
@@ -100,9 +120,9 @@ export function useCutModel() {
     });
   };
 
-  const retry = () => {
+  const nextTask = () => {
     stop();
-    setModel((old) => ({ ...old, cutting: null, gap: 0 }));
+    setModel(uncut(solid, newTask(solid, Math.random)));
   };
 
   return {
@@ -114,7 +134,8 @@ export function useCutModel() {
     start,
     guess,
     setApart,
-    retry,
+    nextTask,
+    resize: (spec: SolidSpec) => setModel((old) => withSpec(old, spec)),
     movePoints: (next: Points) => setModel((old) => withPoints(old, next)),
     turnTo: (next: View) => {
       isTurnedByHand.current = true;

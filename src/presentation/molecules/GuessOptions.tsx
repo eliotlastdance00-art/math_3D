@@ -4,13 +4,15 @@ interface Option {
 }
 
 interface Props {
+  label: string;
   options: readonly Option[];
   onGuess: (sides: number) => void;
 }
 
-export function GuessOptions({ options, onGuess }: Props) {
+export function GuessOptions({ label, options, onGuess }: Props) {
   return (
-    <div className="guesses">
+    <div className="guesses" role="group" aria-labelledby="guess-label">
+      <p id="guess-label">{label}</p>
       {options.map(({ sides, name }) => (
         <button key={sides} type="button" onClick={() => onGuess(sides)}>
           <svg viewBox="-14 -14 28 28" aria-hidden>

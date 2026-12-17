@@ -10,7 +10,7 @@ import { trueShape } from '../scene/trueShape';
 export interface Outcome extends Pieces {
   /** The number of sides the person chose. */
   guess: number;
-  /** A point moved after the guess, so right or wrong no longer applies. */
+  /** A point or a size changed after the guess, so right or wrong no longer applies. */
   moved: boolean;
   apart: boolean;
 }
@@ -20,11 +20,11 @@ interface Props {
   result: Outcome | null;
   onGuess: (sides: number) => void;
   onApart: (apart: boolean) => void;
-  onRetry: () => void;
+  onNewTask: () => void;
 }
 
 /** The question before the cut, the answer after it. */
-export function CutPanel({ kind, result, onGuess, onApart, onRetry }: Props) {
+export function CutPanel({ kind, result, onGuess, onApart, onNewTask }: Props) {
   const { m } = useI18n();
   const heading = useRef<HTMLHeadingElement>(null);
   const isPressed = useRef(false);
@@ -48,14 +48,17 @@ export function CutPanel({ kind, result, onGuess, onApart, onRetry }: Props) {
         {result ? verdict(result) : m.ask}
       </h2>
       {result ? (
-        <Answer kind={kind} result={result} name={nameOf(result.section.sides.length)} />
+        <>
+          {isWrong(result) && <p className="soft">{m.wrongGuess(nameOf(result.guess))}</p>}
+          <Answer kind={kind} result={result} name={nameOf(result.section.sides.length)} />
+        </>
       ) : (
         <p>{m.how}</p>
       )}
       {result ? (
         <div className="actions">
-          <button type="button" className="main" onClick={() => press(onRetry)}>
-            {m.retry}
+          <button type="button" className="main" onClick={() => press(onNewTask)}>
+            {m.newTask}
           </button>
           <button type="button" onClick={() => onApart(!result.apart)}>
             {result.apart ? m.join : m.separate}
@@ -63,6 +66,7 @@ export function CutPanel({ kind, result, onGuess, onApart, onRetry }: Props) {
         </div>
       ) : (
         <GuessOptions
+          label={m.guessGroup}
           options={sideOptions(kind).map((sides) => ({ sides, name: nameOf(sides) }))}
           onGuess={(sides) => press(() => onGuess(sides))}
         />
@@ -70,12 +74,14 @@ export function CutPanel({ kind, result, onGuess, onApart, onRetry }: Props) {
     </section>
   );
 
-  function verdict({ guess, moved, section }: Outcome): string {
-    const sides = section.sides.length;
-    if (moved) return m.now(nameOf(sides));
-    return guess === sides ? m.yes(nameOf(sides)) : m.no(nameOf(sides));
+  function verdict(outcome: Outcome): string {
+    const sides = outcome.section.sides.length;
+    if (outcome.moved) return m.now(nameOf(sides));
+    return isWrong(outcome) ? m.no(nameOf(sides)) : m.yes(nameOf(sides));
   }
 }
+
+const isWrong = ({ guess, moved, section }: Outcome) => !moved && guess !== section.sides.length;
 
 function Answer({ kind, result, name }: { kind: SolidKind; result: Outcome; name: string }) {
   const { m, n } = useI18n();

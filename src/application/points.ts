@@ -35,6 +35,17 @@ export function startPoints(solid: Solid): Points {
   return [middle(p), middle(q), middle(r)];
 }
 
+/** The same points after the sizes changed: as far along their edges as before. */
+export function carryPoints(from: Solid, to: Solid, points: Points): Points {
+  // Solids of one kind have the same edges in the same order.
+  const carry = ({ edge, distance }: EdgePoint): EdgePoint => {
+    const { length } = at(to.edges, edge);
+    return { edge, distance: snapDistance(length, (distance / at(from.edges, edge).length) * length) };
+  };
+  const [p, q, r] = points;
+  return [carry(p), carry(q), carry(r)];
+}
+
 /** The new points, or `null` when they would give no section. */
 export function replacePoint(
   solid: Solid,
