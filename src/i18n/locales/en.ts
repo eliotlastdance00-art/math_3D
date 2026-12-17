@@ -6,6 +6,7 @@ export const en: Messages = {
   intro: 'Cut a cube, a prism or a pyramid with a plane and see the shape of the cross-section.',
   cutSoon: 'Cutting comes in the next step.',
   tip: 'Rotate the solid. Slide points P, Q and R along the edges.',
+  sceneLoading: 'The 3D scene is loading…',
   noScene: 'The 3D scene did not open. Reload the page or try another browser.',
   solidGroup: 'Solid',
   solids: { cube: 'Cube', cuboid: 'Cuboid', prism: 'Prism', pyramid: 'Pyramid', tetrahedron: 'Tetrahedron' },

@@ -54,11 +54,7 @@ button {
   position: absolute !important;
   inset: 0;
 }
-.canvas img {
-  width: min(60%, 320px);
-  margin: auto;
-}
-.no-scene {
+.stage-note {
   display: grid;
   place-content: center;
   padding: 24px;
@@ -79,6 +75,9 @@ button {
 }
 .controls:active {
   cursor: grabbing;
+}
+.controls:focus:not(:focus-visible) {
+  outline: none;
 }
 .controls:focus-visible {
   outline-offset: -4px;

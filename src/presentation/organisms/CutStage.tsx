@@ -39,8 +39,8 @@ export function CutStage(props: Props) {
   return (
     <div className="canvas" ref={ref}>
       {size && (
-        <ErrorBoundary fallback={<p className="no-scene">{m.noScene}</p>}>
-          <Suspense fallback={<img src={`${import.meta.env.BASE_URL}mark.svg`} alt="" />}>
+        <ErrorBoundary fallback={<p className="stage-note">{m.noScene}</p>}>
+          <Suspense fallback={<p className="stage-note">{m.sceneLoading}</p>}>
             <SolidScene solid={props.solid} view={props.view} scale={scaleFor(props.solid, size)} />
             <Controls {...props} size={size} />
           </Suspense>

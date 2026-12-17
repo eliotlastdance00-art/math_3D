@@ -11,6 +11,7 @@ export interface Messages {
   intro: string;
   cutSoon: string;
   tip: string;
+  sceneLoading: string;
   noScene: string;
   solidGroup: string;
   solids: Record<SolidKind, string>;

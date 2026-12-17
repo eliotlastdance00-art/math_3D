@@ -152,6 +152,20 @@ test('says so when the browser has no WebGL', async ({ page }) => {
   await expect(page.getByText('Трёхмерная сцена не открылась')).toBeVisible();
 });
 
+test('tells a person on a slow network that the scene is loading', async ({ page }) => {
+  let release = () => {};
+  const held = new Promise<void>((resolve) => (release = resolve));
+  await page.route(/SolidScene.*\.js/, async (route) => {
+    await held;
+    await route.continue();
+  });
+  await page.goto('/');
+  await expect(page.getByText('3D sahna ýüklenýär')).toBeVisible();
+  release();
+  await expect(point(page, 'P')).toBeVisible();
+  await expect(page.getByText('3D sahna ýüklenýär')).toBeHidden();
+});
+
 test('says so when the 3D code does not load; the text is there before it', async ({ page }) => {
   await page.route(/SolidScene.*\.js/, (route) => route.abort());
   await page.goto('/');
