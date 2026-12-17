@@ -1,5 +1,4 @@
-import { useEffect, useRef, useState, type RefObject } from 'react';
-import { flushSync } from 'react-dom';
+import { useRef, useState } from 'react';
 import type { Points } from '../../application/points';
 import type { Solid } from '../../domain/solids';
 import { useI18n } from '../../i18n/I18nProvider';
@@ -8,78 +7,54 @@ import { AnswerSheet } from '../worksheet/AnswerSheet';
 import { savePicture } from '../worksheet/savePicture';
 import { TaskSheet } from '../worksheet/TaskSheet';
 
-type Kind = 'task' | 'answer';
-const FILE_NAMES: Record<Kind, string> = { task: 'kesik-yumus.png', answer: 'kesik-jogap.png' };
-
 interface Props {
   solid: Solid;
   points: Points;
   view: View;
 }
 
-/** The task on the screen as a sheet of paper, and its answer as another one. */
+/**
+ * The task on the screen as a sheet of paper. Its answer takes the same place when
+ * asked for, so the sheet in view is always the one that is printed or saved.
+ */
 export function Worksheets(props: Props) {
   const { m } = useI18n();
-  const task = useRef<SVGSVGElement>(null);
-  const answer = useRef<SVGSVGElement>(null);
-  const [isOpen, setOpen] = useState(false);
+  const sheet = useRef<SVGSVGElement>(null);
+  const [isAnswer, setAnswer] = useState(false);
   const [hasFailed, setFailed] = useState(false);
-  /** The browser's own print command prints the task. */
-  const [printed, setPrinted] = useState<Kind>('task');
 
-  useEffect(() => {
-    const reset = () => setPrinted('task');
-    window.addEventListener('afterprint', reset);
-    return () => window.removeEventListener('afterprint', reset);
-  }, []);
-
-  const print = (kind: Kind) => {
-    // The page must change before the browser takes its picture of it.
-    flushSync(() => setPrinted(kind));
-    window.print();
-  };
-  const save = async (kind: Kind, sheet: RefObject<SVGSVGElement | null>) => {
+  const save = async () => {
     if (!sheet.current) return;
     setFailed(false);
     try {
-      await savePicture(sheet.current, FILE_NAMES[kind]);
+      await savePicture(sheet.current, isAnswer ? 'kesik-jogap.png' : 'kesik-yumus.png');
     } catch {
       setFailed(true);
     }
   };
-  const buttons = (kind: Kind, sheet: RefObject<SVGSVGElement | null>) => (
-    <div className="actions">
-      <button type="button" className="main" onClick={() => print(kind)}>
-        {kind === 'task' ? m.sheet.print : m.sheet.printAnswer}
-      </button>
-      <button type="button" onClick={() => void save(kind, sheet)}>
-        {kind === 'task' ? m.sheet.save : m.sheet.saveAnswer}
-      </button>
-    </div>
-  );
 
+  const Shown = isAnswer ? AnswerSheet : TaskSheet;
   return (
-    <section className="worksheets" id="worksheet" data-printed={printed}>
+    <section className="worksheets" id="worksheet">
       <div className="about">
         <h2>{m.sheet.heading}</h2>
         <p>{m.sheet.about}</p>
-        {buttons('task', task)}
+        <div className="actions">
+          <button type="button" className="main" onClick={() => window.print()}>
+            {isAnswer ? m.sheet.printAnswer : m.sheet.print}
+          </button>
+          <button type="button" onClick={() => void save()}>
+            {isAnswer ? m.sheet.saveAnswer : m.sheet.save}
+          </button>
+        </div>
+        <button type="button" className="turn" onClick={() => setAnswer(!isAnswer)}>
+          {isAnswer ? m.sheet.showTask : m.sheet.showAnswer}
+        </button>
         {hasFailed && <p role="alert">{m.sheet.failed}</p>}
       </div>
-      <div className="paper" data-sheet="task">
-        <TaskSheet ref={task} {...props} />
+      <div className="paper" data-sheet={isAnswer ? 'answer' : 'task'}>
+        <Shown ref={sheet} {...props} />
       </div>
-      <details onToggle={(event) => setOpen(event.currentTarget.open)}>
-        <summary>{m.sheet.showAnswer}</summary>
-        {isOpen && (
-          <>
-            {buttons('answer', answer)}
-            <div className="paper" data-sheet="answer">
-              <AnswerSheet ref={answer} {...props} />
-            </div>
-          </>
-        )}
-      </details>
     </section>
   );
 }

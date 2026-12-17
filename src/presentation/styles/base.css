@@ -226,35 +226,38 @@ button {
 /* On a touch screen the hover colour would stay after a tap. */
 @media (hover: hover) {
   .panel button:hover,
-  .worksheets button:hover {
+  .worksheets .actions button:hover {
     background: var(--ink);
     color: var(--ground);
+  }
+  .panel .guesses button:hover {
+    border-color: var(--ink);
+    background: none;
+    color: inherit;
   }
 }
 .guesses {
   display: grid;
   /* Wide enough for the longest name, the Russian "четырёхугольник". */
-  grid-template-columns: repeat(auto-fit, minmax(min(196px, 100%), 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(min(156px, 100%), 1fr));
+  gap: 12px;
 }
 .guesses p {
   grid-column: 1 / -1;
   font-weight: 600;
 }
-.guesses button {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 12px;
-  text-align: left;
+.panel .guesses button {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 18px 8px 14px;
+  border-color: var(--line);
+  border-radius: 14px;
+  font-size: 15px;
 }
 .guesses svg {
-  flex: none;
-  width: 28px;
-  fill: none;
-  stroke: currentcolor;
-  stroke-width: 2.5;
-  stroke-linejoin: round;
+  width: 52px;
+  fill: var(--solid-high);
 }
 .guesses span {
   text-transform: capitalize;
@@ -331,39 +334,42 @@ figcaption strong {
 }
 
 .worksheets {
+  /* Its own ground, the same in both themes: the buttons inside follow it. */
+  --ground: var(--solid-low);
+  --ink: #ffffff;
   display: grid;
-  grid-template-columns: 1fr 1.45fr;
+  grid-template-columns: 1fr 1.3fr;
   align-items: center;
-  gap: 32px clamp(24px, 4vw, 56px);
-  padding: clamp(32px, 5vw, 72px) clamp(16px, 4vw, 56px);
-  background: var(--field);
+  gap: clamp(28px, 5vw, 72px);
+  /* The content is never wider than 1120 px. */
+  padding: clamp(36px, 5vw, 72px) max(20px, 5vw, (100% - 1120px) / 2);
+  background: var(--ground);
+  color: var(--ink);
+}
+.worksheets :focus-visible {
+  outline-color: var(--ink);
 }
 .worksheets .about {
   display: grid;
-  gap: 14px;
+  gap: 16px;
 }
 .worksheets h2 {
-  font-size: clamp(26px, 2.6vw, 36px);
-  line-height: 1.1;
+  font-size: clamp(28px, 3.2vw, 42px);
+  line-height: 1.08;
+}
+.worksheets .turn {
+  width: fit-content;
+  padding: 10px 0;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.paper {
+  box-shadow: 14px 14px 0 rgb(0 0 0 / 0.22);
 }
 .paper svg {
   display: block;
   width: 100%;
-}
-.worksheets details {
-  grid-column: 1 / -1;
-}
-.worksheets summary {
-  width: fit-content;
-  padding: 10px 0;
-  font-weight: 600;
-  cursor: pointer;
-}
-.worksheets details .actions {
-  padding: 8px 0 20px;
-}
-.worksheets details .paper {
-  max-width: 800px;
 }
 
 @media print {
@@ -375,11 +381,7 @@ figcaption strong {
     color-scheme: light;
   }
   .home,
-  .worksheets .about,
-  .worksheets summary,
-  .worksheets .actions,
-  .worksheets[data-printed='task'] details,
-  .worksheets[data-printed='answer'] [data-sheet='task'] {
+  .worksheets .about {
     display: none;
   }
   .worksheets {
@@ -387,8 +389,8 @@ figcaption strong {
     padding: 0;
     background: none;
   }
-  .worksheets details .paper {
-    max-width: none;
+  .paper {
+    box-shadow: none;
   }
 }
 

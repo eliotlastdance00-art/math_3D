@@ -62,6 +62,7 @@ export const en: Messages = {
     find: '2. Find the area of the section.',
     result: (polygon) => `The section is a ${polygon}.`,
     showAnswer: 'Show the answer',
+    showTask: 'Show the task',
     print: 'Print the task',
     save: 'Save the task as a picture',
     printAnswer: 'Print the answer',

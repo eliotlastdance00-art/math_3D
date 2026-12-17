@@ -5,7 +5,7 @@ import { open, point } from './stage';
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
 const task = (page: Page) => page.locator('[data-sheet="task"] svg');
 const answer = (page: Page) => page.locator('[data-sheet="answer"] svg');
-const showAnswer = (page: Page) => page.getByText('Jogaby görkez').click();
+const showAnswer = (page: Page) => button(page, 'Jogaby görkez').click();
 
 test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: 'light' });
@@ -24,34 +24,40 @@ test('the sheet says everything needed to solve the task', async ({ page }) => {
 test('the answer is closed until it is asked for', async ({ page }) => {
   await open(page);
   await expect(answer(page)).toHaveCount(0);
+  await button(page, 'Jogaby görkez').scrollIntoViewIfNeeded();
+  const before = await page.locator('.paper').boundingBox();
   await showAnswer(page);
   await expect(answer(page)).toHaveAccessibleName(/Kesik: altyburçluk\. Meýdany ≈ 46,8 sm²$/);
+  // In the place of the task: the page neither grows nor jumps.
+  await expect(task(page)).toHaveCount(0);
+  expect(await page.locator('.paper').boundingBox()).toEqual(before);
+  await button(page, 'Ýumşy görkez').click();
+  await expect(task(page)).toBeVisible();
+  await expect(answer(page)).toHaveCount(0);
 });
 
-test('prints the sheet alone: the task by default, the answer on its own button', async ({ page }) => {
+test('prints the sheet in view and nothing else', async ({ page }) => {
   await page.addInitScript(() => {
-    window.print = () => undefined;
+    Object.assign(window, { asked: 0, print: () => (window as unknown as { asked: number }).asked++ });
   });
   await open(page);
-  await showAnswer(page);
   const onPaper = async () => {
     await page.emulateMedia({ media: 'print' });
     const seen = {
       task: await task(page).isVisible(),
       answer: await answer(page).isVisible(),
       site: await page.locator('.home').isVisible(),
-      buttons: await page.locator('.worksheets button:visible').count(),
+      buttons: await page.locator('button:visible').count(),
     };
     await page.emulateMedia({ media: 'screen' });
     return seen;
   };
-  const onlyTask = { task: true, answer: false, site: false, buttons: 0 };
-  expect(await onPaper()).toEqual(onlyTask);
+  await button(page, 'Ýumşy çap et').click();
+  expect(await onPaper()).toEqual({ task: true, answer: false, site: false, buttons: 0 });
+  await showAnswer(page);
   await button(page, 'Jogaby çap et').click();
-  expect(await onPaper()).toEqual({ ...onlyTask, task: false, answer: true });
-  await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
-  await expect(page.locator('.worksheets')).toHaveAttribute('data-printed', 'task');
-  expect(await onPaper()).toEqual(onlyTask);
+  expect(await onPaper()).toEqual({ task: false, answer: true, site: false, buttons: 0 });
+  expect(await page.evaluate(() => (window as unknown as { asked: number }).asked)).toBe(2);
 });
 
 test('takes one A4 page, in the dark theme too', async ({ page }) => {
@@ -97,11 +103,11 @@ test.describe('on a screen as sharp as the picture', () => {
       };
     });
     await open(page);
-    await showAnswer(page);
     for (const [name, file] of [
       ['Ýumşy surat edip al', 'kesik-yumus.png'],
       ['Jogaby surat edip al', 'kesik-jogap.png'],
     ] as const) {
+      if (file === 'kesik-jogap.png') await showAnswer(page);
       const [download] = await Promise.all([page.waitForEvent('download'), button(page, name).click()]);
       expect(download.suggestedFilename()).toBe(file);
       const png = readFileSync(await download.path());
@@ -172,12 +178,12 @@ test('says so when the picture cannot be made', async ({ page }) => {
 
 test('nothing sticks out of the sheet or covers anything, in any language', async ({ page }) => {
   await open(page);
-  await showAnswer(page);
   for (const code of ['TK', 'RU', 'EN']) {
     await page.getByRole('button', { name: new RegExp(`^${code}`) }).click();
     for (let i = 0; i < 5; i++) {
       await page.locator('.solids button').nth(i).click();
       for (const sheet of [task(page), answer(page)]) {
+        await expect(sheet).toBeVisible();
         const problems = await sheet.evaluate((svg) => {
           const paper = svg.getBoundingClientRect();
           const boxes = [...svg.querySelectorAll('text')].map((text) => ({
@@ -202,6 +208,7 @@ test('nothing sticks out of the sheet or covers anything, in any language', asyn
           return [...out, ...over].map(({ text }) => text);
         });
         expect(problems, `${code}, solid ${i}`).toEqual([]);
+        await page.locator('.turn').click();
       }
     }
   }

@@ -62,6 +62,7 @@ export const tk: Messages = {
     find: '2. Kesigiň meýdanyny tap.',
     result: (polygon) => `Kesik: ${polygon}.`,
     showAnswer: 'Jogaby görkez',
+    showTask: 'Ýumşy görkez',
     print: 'Ýumşy çap et',
     save: 'Ýumşy surat edip al',
     printAnswer: 'Jogaby çap et',

@@ -57,6 +57,7 @@ export interface Messages {
     find: string;
     result: (polygon: string) => string;
     showAnswer: string;
+    showTask: string;
     print: string;
     save: string;
     printAnswer: string;

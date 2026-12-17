@@ -62,6 +62,7 @@ export const ru: Messages = {
     find: '2. Найди площадь сечения.',
     result: (polygon) => `Сечение: ${polygon}.`,
     showAnswer: 'Показать ответ',
+    showTask: 'Показать задачу',
     print: 'Напечатать задачу',
     save: 'Сохранить задачу картинкой',
     printAnswer: 'Напечатать ответ',
