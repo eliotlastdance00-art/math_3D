@@ -1,0 +1,179 @@
+import { readFileSync } from 'node:fs';
+import { expect, test, type Page } from '@playwright/test';
+import { open, point } from './stage';
+
+const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
+const task = (page: Page) => page.locator('[data-sheet="task"] svg');
+const answer = (page: Page) => page.locator('[data-sheet="answer"] svg');
+const showAnswer = (page: Page) => page.getByText('Jogaby görkez').click();
+
+test.beforeEach(async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: 'light' });
+});
+
+test('the sheet says everything needed to solve the task', async ({ page }) => {
+  await open(page);
+  const sheet = page.getByRole('img', { name: /^Ýumuş / });
+  await expect(sheet).toHaveAccessibleName(/Kubuň gapyrgasy 6 sm\./);
+  await expect(sheet).toHaveAccessibleName(/Q nokat BB₁ gapyrgada, BQ = 3 sm\./);
+  await point(page, 'Q').focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(sheet).toHaveAccessibleName(/BQ = 3,5 sm\./);
+});
+
+test('the answer is closed until it is asked for', async ({ page }) => {
+  await open(page);
+  await expect(answer(page)).toHaveCount(0);
+  await showAnswer(page);
+  await expect(answer(page)).toHaveAccessibleName(/Kesik: altyburçluk\. Meýdany ≈ 46,8 sm²$/);
+});
+
+test('prints the sheet alone: the task by default, the answer on its own button', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.print = () => undefined;
+  });
+  await open(page);
+  await showAnswer(page);
+  const onPaper = async () => {
+    await page.emulateMedia({ media: 'print' });
+    const seen = {
+      task: await task(page).isVisible(),
+      answer: await answer(page).isVisible(),
+      site: await page.locator('.home').isVisible(),
+      buttons: await page.locator('.worksheets button:visible').count(),
+    };
+    await page.emulateMedia({ media: 'screen' });
+    return seen;
+  };
+  const onlyTask = { task: true, answer: false, site: false, buttons: 0 };
+  expect(await onPaper()).toEqual(onlyTask);
+  await button(page, 'Jogaby çap et').click();
+  expect(await onPaper()).toEqual({ ...onlyTask, task: false, answer: true });
+  await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
+  await expect(page.locator('.worksheets')).toHaveAttribute('data-printed', 'task');
+  expect(await onPaper()).toEqual(onlyTask);
+});
+
+test('takes one A4 page, in the dark theme too', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await open(page);
+  const pdf = (await page.pdf({ preferCSSPageSize: true })).toString('latin1');
+  expect(pdf.match(/\/Type\s*\/Page\b/g)).toHaveLength(1);
+  const [, width, height] = /\/MediaBox\s*\[0 0 ([\d.]+) ([\d.]+)\]/.exec(pdf) ?? [];
+  expect(Math.round(Number(width))).toBe(595);
+  expect(Math.round(Number(height))).toBe(842);
+});
+
+test('saves a sharp picture with the Turkmen letters in the right font', async ({ page }) => {
+  // Notes every letter painted with a font that is not loaded.
+  await page.addInitScript(() => {
+    const { fillText } = CanvasRenderingContext2D.prototype;
+    const painted = { letters: '', wrong: '' };
+    Object.assign(window, { painted });
+    CanvasRenderingContext2D.prototype.fillText = function (letter, x, y) {
+      painted.letters += letter;
+      if (!this.font.includes('Geologica') || !document.fonts.check(this.font, letter)) painted.wrong += letter;
+      fillText.call(this, letter, x, y);
+    };
+  });
+  await open(page);
+  await showAnswer(page);
+  for (const [name, file] of [
+    ['Ýumşy surat edip al', 'kesik-yumus.png'],
+    ['Jogaby surat edip al', 'kesik-jogap.png'],
+  ] as const) {
+    const [download] = await Promise.all([page.waitForEvent('download'), button(page, name).click()]);
+    expect(download.suggestedFilename()).toBe(file);
+    const png = readFileSync(await download.path());
+    expect(png.subarray(1, 4).toString()).toBe('PNG');
+    expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([2000, 1400]);
+
+    // The picture must be the sheet on the page: nothing missing, nothing moved.
+    const sheet = file === 'kesik-yumus.png' ? task(page) : answer(page);
+    const shown = (await sheet.screenshot()).toString('base64');
+    const alone = await page.evaluate(
+      async (images) => {
+        const [a, b] = await Promise.all(
+          images.map(async (data) => createImageBitmap(await (await fetch(`data:image/png;base64,${data}`)).blob())),
+        );
+        if (!a || !b) return Infinity;
+        const { width, height } = a;
+        const inked = [a, b].map((image) => {
+          const context = new OffscreenCanvas(width, height).getContext('2d')!;
+          context.imageSmoothingQuality = 'high';
+          context.drawImage(image, 0, 0, width, height);
+          const { data } = context.getImageData(0, 0, width, height);
+          return (x: number, y: number, limit: number) => (data[(y * width + x) * 4] ?? 255) < limit;
+        });
+        // Ink in one picture with none within one pixel in the other.
+        let alone = 0;
+        for (const [one, other] of [[inked[0]!, inked[1]!], [inked[1]!, inked[0]!]] as const) {
+          for (let y = 3; y < height - 3; y++) {
+            for (let x = 3; x < width - 3; x++) {
+              if (!one(x, y, 225)) continue;
+              let isNear = false;
+              for (let i = 0; i < 9 && !isNear; i++) {
+                isNear = other(x + (i % 3) - 1, y + Math.floor(i / 3) - 1, 245);
+              }
+              if (!isNear) alone++;
+            }
+          }
+        }
+        return alone;
+      },
+      [shown, png.toString('base64')],
+    );
+    expect(alone).toBeLessThan(10);
+  }
+  const painted = await page.evaluate(
+    () => (window as unknown as { painted: { letters: string; wrong: string } }).painted,
+  );
+  expect(painted.letters).toContain('Kesigiň');
+  expect(painted.wrong).toBe('');
+});
+
+test('says so when the picture cannot be made', async ({ page }) => {
+  await page.addInitScript(() => {
+    HTMLCanvasElement.prototype.toBlob = (done) => done(null);
+  });
+  await open(page);
+  await button(page, 'Ýumşy surat edip al').click();
+  await expect(page.getByRole('alert')).toContainText('Surat taýýar bolmady');
+});
+
+test('nothing sticks out of the sheet or covers anything, in any language', async ({ page }) => {
+  await open(page);
+  await showAnswer(page);
+  for (const code of ['TK', 'RU', 'EN']) {
+    await page.getByRole('button', { name: new RegExp(`^${code}`) }).click();
+    for (let i = 0; i < 5; i++) {
+      await page.locator('.solids button').nth(i).click();
+      for (const sheet of [task(page), answer(page)]) {
+        const problems = await sheet.evaluate((svg) => {
+          const paper = svg.getBoundingClientRect();
+          const boxes = [...svg.querySelectorAll('text')].map((text) => ({
+            text: text.textContent,
+            box: text.getBoundingClientRect(),
+          }));
+          const shape = [...svg.querySelectorAll('polygon')].at(-1)?.getBoundingClientRect();
+          const out = boxes.filter(({ box }) => box.right > paper.right - 4 || box.bottom > paper.bottom);
+          // Sentences against each other and against the true shape; letters in the drawing have a unit test.
+          const sentences = boxes.filter(({ text }) => (text ?? '').length > 5);
+          const over = sentences.filter(
+            ({ box }, j) =>
+              (shape && shape.left > paper.left + paper.width / 2 && box.bottom > shape.top + 4 && box.right > shape.left) ||
+              sentences.slice(j + 1).some(({ box: b }) => {
+                const [x, y] = [
+                  Math.min(box.right, b.right) - Math.max(box.left, b.left),
+                  Math.min(box.bottom, b.bottom) - Math.max(box.top, b.top),
+                ];
+                return x > 0 && y > box.height * 0.3;
+              }),
+          );
+          return [...out, ...over].map(({ text }) => text);
+        });
+        expect(problems, `${code}, solid ${i}`).toEqual([]);
+      }
+    }
+  }
+});

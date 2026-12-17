@@ -203,7 +203,15 @@ button {
 .panel h2:focus {
   outline: none;
 }
-.panel button {
+.panel a {
+  width: fit-content;
+  padding: 10px 0;
+  color: inherit;
+  font-weight: 500;
+  text-underline-offset: 4px;
+}
+.panel button,
+.worksheets button {
   min-height: 48px;
   padding: 10px 18px;
   border: 2px solid var(--ink);
@@ -211,13 +219,14 @@ button {
   background: none;
   font-weight: 500;
 }
-.panel .main {
+.actions .main {
   background: var(--ink);
   color: var(--ground);
 }
 /* On a touch screen the hover colour would stay after a tap. */
 @media (hover: hover) {
-  .panel button:hover {
+  .panel button:hover,
+  .worksheets button:hover {
     background: var(--ink);
     color: var(--ground);
   }
@@ -321,6 +330,68 @@ figcaption strong {
   color: var(--field);
 }
 
+.worksheets {
+  display: grid;
+  grid-template-columns: 1fr 1.45fr;
+  align-items: center;
+  gap: 32px clamp(24px, 4vw, 56px);
+  padding: clamp(32px, 5vw, 72px) clamp(16px, 4vw, 56px);
+  background: var(--field);
+}
+.worksheets .about {
+  display: grid;
+  gap: 14px;
+}
+.worksheets h2 {
+  font-size: clamp(26px, 2.6vw, 36px);
+  line-height: 1.1;
+}
+.paper svg {
+  display: block;
+  width: 100%;
+}
+.worksheets details {
+  grid-column: 1 / -1;
+}
+.worksheets summary {
+  width: fit-content;
+  padding: 10px 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+.worksheets details .actions {
+  padding: 8px 0 20px;
+}
+.worksheets details .paper {
+  max-width: 800px;
+}
+
+@media print {
+  @page {
+    size: a4 portrait;
+    margin: 12mm;
+  }
+  html {
+    color-scheme: light;
+  }
+  .home,
+  .worksheets .about,
+  .worksheets summary,
+  .worksheets .actions,
+  .worksheets[data-printed='task'] details,
+  .worksheets[data-printed='answer'] [data-sheet='task'] {
+    display: none;
+  }
+  .worksheets {
+    display: block;
+    padding: 0;
+    background: none;
+  }
+  .worksheets details .paper {
+    max-width: none;
+  }
+}
+
 @media (max-width: 760px) {
   .home {
     grid-template-columns: 1fr;
@@ -350,6 +421,9 @@ figcaption strong {
   .sizes input {
     width: 48px;
     padding: 0 0 0 8px;
+  }
+  .worksheets {
+    grid-template-columns: minmax(0, 1fr);
   }
   .home main {
     justify-content: flex-start;

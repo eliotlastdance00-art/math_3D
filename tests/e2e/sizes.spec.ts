@@ -44,10 +44,10 @@ test('a size changed after the cut changes the answer, not the guess', async ({ 
   await open(page);
   await button(page, 'Parallelepiped').click();
   await button(page, 'üçburçluk').click();
-  await expect(page.getByRole('heading', { level: 2 })).toHaveText(/^Ýok/);
+  await expect(page.locator('.panel h2')).toHaveText(/^Ýok/);
   const area = await page.locator('figcaption strong').textContent();
   await field(page, 'Beýikligi').fill('9');
-  await expect(page.getByRole('heading', { level: 2 })).toHaveText(/^Indi kesik /);
+  await expect(page.locator('.panel h2')).toHaveText(/^Indi kesik /);
   await expect(page.getByText('Seniň çaklamaň')).toBeHidden();
   await expect(page.locator('figcaption strong')).not.toHaveText(area ?? '');
 });
@@ -72,7 +72,7 @@ test('new tasks give other shapes, on the same solid', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: 'light' });
   await open(page);
   await field(page, 'Gapyrgasy').fill('8');
-  const heading = page.getByRole('heading', { level: 2 });
+  const heading = page.locator('.panel h2');
   const seen = new Set<string>();
   // With four equally likely shapes, the chance to see fewer than three in 30 tasks is below 1e-8.
   for (let i = 0; i < 30; i++) {

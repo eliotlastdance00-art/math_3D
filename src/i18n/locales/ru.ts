@@ -1,4 +1,20 @@
+import type { SolidSpec } from '../../domain/solids';
 import type { Messages } from '../messages';
+
+function given(spec: SolidSpec): string {
+  switch (spec.kind) {
+    case 'cube':
+      return `Ребро куба равно ${spec.a} см.`;
+    case 'cuboid':
+      return `В прямоугольном параллелепипеде AB = ${spec.a} см, BC = ${spec.b} см, AA₁ = ${spec.c} см.`;
+    case 'prism':
+      return `Сторона основания правильной треугольной призмы ${spec.a} см, высота ${spec.h} см.`;
+    case 'pyramid':
+      return `Сторона основания правильной четырёхугольной пирамиды ${spec.a} см, высота ${spec.h} см.`;
+    case 'tetrahedron':
+      return `Ребро правильного тетраэдра равно ${spec.a} см.`;
+  }
+}
 
 export const ru: Messages = {
   pageTitle: 'Kesik 3D: рассеки тело плоскостью',
@@ -32,4 +48,24 @@ export const ru: Messages = {
   pointLabel: (name) => `Точка ${name}`,
   pointPlace: (from, to, distance) => `Ребро ${from}${to}, ${distance} см от вершины ${from}`,
   languageGroup: 'Язык',
+  sheet: {
+    link: 'Для учителя: лист с задачей',
+    heading: 'Лист с задачей',
+    about: 'Тело и точки сверху переходят на лист. Как повернёшь тело, так оно и будет выглядеть на листе.',
+    pupil: 'Имя, фамилия',
+    className: 'Класс',
+    task: 'Задача',
+    answer: 'Ответ',
+    given,
+    pointOn: (point, from, to, distance) => `Точка ${point} на ребре ${from}${to}, ${from}${point} = ${distance} см.`,
+    build: '1. Построй сечение, проходящее через точки P, Q, R.',
+    find: '2. Найди площадь сечения.',
+    result: (polygon) => `Сечение: ${polygon}.`,
+    showAnswer: 'Показать ответ',
+    print: 'Напечатать задачу',
+    save: 'Сохранить задачу картинкой',
+    printAnswer: 'Напечатать ответ',
+    saveAnswer: 'Сохранить ответ картинкой',
+    failed: 'Картинка не получилась. Попробуй напечатать или открой страницу в другом браузере.',
+  },
 };
