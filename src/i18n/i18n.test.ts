@@ -37,8 +37,11 @@ describe('saved language', () => {
 
 describe('messages', () => {
   it.each(LANGUAGES)('%s has no empty text', (language) => {
-    for (const [key, text] of Object.entries(messages[language])) {
-      expect(text.trim(), key).not.toBe('');
-    }
+    const { solids, pointLabel, pointPlace, ...texts } = messages[language];
+    const all = { ...texts, ...solids, point: pointLabel('P'), place: pointPlace('A', 'B', '2,5') };
+    for (const [key, text] of Object.entries(all)) expect(text.trim(), key).not.toBe('');
+    expect(all.point).toContain('P');
+    expect(all.place).toContain('AB');
+    expect(all.place).toContain('2,5');
   });
 });

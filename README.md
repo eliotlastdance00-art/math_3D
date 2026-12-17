@@ -2,7 +2,7 @@
 
 An interactive 3D maths lab in Turkmen, Russian and English.
 
-The first tool is **Kesik 3D**: cut a solid with a plane, guess the shape of the cross-section, then see it. It is being built step by step; the 3D scene is not here yet.
+The first tool is **Kesik 3D**: cut a solid with a plane, guess the shape of the cross-section, then see it. It is being built step by step: you can turn five solids and slide the three points; cutting comes next.
 
 ## Run it
 
@@ -21,6 +21,8 @@ npm run dev
 
 ## Where things are
 
+- `src/domain`: the geometry, pure functions without any library
+- `src/application`: what a person may do, for example where a point may go
 - `src/i18n`: languages and texts
 - `src/presentation`: the page, from small parts to whole pages
 - `docs/superpowers/specs`: what we build and why
