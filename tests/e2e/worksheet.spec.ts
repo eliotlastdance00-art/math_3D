@@ -96,7 +96,7 @@ test('saves a sharp picture with the Turkmen letters in the right font', async (
         const [a, b] = await Promise.all(
           images.map(async (data) => createImageBitmap(await (await fetch(`data:image/png;base64,${data}`)).blob())),
         );
-        if (!a || !b) return Infinity;
+        if (!a || !b) return ['no picture'];
         const { width, height } = a;
         const inked = [a, b].map((image) => {
           const context = new OffscreenCanvas(width, height).getContext('2d')!;
@@ -106,8 +106,11 @@ test('saves a sharp picture with the Turkmen letters in the right font', async (
           return (x: number, y: number, limit: number) => (data[(y * width + x) * 4] ?? 255) < limit;
         });
         // Ink in one picture with none within one pixel in the other.
-        let alone = 0;
-        for (const [one, other] of [[inked[0]!, inked[1]!], [inked[1]!, inked[0]!]] as const) {
+        const alone: string[] = [];
+        for (const [only, one, other] of [
+          ['page', inked[0]!, inked[1]!],
+          ['picture', inked[1]!, inked[0]!],
+        ] as const) {
           for (let y = 3; y < height - 3; y++) {
             for (let x = 3; x < width - 3; x++) {
               if (!one(x, y, 225)) continue;
@@ -115,7 +118,7 @@ test('saves a sharp picture with the Turkmen letters in the right font', async (
               for (let i = 0; i < 9 && !isNear; i++) {
                 isNear = other(x + (i % 3) - 1, y + Math.floor(i / 3) - 1, 245);
               }
-              if (!isNear) alone++;
+              if (!isNear) alone.push(`${only} ${x},${y}`);
             }
           }
         }
@@ -123,7 +126,7 @@ test('saves a sharp picture with the Turkmen letters in the right font', async (
       },
       [shown, png.toString('base64')],
     );
-    expect(alone).toBeLessThan(10);
+    expect(alone.length, `${file}, ink alone at: ${alone.slice(0, 40).join('; ')}`).toBeLessThan(10);
   }
   const painted = await page.evaluate(
     () => (window as unknown as { painted: { letters: string; wrong: string } }).painted,
