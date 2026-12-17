@@ -38,11 +38,14 @@ describe('saved language', () => {
 describe('messages', () => {
   it.each(LANGUAGES)('%s has no empty text', (language) => {
     const m = messages[language];
-    const { solids, polygons, pointLabel, pointPlace, yes, no, now, why, shapeLabel, area, wrongGuess, sizeNames, ...texts } = m;
+    const { solids, polygons, pointLabel, pointPlace, yes, no, now, why, shapeLabel, area, wrongGuess, sizeNames, sheet, ...texts } = m;
     const all = {
       ...texts,
       ...solids,
       ...sizeNames,
+      ...Object.fromEntries(Object.entries(sheet).filter(([, text]) => typeof text === 'string')),
+      pointOn: sheet.pointOn('P', 'C', 'D', '2,5'),
+      sheetResult: sheet.result('XYZ'),
       wrong: wrongGuess('XYZ'),
       ...Object.fromEntries(polygons.entries()),
       point: pointLabel('P'),
@@ -60,6 +63,9 @@ describe('messages', () => {
     expect(all.place).toContain('2,5');
     for (const text of [all.yes, all.no, all.now, all.shape, all.wrong]) expect(text).toContain('XYZ');
     expect(new Set([all.yes, all.no, all.now]).size).toBe(3);
+    expect(all.pointOn).toMatch(/P.*CD.*CP = 2,5/);
+    const given = sheet.given({ kind: 'cuboid', a: 8, b: 5, c: 4 });
+    expect(given).toMatch(/AB = 8 .*BC = 5 .*AA₁ = 4 /);
     expect(all.why).toMatch(/6.*6.*4/);
     expect(all.area).toContain('≈ 46,8');
   });

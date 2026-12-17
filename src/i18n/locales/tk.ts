@@ -1,4 +1,20 @@
+import type { SolidSpec } from '../../domain/solids';
 import type { Messages } from '../messages';
+
+function given(spec: SolidSpec): string {
+  switch (spec.kind) {
+    case 'cube':
+      return `Kubuň gapyrgasy ${spec.a} sm.`;
+    case 'cuboid':
+      return `Gönüburçly parallelepipedde AB = ${spec.a} sm, BC = ${spec.b} sm, AA₁ = ${spec.c} sm.`;
+    case 'prism':
+      return `Dogry üçburçly prizmanyň esasynyň tarapy ${spec.a} sm, beýikligi ${spec.h} sm.`;
+    case 'pyramid':
+      return `Dogry dörtburçly piramidanyň esasynyň tarapy ${spec.a} sm, beýikligi ${spec.h} sm.`;
+    case 'tetrahedron':
+      return `Dogry tetraedriň gapyrgasy ${spec.a} sm.`;
+  }
+}
 
 export const tk: Messages = {
   pageTitle: 'Kesik 3D: jisimi tekizlik bilen kes',
@@ -32,4 +48,25 @@ export const tk: Messages = {
   pointLabel: (name) => `${name} nokat`,
   pointPlace: (from, to, distance) => `${from}${to} gapyrga, ${from} depeden ${distance} sm`,
   languageGroup: 'Dil',
+  sheet: {
+    link: 'Mugallym üçin: ýumuş kagyzy',
+    heading: 'Ýumuş kagyzy',
+    about: 'Ýokardaky jisim we nokatlar kagyza geçýär. Jisimi nähili öwürseň, kagyzda hem şeýle çykar.',
+    pupil: 'Ady, familiýasy',
+    className: 'Synpy',
+    task: 'Ýumuş',
+    answer: 'Jogap',
+    given,
+    pointOn: (point, from, to, distance) => `${point} nokat ${from}${to} gapyrgada, ${from}${point} = ${distance} sm.`,
+    build: '1. P, Q, R nokatlardan geçýän kesigi gur.',
+    find: '2. Kesigiň meýdanyny tap.',
+    result: (polygon) => `Kesik: ${polygon}.`,
+    showAnswer: 'Jogaby görkez',
+    showTask: 'Ýumşy görkez',
+    print: 'Ýumşy çap et',
+    save: 'Ýumşy surat edip al',
+    printAnswer: 'Jogaby çap et',
+    saveAnswer: 'Jogaby surat edip al',
+    failed: 'Surat taýýar bolmady. Çap edip gör ýa-da sahypany başga brauzerde aç.',
+  },
 };

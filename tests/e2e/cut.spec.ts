@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { centreOf, open, point, redShare, stageCentre } from './stage';
 
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
-const result = (page: Page) => page.getByRole('heading', { level: 2 });
+const result = (page: Page) => page.locator('.panel h2');
 
 test.use({ colorScheme: 'light' });
 
@@ -149,7 +149,7 @@ test('on a 360 px phone the cut is in sight and nothing sticks out', async ({ pa
     await last.click();
     await expect(page.locator('.canvas')).toBeInViewport({ ratio: 0.99 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth), code).toBe(360);
-    await page.locator('.actions .main').click();
+    await page.locator('.panel .main').click();
   }
 });
 

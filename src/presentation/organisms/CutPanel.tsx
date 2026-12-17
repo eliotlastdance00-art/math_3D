@@ -71,6 +71,7 @@ export function CutPanel({ kind, result, onGuess, onApart, onNewTask }: Props) {
           onGuess={(sides) => press(() => onGuess(sides))}
         />
       )}
+      <a href="#worksheet">{m.sheet.link}</a>
     </section>
   );
 
@@ -84,10 +85,9 @@ export function CutPanel({ kind, result, onGuess, onApart, onNewTask }: Props) {
 const isWrong = ({ guess, moved, section }: Outcome) => !moved && guess !== section.sides.length;
 
 function Answer({ kind, result, name }: { kind: SolidKind; result: Outcome; name: string }) {
-  const { m, n } = useI18n();
+  const { m, n, area } = useI18n();
   const { section, facing } = result;
   const lengths = section.sides.map(n);
-  const isExact = Math.abs(section.area * 10 - Math.round(section.area * 10)) < 1e-6;
   return (
     <>
       <p>{m.why(MOST_SIDES[kind], section.sides.length)}</p>
@@ -99,7 +99,7 @@ function Answer({ kind, result, name }: { kind: SolidKind; result: Outcome; name
         />
         <figcaption>
           <span>{m.shapeCaption}</span>
-          <strong>{m.area(isExact ? '=' : '≈', n(section.area))}</strong>
+          <strong>{area(section.area)}</strong>
         </figcaption>
       </figure>
     </>

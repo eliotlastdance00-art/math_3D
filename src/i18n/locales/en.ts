@@ -1,4 +1,20 @@
+import type { SolidSpec } from '../../domain/solids';
 import type { Messages } from '../messages';
+
+function given(spec: SolidSpec): string {
+  switch (spec.kind) {
+    case 'cube':
+      return `The edge of a cube is ${spec.a} cm.`;
+    case 'cuboid':
+      return `In a cuboid, AB = ${spec.a} cm, BC = ${spec.b} cm and AA₁ = ${spec.c} cm.`;
+    case 'prism':
+      return `A regular triangular prism has base side ${spec.a} cm and height ${spec.h} cm.`;
+    case 'pyramid':
+      return `A regular square pyramid has base side ${spec.a} cm and height ${spec.h} cm.`;
+    case 'tetrahedron':
+      return `The edge of a regular tetrahedron is ${spec.a} cm.`;
+  }
+}
 
 export const en: Messages = {
   pageTitle: 'Kesik 3D: cut a solid with a plane',
@@ -32,4 +48,25 @@ export const en: Messages = {
   pointLabel: (name) => `Point ${name}`,
   pointPlace: (from, to, distance) => `Edge ${from}${to}, ${distance} cm from vertex ${from}`,
   languageGroup: 'Language',
+  sheet: {
+    link: 'For teachers: worksheet',
+    heading: 'Worksheet',
+    about: 'The solid and the points above go onto the sheet. Turn the solid, and it looks the same on paper.',
+    pupil: 'Name',
+    className: 'Class',
+    task: 'Task',
+    answer: 'Answer',
+    given,
+    pointOn: (point, from, to, distance) => `Point ${point} is on edge ${from}${to}, ${from}${point} = ${distance} cm.`,
+    build: '1. Construct the section through P, Q and R.',
+    find: '2. Find the area of the section.',
+    result: (polygon) => `The section is a ${polygon}.`,
+    showAnswer: 'Show the answer',
+    showTask: 'Show the task',
+    print: 'Print the task',
+    save: 'Save the task as a picture',
+    printAnswer: 'Print the answer',
+    saveAnswer: 'Save the answer as a picture',
+    failed: 'The picture could not be made. Try printing, or open the page in another browser.',
+  },
 };

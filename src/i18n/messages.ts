@@ -1,5 +1,5 @@
 import type { SizeMeaning } from '../application/sizes';
-import type { SolidKind } from '../domain/solids';
+import type { SolidKind, SolidSpec } from '../domain/solids';
 import type { Language } from './language';
 import { en } from './locales/en';
 import { ru } from './locales/ru';
@@ -42,6 +42,28 @@ export interface Messages {
   /** For screen readers: which edge, and how far from its first vertex. */
   pointPlace: (from: string, to: string, distance: string) => string;
   languageGroup: string;
+  sheet: {
+    link: string;
+    heading: string;
+    about: string;
+    pupil: string;
+    className: string;
+    task: string;
+    answer: string;
+    given: (spec: SolidSpec) => string;
+    /** `from` and `to` are the ends of the edge; the distance is from `from`. */
+    pointOn: (point: string, from: string, to: string, distance: string) => string;
+    build: string;
+    find: string;
+    result: (polygon: string) => string;
+    showAnswer: string;
+    showTask: string;
+    print: string;
+    save: string;
+    printAnswer: string;
+    saveAnswer: string;
+    failed: string;
+  };
 }
 
 export const messages: Record<Language, Messages> = { tk, ru, en };
