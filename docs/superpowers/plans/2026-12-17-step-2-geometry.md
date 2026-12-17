@@ -30,8 +30,8 @@
 
 **Produces:** `type SolidSpec`, `interface Solid { spec, vertices, faces, faceNormals, edges, labels, radius, volume }`, `buildSolid(spec): Solid`.
 
-- [ ] Tests: Euler `V − E + F = 2`; every face normal points outward; volumes `216`, `160`, `9√3·6`, `72`, `18√2`; all edges of the regular solids equal; bad dimensions throw.
-- [ ] Fail, implement, pass, commit.
+- [x] Tests: Euler `V − E + F = 2`; every face normal points outward; volumes `216`, `160`, `9√3·6`, `72`, `18√2`; all edges of the regular solids equal; bad dimensions throw.
+- [x] Fail, implement, pass, commit.
 
 ### Task 2: the section
 
@@ -39,8 +39,8 @@
 
 **Produces:** `EdgePoint`, `findEdge`, `edgePoint(solid, from, to, distance)`, `pointAt`, `cut(solid, points): CutResult`, `Section`.
 
-- [ ] Tests with known answers: cube hexagon `27√3`, corner triangle `2√3`, cuboid rectangle `40`, tetrahedron square `9`, pyramid square `9`; the three failure reasons.
-- [ ] Fail, implement, pass, commit.
+- [x] Tests with known answers: cube hexagon `27√3`, corner triangle `2√3`, cuboid rectangle `40`, tetrahedron square `9`, pyramid square `9`; the three failure reasons.
+- [x] Fail, implement, pass, commit.
 
 ### Task 3: pieces, and the property tests
 
@@ -48,6 +48,6 @@
 
 **Produces:** `split(solid, section): { below: Piece; above: Piece }`, `surfaceVolume(faces, origin?)`.
 
-- [ ] Known volumes: `4/3`, `160`, `9`, `9√2/4`.
-- [ ] 6 000 random sections: sides = crossed faces, points on the plane and on edges, convex, area = independent formula, pieces sum to the solid, each piece is a closed surface.
-- [ ] Fail, implement, pass, commit, push, PR.
+- [x] Known volumes: `4/3`, `40`, `9`, `9√2/4`.
+- [x] 6 000 random sections: sides = crossed faces + edges lying in the plane, points on the plane and on edges, convex, area = independent formula, pieces sum to the solid, each piece is a closed surface.
+- [x] Fail, implement, pass, commit, push, PR.
