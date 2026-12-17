@@ -72,7 +72,7 @@ it('holds for thousands of random sections', { timeout: 30_000 }, () => {
           continue;
         }
         checked++;
-        const { polygon, sides, normal, origin, area } = result.section;
+        const { polygon, sides, faces, normal, origin, area } = result.section;
         const where = JSON.stringify({ spec, points });
         const height = (p: Vec3) => dot(normal, sub(p, origin));
 
@@ -88,6 +88,19 @@ it('holds for thousands of random sections', { timeout: 30_000 }, () => {
         expect(sides.length, where).toBe(crossed.length + contained.length);
         expect(polygon.length, where).toBe(sides.length);
         most[spec.kind] = Math.max(most[spec.kind] ?? 0, sides.length);
+
+        // The plane leaves at most one side on a face: this is what the page tells the learner.
+        expect(faces.every((on) => on.length > 0), where).toBe(true);
+        expect(new Set(faces.flat()).size, where).toBe(faces.flat().length);
+        faces.forEach((on, j) => {
+          const ends = [polygon[j]!, polygon[(j + 1) % polygon.length]!];
+          for (const face of on) {
+            const corner = solid.vertices[solid.faces[face]![0]!]!;
+            for (const p of ends) {
+              expect(Math.abs(dot(solid.faceNormals[face]!, sub(p, corner))), where).toBeLessThan(tiny);
+            }
+          }
+        });
 
         // P, Q, R and every corner lie on the plane, and the corners on edges of the solid.
         for (const p of points) expect(Math.abs(height(pointAt(solid, p))), where).toBeLessThan(tiny);
