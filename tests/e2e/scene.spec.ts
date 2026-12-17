@@ -1,39 +1,5 @@
-import { expect, test, type Page } from '@playwright/test';
-
-const point = (page: Page, name: string) => page.getByRole('slider', { name: `${name} nokat` });
-const placeOf = (page: Page, name: string) => point(page, name).getAttribute('aria-valuetext');
-
-async function centreOf(page: Page, name: string) {
-  const box = await point(page, name).locator('.dot').boundingBox();
-  if (!box) throw new Error(`${name} is not on the page`);
-  return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
-}
-
-async function open(page: Page) {
-  await page.goto('/');
-  await expect(point(page, 'P')).toBeVisible();
-  await expect(page.locator('canvas')).toBeVisible();
-}
-
-/** Colour [r, g, b] on the screen. */
-async function colorAt(page: Page, x: number, y: number): Promise<number[]> {
-  const image = (await page.screenshot()).toString('base64');
-  return page.evaluate(
-    async ([data, px, py]) => {
-      const bitmap = await createImageBitmap(await (await fetch(`data:image/png;base64,${data}`)).blob());
-      const context = new OffscreenCanvas(bitmap.width, bitmap.height).getContext('2d');
-      context?.drawImage(bitmap, 0, 0);
-      return [...(context?.getImageData(px, py, 1, 1).data ?? [])].slice(0, 3);
-    },
-    [image, Math.round(x), Math.round(y)] as const,
-  );
-}
-
-async function stageCentre(page: Page) {
-  const box = await page.locator('.canvas').boundingBox();
-  if (!box) throw new Error('no stage');
-  return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
-}
+import { expect, test } from '@playwright/test';
+import { centreOf, colorAt, open, placeOf, point, stageCentre } from './stage';
 
 test('draws a green solid, also after the theme changes', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });

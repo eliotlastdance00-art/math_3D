@@ -6,6 +6,7 @@ const TOKENS = {
   edge: '--edge',
   hidden: '--edge-hidden',
   shade: '--shade',
+  cut: '--cut',
 } as const;
 
 export type SceneColors = Record<keyof typeof TOKENS, string>;
@@ -24,6 +25,7 @@ function resolve(): SceneColors {
     edge: read(TOKENS.edge),
     hidden: read(TOKENS.hidden),
     shade: read(TOKENS.shade),
+    cut: read(TOKENS.cut),
   };
   probe.remove();
   return colors;

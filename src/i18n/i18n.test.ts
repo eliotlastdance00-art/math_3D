@@ -37,11 +37,28 @@ describe('saved language', () => {
 
 describe('messages', () => {
   it.each(LANGUAGES)('%s has no empty text', (language) => {
-    const { solids, pointLabel, pointPlace, ...texts } = messages[language];
-    const all = { ...texts, ...solids, point: pointLabel('P'), place: pointPlace('A', 'B', '2,5') };
+    const m = messages[language];
+    const { solids, polygons, pointLabel, pointPlace, yes, no, now, why, shapeLabel, area, ...texts } = m;
+    const all = {
+      ...texts,
+      ...solids,
+      ...Object.fromEntries(polygons.entries()),
+      point: pointLabel('P'),
+      place: pointPlace('A', 'B', '2,5'),
+      yes: yes('XYZ'),
+      no: no('XYZ'),
+      now: now('XYZ'),
+      why: why(6, 4),
+      shape: shapeLabel('XYZ', '2,5'),
+      area: area('≈', '46,8'),
+    };
     for (const [key, text] of Object.entries(all)) expect(text.trim(), key).not.toBe('');
     expect(all.point).toContain('P');
     expect(all.place).toContain('AB');
     expect(all.place).toContain('2,5');
+    for (const text of [all.yes, all.no, all.now, all.shape]) expect(text).toContain('XYZ');
+    expect(new Set([all.yes, all.no, all.now]).size).toBe(3);
+    expect(all.why).toMatch(/6.*6.*4/);
+    expect(all.area).toContain('≈ 46,8');
   });
 });
