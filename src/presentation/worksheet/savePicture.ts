@@ -23,6 +23,7 @@ export async function savePicture(sheet: SVGSVGElement, fileName: string): Promi
  * comes out in another font. Here the letters are the ones already on the page.
  */
 function paint(sheet: SVGSVGElement, context: CanvasRenderingContext2D): void {
+  context.textRendering = 'geometricPrecision';
   const toSheet = sheet.getScreenCTM()?.inverse();
   if (!toSheet) throw new Error('the sheet is not on the page');
   for (const element of sheet.querySelectorAll<SVGGraphicsElement>('rect, polygon, line, circle, text')) {

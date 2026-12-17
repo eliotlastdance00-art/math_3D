@@ -33,6 +33,8 @@ export function Sheet({ ref, title, sentences, children }: Props) {
       xmlns="http://www.w3.org/2000/svg"
       viewBox={`0 0 ${SHEET.width} ${SHEET.height}`}
       fontFamily="Geologica, system-ui, sans-serif"
+      // Otherwise letters snap to the screen's pixels and move as the sheet changes size.
+      textRendering="geometricPrecision"
       fill={INK}
       role="img"
       aria-label={[title, ...sentences].join(' ')}
