@@ -1,0 +1,44 @@
+import { describe, expect, it } from 'vitest';
+import { formatNumber } from './format';
+import { LANGUAGES, loadLanguage, saveLanguage } from './language';
+import { messages } from './messages';
+
+const storageWith = (value: string | null) => () => ({ getItem: () => value }) as unknown as Storage;
+const blocked = (): Storage => {
+  throw new Error('storage is blocked');
+};
+
+describe('formatNumber', () => {
+  it.each([
+    [46.765, 'tk', '46,8'],
+    [46.765, 'ru', '46,8'],
+    [46.765, 'en', '46.8'],
+    [23, 'tk', '23'],
+    [-0.04, 'en', '0'],
+  ] as const)('%d in %s is %s', (value, language, expected) => {
+    expect(formatNumber(value, language)).toBe(expected);
+  });
+});
+
+describe('saved language', () => {
+  it.each(LANGUAGES)('restores %s', (language) => {
+    expect(loadLanguage(storageWith(language))).toBe(language);
+  });
+
+  it.each([null, '', 'de', 'constructor'])('falls back to Turkmen for %j', (value) => {
+    expect(loadLanguage(storageWith(value))).toBe('tk');
+  });
+
+  it('works when storage is blocked', () => {
+    expect(loadLanguage(blocked)).toBe('tk');
+    expect(() => saveLanguage(blocked, 'ru')).not.toThrow();
+  });
+});
+
+describe('messages', () => {
+  it.each(LANGUAGES)('%s has no empty text', (language) => {
+    for (const [key, text] of Object.entries(messages[language])) {
+      expect(text.trim(), key).not.toBe('');
+    }
+  });
+});

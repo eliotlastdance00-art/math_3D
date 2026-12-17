@@ -1,0 +1,9 @@
+import type { Language } from './language';
+
+const DECIMAL_MARK: Record<Language, string> = { tk: ',', ru: ',', en: '.' };
+
+/** At most one decimal. `Intl` is avoided: Chromium has no Turkmen number data. */
+export function formatNumber(value: number, language: Language): string {
+  const rounded = Math.round(value * 10) / 10;
+  return String(rounded).replace('.', DECIMAL_MARK[language]);
+}
