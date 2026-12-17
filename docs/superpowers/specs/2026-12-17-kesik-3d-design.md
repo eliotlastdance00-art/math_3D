@@ -54,7 +54,8 @@ Kesigi tekiz suratda göz öňüne getirmek kyn. Tema mekdepde bar:
 
 ## 5. Hasaplama düzgünleri
 
-- Üç nokat bir granda ýa-da bir göni çyzykda bolsa, ol ýagdaýa geçirilmeýär: nokat soňky dogry ýerinde galýar.
+- Üç nokat bir granda, iki nokat bir gapyrgada ýa-da nokat gapyrganyň ujunda bolsa, ol ýagdaýa geçirilmeýär: nokat soňky dogry ýerinde galýar.
+- Kesigiň her tarapy jisimiň bir granynda ýatýar. "Taraplaryň sany kesilen granlaryň sanyna deň" diýmeli däl: tekizlik tutuş bir gapyrgadan geçse, ol gapyrga hem tarap bolýar, ýöne gran kesilmeýär (kubda, 0,5 sm ädimde, ýagdaýlaryň 1,11 %-i).
 - Kesigiň depeleri: tekizligiň gapyrgalar bilen kesişýän nokatlary. Gapyrganyň ujundan geçse, şol depe bir gezek alynýar.
 - Meýdan bitin takyklykda hasaplanýar, diňe ekranda 0,1-e tegeleklenýär.
 - "Täze ýumuş" örän kiçi ýa-da örän insiz kesik bermeýär. Laýyk kesik tapylmasa, islendik dogry kesik berýär, hiç haçan doňup galmaýar.
@@ -126,7 +127,7 @@ src/
 ## 10. Barlag
 
 - Belli jogap: gapyrgasy 6 sm kubuň orta nokatlaryndan geçýän altyburçlugy, meýdany 27√3 sm².
-- Tötänleýin barlag: taraplaryň sany kesilen granlaryň sanyna deň; iki bölegiň göwrüminiň jemi jisimiň göwrümine deň.
+- Tötänleýin barlag: taraplaryň sany = kesilen granlar + tekizlikde ýatan gapyrgalar; iki bölegiň göwrüminiň jemi jisimiň göwrümine deň.
 - Ekran barlagy: 360, 720, 1280 px; üç dil; açyk we garaňky tertip.
 - Synag: 2–3 mugallym ýa-da okuwçy düşündirişsiz ulanyp görýär.
 
