@@ -26,5 +26,10 @@
   --ground: light-dark(#ffffff, #123a2c);
   --ink: light-dark(#0d3023, #f6fff9);
   --ink-soft: light-dark(#466257, #b4cec2);
+  --solid-low: light-dark(#0c4a33, #1d7a56);
+  --solid-high: light-dark(#2fa873, #62d9a1);
+  --edge: light-dark(#082b1e, #04150e);
+  --edge-hidden: #ffffff;
+  --shade: light-dark(#f3bdb9, #071d16);
   --cut: light-dark(#f5364c, #ff5a6c);
 }
