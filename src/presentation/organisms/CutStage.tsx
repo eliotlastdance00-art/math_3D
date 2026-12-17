@@ -8,12 +8,15 @@ import {
   type PointIndex,
   type Points,
 } from '../../application/points';
+import { measures } from '../../application/sizes';
 import { at } from '../../domain/at';
 import { pointAt } from '../../domain/section';
 import type { Solid } from '../../domain/solids';
 import { useI18n } from '../../i18n/I18nProvider';
 import { ErrorBoundary } from '../atoms/ErrorBoundary';
 import { PointHandle } from '../molecules/PointHandle';
+import { SizeLetters } from '../molecules/SizeLetters';
+import { placeLetters } from '../scene/letterPlaces';
 import { useSize } from '../scene/useSize';
 import { nearestEdgePoints, scaleFor, toScreen, turnBy, type Size, type View } from '../scene/view';
 
@@ -50,7 +53,7 @@ export function CutStage({ ref, pieces, gap, ...controls }: Props) {
         <ErrorBoundary fallback={<p className="stage-note">{m.noScene}</p>}>
           <Suspense fallback={<p className="stage-note">{m.sceneLoading}</p>}>
             <SolidScene solid={solid} pieces={pieces} gap={gap} view={view} scale={scaleFor(solid, size)} />
-            <Controls {...controls} size={size} />
+            <Controls {...controls} size={size} isWhole={!pieces || gap === 0} />
           </Suspense>
         </ErrorBoundary>
       )}
@@ -67,7 +70,7 @@ interface Drag {
 }
 
 /** An SVG layer over the drawing: it catches the pointer and holds the three points. */
-function Controls({ solid, points, view, onPoints, onView, size }: ControlsProps & { size: Size }) {
+function Controls({ solid, points, view, onPoints, onView, size, isWhole }: ControlsProps & { size: Size; isWhole: boolean }) {
   const { m, n } = useI18n();
   const drag = useRef<Drag | null>(null);
   const scale = scaleFor(solid, size);
@@ -143,6 +146,9 @@ function Controls({ solid, points, view, onPoints, onView, size }: ControlsProps
       onPointerCancel={onPointerEnd}
       onKeyDown={onKeyDown}
     >
+      {isWhole && (
+        <SizeLetters letters={placeLetters(measures(solid), positions, view, scale, size)} />
+      )}
       {INDICES.map((i) => {
         const { edge, distance } = points[i];
         const { a, b, length } = at(solid.edges, edge);

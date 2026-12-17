@@ -1,7 +1,7 @@
 import { at } from '../../domain/at';
 import type { ScreenPoint } from '../scene/view';
 
-const BOX = { width: 340, height: 230 };
+const BOX = { width: 340, height: 200 };
 /** Room around the shape for the lengths. */
 const MARGIN = { x: 44, y: 28 };
 const LABEL_GAP = 17;

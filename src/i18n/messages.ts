@@ -1,3 +1,4 @@
+import type { SizeMeaning } from '../application/sizes';
 import type { SolidKind } from '../domain/solids';
 import type { Language } from './language';
 import { en } from './locales/en';
@@ -10,6 +11,9 @@ export interface Messages {
   heading: string;
   ask: string;
   how: string;
+  /** Above the answers, so nobody takes them for a choice of the cut itself. */
+  guessGroup: string;
+  wrongGuess: (polygon: string) => string;
   /** With 3, 4, 5 and 6 sides. */
   polygons: readonly [string, string, string, string];
   yes: (polygon: string) => string;
@@ -23,8 +27,12 @@ export interface Messages {
   area: (sign: '=' | '≈', value: string) => string;
   join: string;
   separate: string;
-  retry: string;
+  newTask: string;
   tip: string;
+  sizeGroup: string;
+  sizeNames: Record<SizeMeaning, string>;
+  sizeHint: string;
+  unit: string;
   sceneLoading: string;
   noScene: string;
   solidGroup: string;

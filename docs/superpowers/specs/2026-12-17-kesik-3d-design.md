@@ -44,7 +44,7 @@ Kesigi tekiz suratda göz öňüne getirmek kyn. Tema mekdepde bar:
 | Jisim | Ölçegleri | Kesigiň iň köp tarapy |
 |---|---|---|
 | Kub | a | 6 |
-| Gönüburçly parallelepiped | AB, BC, AA₁ | 6 |
+| Gönüburçly parallelepiped | a, b, c | 6 |
 | Dogry üçburçly prizma | a, h | 5 |
 | Dogry dörtburçly piramida | a, h | 5 |
 | Dogry tetraedr | a | 4 |
@@ -58,7 +58,8 @@ Kesigi tekiz suratda göz öňüne getirmek kyn. Tema mekdepde bar:
 - Kesigiň her tarapy jisimiň bir granynda ýatýar. "Taraplaryň sany kesilen granlaryň sanyna deň" diýmeli däl: tekizlik tutuş bir gapyrgadan geçse, ol gapyrga hem tarap bolýar, ýöne gran kesilmeýär (kubda, 0,5 sm ädimde, ýagdaýlaryň 1,11 %-i).
 - Kesigiň depeleri: tekizligiň gapyrgalar bilen kesişýän nokatlary. Gapyrganyň ujundan geçse, şol depe bir gezek alynýar.
 - Meýdan bitin takyklykda hasaplanýar, diňe ekranda 0,1-e tegeleklenýär.
-- "Täze ýumuş" örän kiçi ýa-da örän insiz kesik bermeýär. Laýyk kesik tapylmasa, islendik dogry kesik berýär, hiç haçan doňup galmaýar.
+- "Täze ýumuş" örän kiçi, örän insiz ýa-da burçy göni ýaly görünýän (160°-dan uly) kesik bermeýär. Laýyk kesik tapylmasa (mysal üçin, esasy 2 sm, beýikligi 20 sm piramida), tapylanlaryň iň düşnüklisini berýär, hiç haçan doňup galmaýar.
+- Jogap düwmeleri diňe çaklama: kesigiň şeklini P, Q, R nokatlar kesgitleýär. Ekrandaky sözler muny aýdyň görkezmeli.
 
 ## 6. Diller we adalgalar
 

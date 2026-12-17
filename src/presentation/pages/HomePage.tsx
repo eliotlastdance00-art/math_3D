@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { useI18n } from '../../i18n/I18nProvider';
 import { LanguageSwitcher } from '../molecules/LanguageSwitcher';
 import { SolidPicker } from '../molecules/SolidPicker';
+import { SizeFields } from '../molecules/SizeFields';
 import { CutPanel } from '../organisms/CutPanel';
 import { CutStage } from '../organisms/CutStage';
 import { useCutModel } from './useCutModel';
@@ -12,10 +13,15 @@ export function HomePage() {
   const { kind } = solid.spec;
   const stage = useRef<HTMLDivElement>(null);
 
+  // On a phone the buttons are below the drawing: bring it into sight when it changes.
+  const showStage = () => stage.current?.scrollIntoView({ block: 'nearest' });
   const guess = (sides: number) => {
-    // On a phone the question is below the drawing: bring the cut into sight.
-    stage.current?.scrollIntoView({ block: 'nearest' });
+    showStage();
     model.guess(sides);
+  };
+  const nextTask = () => {
+    showStage();
+    model.nextTask();
   };
 
   return (
@@ -36,6 +42,7 @@ export function HomePage() {
           onPoints={model.movePoints}
           onView={model.turnTo}
         />
+        <SizeFields key={kind} spec={solid.spec} onChange={model.resize} />
         <p className="tip">{m.tip}</p>
       </div>
       <main>
@@ -45,7 +52,7 @@ export function HomePage() {
           result={result}
           onGuess={guess}
           onApart={model.setApart}
-          onRetry={model.retry}
+          onNewTask={nextTask}
         />
       </main>
     </div>

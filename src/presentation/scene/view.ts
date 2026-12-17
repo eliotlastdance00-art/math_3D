@@ -65,9 +65,9 @@ export function viewOfCut(normal: Vec3, view: View): { view: View; facing: Vec3 
   return options.reduce((best, option) => (option.cost < best.cost ? option : best));
 }
 
-/** Pixels per centimetre: the solid fits whichever way it is turned. */
+/** Pixels per centimetre: the solid fits whichever way it is turned, with room for the sizes. */
 export const scaleFor = (solid: Solid, { width, height }: Size): number =>
-  (Math.min(width, height) * 0.46) / solid.radius;
+  (Math.min(width, height) * 0.42) / solid.radius;
 
 export function toScreen(point: Vec3, view: View, scale: number, { width, height }: Size): ScreenPoint {
   const [x, y] = turn(point, view);

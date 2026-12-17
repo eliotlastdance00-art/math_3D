@@ -17,7 +17,7 @@ figure {
   margin: 0;
 }
 h1 {
-  font-size: clamp(24px, 2.2vw, 30px);
+  font-size: clamp(19px, 1.6vw, 24px);
   line-height: 1.15;
   text-wrap: balance;
 }
@@ -109,6 +109,66 @@ button {
   stroke-width: 5px;
   stroke-linejoin: round;
 }
+.letters {
+  pointer-events: none;
+}
+.letters line {
+  stroke: var(--edge-hidden);
+  stroke-width: 2;
+  stroke-dasharray: 5 5;
+}
+.letters text {
+  fill: var(--ink);
+  font-size: 17px;
+  font-weight: 500;
+  text-anchor: middle;
+  dominant-baseline: central;
+  paint-order: stroke;
+  stroke: var(--field);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+
+.sizes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 24px;
+  margin: 0;
+  padding: 8px 16px 0;
+  border: 0;
+}
+.sizes label {
+  display: grid;
+  gap: 2px;
+  font-size: 15px;
+}
+.sizes label > span:last-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 17px;
+  font-weight: 500;
+}
+.sizes input {
+  width: 64px;
+  height: 44px;
+  padding: 0 4px 0 12px;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  background: var(--ground);
+  color: var(--ink);
+  font: inherit;
+}
+.sizes [aria-invalid='true'] {
+  border-style: dashed;
+}
+.sizes p {
+  flex-basis: 100%;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+}
 .brand {
   font-size: 24px;
   font-weight: 700;
@@ -117,7 +177,7 @@ button {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 20px;
+  gap: 12px;
   padding: clamp(24px, 4vw, 56px);
 }
 .home main p {
@@ -127,13 +187,16 @@ button {
   color: var(--ink-soft);
   font-weight: 500;
 }
+.soft {
+  color: var(--ink-soft);
+}
 
 .panel {
   display: grid;
-  gap: 18px;
+  gap: 14px;
 }
 .panel h2 {
-  font-size: clamp(30px, 3.2vw, 44px);
+  font-size: clamp(28px, 3vw, 42px);
   line-height: 1.1;
   text-wrap: balance;
 }
@@ -164,6 +227,10 @@ button {
   /* Wide enough for the longest name, the Russian "четырёхугольник". */
   grid-template-columns: repeat(auto-fit, minmax(min(196px, 100%), 1fr));
   gap: 10px;
+}
+.guesses p {
+  grid-column: 1 / -1;
+  font-weight: 600;
 }
 .guesses button {
   display: flex;
@@ -272,6 +339,17 @@ figcaption strong {
   }
   .solids button {
     padding: 0 12px;
+  }
+  .sizes {
+    gap: 8px 12px;
+    padding: 8px 8px 0;
+  }
+  .sizes label > span:last-child {
+    gap: 4px;
+  }
+  .sizes input {
+    width: 48px;
+    padding: 0 0 0 8px;
   }
   .home main {
     justify-content: flex-start;
