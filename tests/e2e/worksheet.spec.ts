@@ -64,75 +64,86 @@ test('takes one A4 page, in the dark theme too', async ({ page }) => {
   expect(Math.round(Number(height))).toBe(842);
 });
 
-test('saves a sharp picture with the Turkmen letters in the right font', async ({ page }) => {
-  // Notes every letter painted with a font that is not loaded.
-  await page.addInitScript(() => {
-    const { fillText } = CanvasRenderingContext2D.prototype;
-    const painted = { letters: '', wrong: '' };
-    Object.assign(window, { painted });
-    CanvasRenderingContext2D.prototype.fillText = function (letter, x, y) {
-      painted.letters += letter;
-      if (!this.font.includes('Geologica') || !document.fonts.check(this.font, letter)) painted.wrong += letter;
-      fillText.call(this, letter, x, y);
-    };
-  });
-  await open(page);
-  await showAnswer(page);
-  for (const [name, file] of [
-    ['Ýumşy surat edip al', 'kesik-yumus.png'],
-    ['Jogaby surat edip al', 'kesik-jogap.png'],
-  ] as const) {
-    const [download] = await Promise.all([page.waitForEvent('download'), button(page, name).click()]);
-    expect(download.suggestedFilename()).toBe(file);
-    const png = readFileSync(await download.path());
-    expect(png.subarray(1, 4).toString()).toBe('PNG');
-    expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([2000, 1400]);
+test.describe('on a screen as sharp as the picture', () => {
+  // At one size the two can be compared pixel by pixel: on a plain screen Linux
+  // fits the letters to whole pixels, and their edges move.
+  test.use({ deviceScaleFactor: 2.5 });
 
-    // The picture must be the sheet on the page: nothing missing, nothing moved.
-    const sheet = file === 'kesik-yumus.png' ? task(page) : answer(page);
-    const shown = (await sheet.screenshot()).toString('base64');
-    const alone = await page.evaluate(
-      async (images) => {
-        const [a, b] = await Promise.all(
-          images.map(async (data) => createImageBitmap(await (await fetch(`data:image/png;base64,${data}`)).blob())),
-        );
-        if (!a || !b) return ['no picture'];
-        const { width, height } = a;
-        const inked = [a, b].map((image) => {
-          const context = new OffscreenCanvas(width, height).getContext('2d')!;
-          context.imageSmoothingQuality = 'high';
-          context.drawImage(image, 0, 0, width, height);
-          const { data } = context.getImageData(0, 0, width, height);
-          return (x: number, y: number, limit: number) => (data[(y * width + x) * 4] ?? 255) < limit;
-        });
-        // Ink in one picture with none within one pixel in the other.
-        const alone: string[] = [];
-        for (const [only, one, other] of [
-          ['page', inked[0]!, inked[1]!],
-          ['picture', inked[1]!, inked[0]!],
-        ] as const) {
-          for (let y = 3; y < height - 3; y++) {
-            for (let x = 3; x < width - 3; x++) {
-              if (!one(x, y, 225)) continue;
-              let isNear = false;
-              for (let i = 0; i < 9 && !isNear; i++) {
-                isNear = other(x + (i % 3) - 1, y + Math.floor(i / 3) - 1, 245);
+  test('saves a sharp picture with the Turkmen letters in the right font', async ({ page }) => {
+    // Notes every letter painted with a font that is not loaded.
+    await page.addInitScript(() => {
+      const { fillText } = CanvasRenderingContext2D.prototype;
+      const painted = { letters: '', wrong: '' };
+      Object.assign(window, { painted });
+      CanvasRenderingContext2D.prototype.fillText = function (letter, x, y) {
+        painted.letters += letter;
+        if (!this.font.includes('Geologica') || !document.fonts.check(this.font, letter)) painted.wrong += letter;
+        fillText.call(this, letter, x, y);
+      };
+    });
+    await open(page);
+    await showAnswer(page);
+    for (const [name, file] of [
+      ['Ýumşy surat edip al', 'kesik-yumus.png'],
+      ['Jogaby surat edip al', 'kesik-jogap.png'],
+    ] as const) {
+      const [download] = await Promise.all([page.waitForEvent('download'), button(page, name).click()]);
+      expect(download.suggestedFilename()).toBe(file);
+      const png = readFileSync(await download.path());
+      expect(png.subarray(1, 4).toString()).toBe('PNG');
+      expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([2000, 1400]);
+
+      // The picture must be the sheet on the page: nothing missing, nothing moved.
+      const sheet = file === 'kesik-yumus.png' ? task(page) : answer(page);
+      await sheet.evaluate((svg) => {
+        svg.style.cssText = 'position: fixed; inset: 0 auto auto 0; width: 800px; height: 560px; z-index: 9';
+      });
+      const shot = await sheet.screenshot();
+      await sheet.evaluate((svg) => svg.removeAttribute('style'));
+      expect([shot.readUInt32BE(16), shot.readUInt32BE(20)]).toEqual([2000, 1400]);
+      const shown = shot.toString('base64');
+      const alone = await page.evaluate(
+        async (images) => {
+          const [a, b] = await Promise.all(
+            images.map(async (data) => createImageBitmap(await (await fetch(`data:image/png;base64,${data}`)).blob())),
+          );
+          if (!a || !b) return ['no picture'];
+          const { width, height } = a;
+          const inked = [a, b].map((image) => {
+            const context = new OffscreenCanvas(width, height).getContext('2d')!;
+              context.drawImage(image, 0, 0);
+            const { data } = context.getImageData(0, 0, width, height);
+            return (x: number, y: number, limit: number) => (data[(y * width + x) * 4] ?? 255) < limit;
+          });
+          // Ink in one picture with none within one pixel in the other.
+          const alone: string[] = [];
+          for (const [only, one, other] of [
+            ['page', inked[0]!, inked[1]!],
+            ['picture', inked[1]!, inked[0]!],
+          ] as const) {
+            for (let y = 3; y < height - 3; y++) {
+              for (let x = 3; x < width - 3; x++) {
+                if (!one(x, y, 225)) continue;
+                let isNear = false;
+                for (let i = 0; i < 9 && !isNear; i++) {
+                  isNear = other(x + (i % 3) - 1, y + Math.floor(i / 3) - 1, 245);
+                }
+                if (!isNear) alone.push(`${only} ${x},${y}`);
               }
-              if (!isNear) alone.push(`${only} ${x},${y}`);
             }
           }
-        }
-        return alone;
-      },
-      [shown, png.toString('base64')],
+          return alone;
+        },
+        [shown, png.toString('base64')],
+      );
+      expect(alone.length, `${file}, ink alone at: ${alone.slice(0, 40).join('; ')}`).toBeLessThan(10);
+    }
+    const painted = await page.evaluate(
+      () => (window as unknown as { painted: { letters: string; wrong: string } }).painted,
     );
-    expect(alone.length, `${file}, ink alone at: ${alone.slice(0, 40).join('; ')}`).toBeLessThan(10);
-  }
-  const painted = await page.evaluate(
-    () => (window as unknown as { painted: { letters: string; wrong: string } }).painted,
-  );
-  expect(painted.letters).toContain('Kesigiň');
-  expect(painted.wrong).toBe('');
+    expect(painted.letters).toContain('Kesigiň');
+    expect(painted.wrong).toBe('');
+  });
 });
 
 test('says so when the picture cannot be made', async ({ page }) => {
