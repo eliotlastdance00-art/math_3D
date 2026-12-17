@@ -33,8 +33,6 @@ export interface Messages {
   sizeNames: Record<SizeMeaning, string>;
   sizeHint: string;
   unit: string;
-  sceneLoading: string;
-  noScene: string;
   solidGroup: string;
   solids: Record<SolidKind, string>;
   turnLabel: string;

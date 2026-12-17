@@ -40,8 +40,6 @@ export const tk: Messages = {
   sizeNames: { edge: 'Gapyrgasy', baseSide: 'Esasynyň tarapy', height: 'Beýikligi', length: 'Uzynlygy', width: 'Ini' },
   sizeHint: 'Ölçeg 2-den 20 sm çenli bitin san bolmaly.',
   unit: 'sm',
-  sceneLoading: '3D sahna ýüklenýär…',
-  noScene: '3D sahna açylmady. Sahypany täzeden aç ýa-da başga brauzerde synap gör.',
   solidGroup: 'Jisim',
   solids: { cube: 'Kub', cuboid: 'Parallelepiped', prism: 'Prizma', pyramid: 'Piramida', tetrahedron: 'Tetraedr' },
   turnLabel: 'Jisimi aýlamak: ok düwmelerini ulan',
