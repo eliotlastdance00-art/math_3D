@@ -64,6 +64,21 @@ test('takes one A4 page, in the dark theme too', async ({ page }) => {
   expect(Math.round(Number(height))).toBe(842);
 });
 
+test('the letters keep their places whatever size the sheet is shown at', async ({ page }) => {
+  await open(page);
+  const moved = await task(page).evaluate((svg) => {
+    const places = (width: number) => {
+      svg.style.width = `${width}px`;
+      return [...svg.querySelectorAll('text')].flatMap((text) =>
+        Array.from({ length: text.getNumberOfChars() }, (_, i) => text.getStartPositionOfChar(i).x),
+      );
+    };
+    const small = places(320);
+    return Math.max(...places(2000).map((x, i) => Math.abs(x - small[i]!)));
+  });
+  expect(moved).toBeLessThan(0.1);
+});
+
 test.describe('on a screen as sharp as the picture', () => {
   // At one size the two can be compared pixel by pixel: on a plain screen Linux
   // fits the letters to whole pixels, and their edges move.
