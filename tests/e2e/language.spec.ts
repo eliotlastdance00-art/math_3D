@@ -86,7 +86,22 @@ for (const width of [360, 720, 1280]) {
     for (const code of ['TK', 'RU', 'EN']) {
       await page.getByRole('button', { name: new RegExp(`^${code}`) }).click();
       await expect(page.getByRole('navigation').getByRole('link').nth(1)).toHaveAttribute('aria-current', 'page');
-      expect(await problemsOnScreen(page), code).toEqual([]);
+      const modes = page.locator('main [aria-pressed]');
+      await modes.first().click();
+      expect(await problemsOnScreen(page), `${code}, task`).toEqual([]);
+      // Every kind of question, before and after the guess: the arrow question has the longest options.
+      for (let task = 0; task < 4; task++) {
+        await page.locator('.choices button').first().click();
+        expect(await problemsOnScreen(page), `${code}, answered`).toEqual([]);
+        await page.locator('.panel .actions button').click();
+        expect(await problemsOnScreen(page), `${code}, next task`).toEqual([]);
+      }
+      await modes.nth(1).click();
+      await page.locator('main input.entry').first().fill('x');
+      expect(await problemsOnScreen(page), `${code}, free, a wrong number`).toEqual([]);
+      await page.locator('.worksheets .turn').click();
+      expect(await problemsOnScreen(page), `${code}, the answer sheet`).toEqual([]);
+      await page.locator('.worksheets .turn').click();
     }
   });
 }

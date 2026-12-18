@@ -654,6 +654,37 @@ figcaption strong {
     height: max(100svh, 620px);
   }
 }
+/* A short wide screen, such as a phone on its side: the column keeps the screen's height and the
+   picture gets smaller, so the slider and its button stay in sight. */
+@media (min-width: 761px) and (max-height: 619px) {
+  .matrix-page .stage {
+    height: 100svh;
+  }
+  .matrix-page .canvas {
+    min-height: 140px;
+  }
+  .matrix-page .tip {
+    display: none;
+  }
+  /* The slider and its button in one row, as on a phone. */
+  .matrix-page .transition {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    padding: 0 16px 8px;
+  }
+  .matrix-page .transition label {
+    grid-column: 1 / -1;
+  }
+  .matrix-page .transition-row {
+    min-width: 0;
+  }
+  .matrix-page .transition-row span {
+    display: none;
+  }
+  .matrix-page .transition input {
+    width: 100%;
+  }
+}
 
 @media (max-width: 760px) {
   html:has(.matrix-page) {
@@ -663,8 +694,9 @@ figcaption strong {
   .matrix-page ~ .worksheets {
     scroll-margin-top: calc(-1 * var(--pinned-height, 0px) - 12px);
   }
-  /* The picture stays at the top while the matrix is typed below it; the header scrolls away. */
-  .matrix-page .stage {
+  /* The picture stays at the top while the matrix is typed below it; the header scrolls away.
+     Only when there is room left below it: see usePinnedStage. */
+  .matrix-page .stage[data-pinned] {
     position: sticky;
     top: calc(-1 * var(--header-height, 0px));
     z-index: 2;

@@ -110,3 +110,31 @@ test.describe('on a screen as sharp as the picture', () => {
     expect(painted.wrong).toBe('');
   });
 });
+
+test('in every language the longest texts and numbers stay on the paper', async ({ page }) => {
+  // Long entries and a mirror: the longest answer sentence and the widest numbers.
+  await freeWith(page, ['-9,5', '-8,5', '-7,5', '6,5', '-9,5', '5,5', '-4,5', '3,5', '-9,5']);
+  const outside = (sheet: ReturnType<typeof task>) =>
+    sheet.evaluate((svg) => {
+      const box = svg.getBoundingClientRect();
+      const unit = box.width / 800;
+      return [...svg.querySelectorAll('text')]
+        .filter((text) => {
+          const r = text.getBoundingClientRect();
+          return r.left < box.left + 8 * unit || r.right > box.right - 8 * unit || r.bottom > box.bottom - 6 * unit;
+        })
+        .map((text) => text.textContent);
+    });
+  for (const [code, showAnswer, showTask] of [
+    ['TK', 'Jogaby görkez', 'Ýumşy görkez'],
+    ['RU', 'Показать ответ', 'Показать задачу'],
+    ['EN', 'Show the answer', 'Show the task'],
+  ] as const) {
+    await page.getByRole('button', { name: new RegExp(`^${code}`) }).click();
+    expect(await outside(task(page)), `${code}, task`).toEqual([]);
+    await button(page, showAnswer).click();
+    await expect(answer(page)).toHaveAccessibleName(/-9,5|-9\.5/);
+    expect(await outside(answer(page)), `${code}, answer`).toEqual([]);
+    await button(page, showTask).click();
+  }
+});

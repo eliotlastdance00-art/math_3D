@@ -109,6 +109,8 @@ Kesik 3D-niňki ýaly: bir SVG kagyz, çap we PNG. Ýumuşda matrisa we sorag, j
 
 **Karar (M6):** kagyza ekrandaky matrisa geçýär (ýumuş tertibinde ýumşuň matrisasy, erkin tertipde ýazylany) we suraty nähili aýlanan bolsa, şeýle çyzylýar. Ýumuşda dört sorag bar: det A, göwrüm näçe esse üýtgeýär, ýasymy ýa-da aýna şekilimi, A·i, A·j, A·k. Çyzgyda oklar we başky kub bar. Çäk (frame) jogapdaky bilen birmeňzeş, şonuň üçin talybyň çyzan täze kuby jogapdaky ýerine düşýär. Jogapda her soraga belgili jogap, täze kub, başky kub nokatly çyzyk bilen. Ady astynda «Topary» ýazylýar (talyplar üçin). Kagyz reňkleri diňe ak, gara we çal: PNG-ä öwürmek CSS üýtgeýänlerini okap bilmeýär. Kesik bilen umumy bölekler: `Worksheets` (çap, PNG, jogap düwmesi) we `Sheet` (indi tekstiň arasynda formula üçin orun berýär).
 
+**Karar (M7, barlag):** telefonda surat diňe aşakda fokusly meýdana we onuň ýalňyşlyk ýazgysyna 120 px galanda berkidilýär (WCAG 2.2, 2.4.11 Focus Not Obscured). Görünýän beýiklik `visualViewport`-dan alynýar: ekran klawiaturasy, ulaltmak (200 %, 400 %) we pes ekran hasaba alynýar. Pes giň ekranda (ýatyk telefon) surat sütüni ekranyň beýikliginde, surat kiçelýär, süýşüriji we düwme bir setirde. Matrisa meýdançalary adaty tekst meýdany bolup galýar: iOS-da `inputmode="decimal"` we `"numeric"` klawiaturalarynda minus ýok (WebKit bug 193825), Parliament design system hem onluk sanlar üçin şol inputmode-lary maslahat bermeýär. Klawiatura bilen ähli düwmelere Tab bilen ýetilýär, fokus halkasy görünýär (barlandy). Hakyky telefonda, Safari-de we Firefox-da barlanmady.
+
 ## 8. Diller we adalgalar
 
 Türkmen adalgalary [1] we [2] kitaplardan alyndy (sahypalar kitabyň öz belgisi).
@@ -198,3 +200,6 @@ Her ädim bir issue we bir PR, her ädimden soň görüp bolýan netije.
 5. LinVis: <https://github.com/guoquan/LinVis>; MatVis: <https://github.com/shadanan/matvis>
 6. Volume scaling 3D (kesgitleýji göwrüm hökmünde): <https://dmccreary.github.io/linear-algebra/sims/volume-scaling-3d>
 7. linalg.dev: <https://www.github.com/cristianpjensen/linalg.dev>
+8. W3C, Understanding SC 2.4.11 Focus Not Obscured (Minimum): <https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html>
+9. WebKit bug 193825 (onluk klawiaturada minus ýok): <https://bugs.webkit.org/show_bug.cgi?id=193825>
+10. UK Parliament design system, Text input: <https://designsystem.parliament.uk/forms/text-input/>

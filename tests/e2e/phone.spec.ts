@@ -1,0 +1,67 @@
+import { expect, test, type Page } from '@playwright/test';
+
+const stage = (page: Page) => page.locator('.matrix-page .stage');
+const entries = (page: Page) => page.locator('main input.entry');
+
+/** Is the middle of the element the element itself, not something pinned over it? */
+const isUncovered = (page: Page, index: number) =>
+  entries(page).nth(index).evaluate((input) => {
+    const { left, top, width, height } = input.getBoundingClientRect();
+    return document.elementFromPoint(left + width / 2, top + height / 2) === input;
+  });
+
+async function openFree(page: Page) {
+  await page.goto('/#matrisa');
+  await page.evaluate(() => document.fonts.ready);
+  await page.getByRole('button', { name: 'Erkin', exact: true }).click();
+}
+
+test('on a phone the picture stays in sight while the matrix is typed, and covers no field', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await openFree(page);
+  await expect(stage(page)).toHaveAttribute('data-pinned');
+  for (let i = 0; i < 9; i++) {
+    await entries(page).nth(i).focus();
+    expect(await isUncovered(page, i), `field ${i + 1}`).toBe(true);
+  }
+  const top = await stage(page).evaluate((element) => element.getBoundingClientRect().bottom);
+  expect(top).toBeGreaterThan(0);
+});
+
+for (const [name, size] of [
+  ['a page zoomed to 200 %', { width: 640, height: 400 }],
+  ['a page zoomed to 400 %', { width: 320, height: 256 }],
+] as const) {
+  test(`on ${name} the picture is not pinned and every field can be reached`, async ({ page }) => {
+    await page.setViewportSize(size);
+    await openFree(page);
+    await expect(stage(page)).not.toHaveAttribute('data-pinned');
+    for (let i = 0; i < 9; i++) {
+      await entries(page).nth(i).focus();
+      expect(await isUncovered(page, i), `field ${i + 1}`).toBe(true);
+    }
+  });
+}
+
+test('when the keyboard takes half the screen the picture lets go, and pins again after', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 667 });
+  await openFree(page);
+  await expect(stage(page)).toHaveAttribute('data-pinned');
+  // The visual viewport is what the on-screen keyboard shrinks.
+  await page.setViewportSize({ width: 375, height: 340 });
+  await expect(stage(page)).not.toHaveAttribute('data-pinned');
+  await entries(page).nth(8).focus();
+  expect(await isUncovered(page, 8)).toBe(true);
+  await page.setViewportSize({ width: 375, height: 667 });
+  await expect(stage(page)).toHaveAttribute('data-pinned');
+});
+
+test('a phone on its side keeps the slider and its button in sight', async ({ page }) => {
+  await page.setViewportSize({ width: 844, height: 390 });
+  await openFree(page);
+  for (const control of [page.getByRole('slider'), page.getByRole('button', { name: 'Geçişi görkez' })]) {
+    await expect(control).toBeInViewport({ ratio: 1 });
+  }
+  await page.mouse.wheel(0, 600);
+  await expect(page.getByRole('button', { name: 'Geçişi görkez' })).toBeInViewport({ ratio: 1 });
+});
