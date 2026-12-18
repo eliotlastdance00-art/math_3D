@@ -4,7 +4,7 @@ import { useI18n } from '../../i18n/I18nProvider';
 import { determinant } from '../../domain/matrix';
 import { effectSentence } from '../text/effectSentence';
 import { MatrixFields } from '../molecules/MatrixFields';
-import { ModeSwitch } from '../molecules/ModeSwitch';
+import { MODES, ModeSwitch } from '../molecules/ModeSwitch';
 import { PresetPicker } from '../molecules/PresetPicker';
 import { TransitionControl } from '../molecules/TransitionControl';
 import { MatrixStage } from '../organisms/MatrixStage';
@@ -52,7 +52,7 @@ export function MatrixPage() {
         </div>
         <main>
           <h1>{m.matrix.heading}</h1>
-          <ModeSwitch label={m.matrix.modeGroup} names={m.matrix.modes} value={model.mode} onChange={model.choose} />
+          <ModeSwitch label={m.matrix.modeGroup} options={MODES} names={m.matrix.modes} value={model.mode} onChange={model.choose} />
           {model.mode === 'task' ? (
             <MatrixTaskPanel task={model.task} guess={model.guess} onGuess={model.answer} onNewTask={model.newTask} />
           ) : (

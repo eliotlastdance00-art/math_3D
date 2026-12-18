@@ -107,6 +107,15 @@ export interface Messages {
     turnLabel: string;
     tip: string;
     presets: { label: string; own: string; names: Record<SurfacePresetName, string> };
+    cutGroup: string;
+    cuts: { level: string; alongX: string; alongY: string };
+    cutAbout: { level: string; alongX: string; alongY: string };
+    levelNote: (c: string) => string;
+    levelNone: (c: string) => string;
+    /** `axis` is x or y; `angle` is α for x and β for y, as in the book. */
+    slope: (axis: string, angle: string, point: string, value: string) => string;
+    trend: { up: (axis: string) => string; down: (axis: string) => string; flat: (axis: string) => string };
+    noSlope: string;
   };
   sheet: {
     link: string;

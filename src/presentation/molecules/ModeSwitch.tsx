@@ -1,21 +1,23 @@
 import { ToggleButton } from '../atoms/ToggleButton';
 
 export type Mode = 'task' | 'free';
-const MODES: readonly Mode[] = ['task', 'free'];
+export const MODES: readonly Mode[] = ['task', 'free'];
 
-interface Props {
+interface Props<Option extends string> {
   label: string;
-  names: Record<Mode, string>;
-  value: Mode;
-  onChange: (mode: Mode) => void;
+  options: readonly Option[];
+  names: Record<Option, string>;
+  value: Option;
+  onChange: (option: Option) => void;
 }
 
-export function ModeSwitch({ label, names, value, onChange }: Props) {
+/** One choice of a few, as pills: task or free, and which cut. */
+export function ModeSwitch<Option extends string>({ label, options, names, value, onChange }: Props<Option>) {
   return (
     <div className="modes" role="group" aria-label={label}>
-      {MODES.map((mode) => (
-        <ToggleButton key={mode} pressed={mode === value} onClick={() => onChange(mode)}>
-          {names[mode]}
+      {options.map((option) => (
+        <ToggleButton key={option} pressed={option === value} onClick={() => onChange(option)}>
+          {names[option]}
         </ToggleButton>
       ))}
     </div>

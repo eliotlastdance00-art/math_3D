@@ -71,3 +71,26 @@ export function levelSegments(f: Formula, c: number, square: Square, cells: numb
   }
   return segments;
 }
+
+export type Point3 = readonly [number, number, number];
+
+/**
+ * The curve where the plane y = at (along 'x') or x = at (along 'y') cuts the surface,
+ * as runs of points: a run ends where the function is not defined.
+ */
+export function sectionCurve(f: Formula, along: 'x' | 'y', at: number, { from, to }: Square, steps: number): Point3[][] {
+  const runs: Point3[][] = [];
+  let run: Point3[] = [];
+  for (let i = 0; i <= steps; i++) {
+    const t = from + ((to - from) * i) / steps;
+    const [x, y] = along === 'x' ? [t, at] : [at, t];
+    const z = f(x, y);
+    if (Number.isFinite(z)) run.push([x, y, z]);
+    else if (run.length) {
+      runs.push(run);
+      run = [];
+    }
+  }
+  if (run.length) runs.push(run);
+  return runs.filter((points) => points.length > 1);
+}

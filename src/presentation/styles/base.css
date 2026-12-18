@@ -806,3 +806,36 @@ figcaption strong {
   border-style: dashed;
   border-color: var(--cut);
 }
+.slider-field {
+  display: grid;
+  grid-template-columns: 2.5ch minmax(0, 1fr) 5ch;
+  align-items: center;
+  gap: 12px;
+  max-width: 420px;
+  font-size: 18px;
+  font-weight: 600;
+}
+.slider-field input {
+  width: 100%;
+  min-height: 44px;
+  accent-color: var(--solid-low);
+}
+.slider-field output {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+.point-a circle {
+  fill: var(--axis-k);
+  stroke: var(--field);
+  stroke-width: 2.5px;
+}
+.surface-scene .point-a text {
+  font-size: 18px;
+  font-weight: 700;
+  fill: var(--axis-k);
+}
+.tangent {
+  stroke: var(--axis-k);
+  stroke-width: 3.5px;
+  stroke-linecap: round;
+}

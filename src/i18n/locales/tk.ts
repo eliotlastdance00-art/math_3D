@@ -140,6 +140,22 @@ export const tk: Messages = {
         book: 'Kitapdaky mysal: x² sin y',
       },
     },
+    cutGroup: 'Kesik',
+    cuts: { level: 'z = C', alongX: 'y = y₀', alongY: 'x = x₀' },
+    cutAbout: {
+      level: 'Dereje çyzygy: üsti z = C tekizlik bilen kes.',
+      alongX: 'x boýunça hususy önüm: üsti y = y₀ tekizlik bilen kes.',
+      alongY: 'y boýunça hususy önüm: üsti x = x₀ tekizlik bilen kes.',
+    },
+    levelNote: (c) => `Kesik aşakdaky xy tekizlige geçirildi: bu f(x, y) = ${c} dereje çyzygy.`,
+    levelNone: (c) => `z = ${c} tekizlik üsti kesmeýär: f(x, y) = ${c} dereje çyzygy ýok.`,
+    slope: (axis, angle, point, value) => `A${point} nokatda f′${axis} = tg ${angle} ≈ ${value}.`,
+    trend: {
+      up: (axis) => `Galtaşýan ýokary galýar: ${axis} ulaldygyça funksiýa artýar.`,
+      down: (axis) => `Galtaşýan aşak düşýär: ${axis} ulaldygyça funksiýa kemelýär.`,
+      flat: (axis) => `Galtaşýan O${axis} okuna paralel: bu ugurda funksiýa üýtgemeýär.`,
+    },
+    noSlope: 'Bu nokatda funksiýa kesgitlenmedik ýa-da hususy önüm ýok.',
   },
   sheet: {
     link: 'Mugallym üçin: ýumuş kagyzy',

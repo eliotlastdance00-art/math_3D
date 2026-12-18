@@ -140,6 +140,22 @@ export const en: Messages = {
         book: 'From the textbook: x² sin y',
       },
     },
+    cutGroup: 'Cut',
+    cuts: { level: 'z = C', alongX: 'y = y₀', alongY: 'x = x₀' },
+    cutAbout: {
+      level: 'Level curve: cut the surface with the plane z = C.',
+      alongX: 'Partial derivative in x: cut the surface with the plane y = y₀.',
+      alongY: 'Partial derivative in y: cut the surface with the plane x = x₀.',
+    },
+    levelNote: (c) => `The cut is carried down to the xy plane: it is the level curve f(x, y) = ${c}.`,
+    levelNone: (c) => `The plane z = ${c} does not meet the surface: there is no level curve f(x, y) = ${c}.`,
+    slope: (axis, angle, point, value) => `At A${point}, f′${axis} = tan ${angle} ≈ ${value}.`,
+    trend: {
+      up: (axis) => `The tangent rises: as ${axis} grows, the function grows.`,
+      down: (axis) => `The tangent falls: as ${axis} grows, the function decreases.`,
+      flat: (axis) => `The tangent is parallel to the ${axis}-axis: the function does not change this way.`,
+    },
+    noSlope: 'Here the function is not defined, or the partial derivative does not exist.',
   },
   sheet: {
     link: 'For teachers: worksheet',

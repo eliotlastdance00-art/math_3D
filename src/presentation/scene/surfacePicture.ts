@@ -39,18 +39,26 @@ export interface SurfaceFace {
   /** Whether the viewer sees the upper side. */
   isTop: boolean;
   depth: number;
+  /** On the viewer's side of the cutting plane: drawn faintly, so the cut stays in sight. */
+  isFaded: boolean;
 }
 
-/** Keeps the part of a polygon on one side of the plane z = level. */
-function clip(points: Vec3[], level: number, keepBelow: boolean): Vec3[] {
-  const inside = (p: Vec3) => (keepBelow ? p[2] <= level : p[2] >= level);
+/** A cutting plane x = at, y = at or z = at (axis 0, 1 or 2). */
+export interface CutPlane {
+  axis: 0 | 1 | 2;
+  at: number;
+}
+
+/** Keeps the part of a polygon on one side of the plane where coordinate `axis` = level. */
+function clip(points: Vec3[], axis: 0 | 1 | 2, level: number, keepBelow: boolean): Vec3[] {
+  const inside = (p: Vec3) => (keepBelow ? p[axis] <= level : p[axis] >= level);
   const kept: Vec3[] = [];
   points.forEach((p, i) => {
     const q = points[(i + 1) % points.length]!;
     if (inside(p)) kept.push(p);
     if (inside(p) !== inside(q)) {
-      const t = (level - p[2]) / (q[2] - p[2]);
-      kept.push([p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t, level]);
+      const t = (level - p[axis]) / (q[axis] - p[axis]);
+      kept.push([p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t, p[2] + (q[2] - p[2]) * t]);
     }
   });
   return kept;
@@ -60,8 +68,11 @@ function clip(points: Vec3[], level: number, keepBelow: boolean): Vec3[] {
  * The cells of the surface as polygons, cut to the clipping box. A cell with a corner where
  * the function is not defined is left out, so no false surface is drawn across a gap.
  */
-export function surfaceFaces({ xs, z }: Grid, view: View): SurfaceFace[] {
+export function surfaceFaces({ xs, z }: Grid, view: View, cut: CutPlane | null = null): SurfaceFace[] {
   const faces: SurfaceFace[] = [];
+  // Which side of the cutting plane the viewer is on.
+  const unitAxis = (axis: 0 | 1 | 2): Vec3 => [axis === 0 ? 1 : 0, axis === 1 ? 1 : 0, axis === 2 ? 1 : 0];
+  const viewerAbove = cut ? nearness(unitAxis(cut.axis), view) > 0 : false;
   for (let row = 0; row + 1 < xs.length; row++) {
     for (let col = 0; col + 1 < xs.length; col++) {
       const [x0, x1, y0, y1] = [xs[col]!, xs[col + 1]!, xs[row]!, xs[row + 1]!];
@@ -73,10 +84,20 @@ export function surfaceFaces({ xs, z }: Grid, view: View): SurfaceFace[] {
         [x0, y1, z[row + 1]![col]!],
       ];
       if (corners.some((p) => !Number.isFinite(p[2]))) continue;
-      const points = clip(clip(corners, Z_CLIP.max, true), Z_CLIP.min, false);
+      const points = clip(clip(corners, 2, Z_CLIP.max, true), 2, Z_CLIP.min, false);
       if (points.length < 3) continue;
       const normal = unit(cross(sub(corners[2]!, corners[0]!), sub(corners[3]!, corners[1]!)));
-      faces.push({ points, normal, isTop: nearness(normal, view) > 0, depth: nearness(mean(points), view) });
+      const isTop = nearness(normal, view) > 0;
+      const parts = cut
+        ? [
+            { points: clip(points, cut.axis, cut.at, true), isFaded: !viewerAbove },
+            { points: clip(points, cut.axis, cut.at, false), isFaded: viewerAbove },
+          ]
+        : [{ points, isFaded: false }];
+      for (const part of parts) {
+        if (part.points.length < 3) continue;
+        faces.push({ points: part.points, normal, isTop, depth: nearness(mean(part.points), view), isFaded: part.isFaded });
+      }
     }
   }
   return faces;

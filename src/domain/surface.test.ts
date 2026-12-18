@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { levelSegments, partialX, partialY, sampleGrid, SQUARE } from './surface';
+import { levelSegments, partialX, partialY, sampleGrid, sectionCurve, SQUARE } from './surface';
 
 const bowl = (x: number, y: number) => x * x + y * y;
 
@@ -50,5 +50,21 @@ describe('levelSegments', () => {
     expect(levelSegments(bowl, -1, SQUARE, 40)).toEqual([]);
     const segments = levelSegments((x, y) => Math.log(x) + y, 0, SQUARE, 40);
     for (const segment of segments) for (const [x] of segment) expect(x).toBeGreaterThan(0);
+  });
+});
+
+describe('sectionCurve', () => {
+  it('the plane y = 1 cuts x² + y² in the parabola z = x² + 1', () => {
+    const [run, ...rest] = sectionCurve(bowl, 'x', 1, SQUARE, 40);
+    expect(rest).toEqual([]);
+    expect(run).toHaveLength(41);
+    for (const [x, y, z] of run ?? []) {
+      expect(y).toBe(1);
+      expect(z).toBeCloseTo(x * x + 1);
+    }
+  });
+  it('breaks where the function is not defined', () => {
+    expect(sectionCurve((x) => 1 / x, 'x', 0, SQUARE, 40)).toHaveLength(2);
+    expect(sectionCurve((_, y) => Math.sqrt(y), 'y', 0, SQUARE, 40)[0]?.[0]?.[1]).toBe(0);
   });
 });
