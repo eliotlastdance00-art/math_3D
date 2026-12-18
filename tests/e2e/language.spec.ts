@@ -1,4 +1,21 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
+
+/** Texts cut off or outside the screen, and "the page" when it scrolls sideways. */
+const problemsOnScreen = (page: Page) =>
+  page.evaluate(() => {
+    const texts = [...document.querySelectorAll<HTMLElement>('body *:not(svg, svg *)')].filter((element) =>
+      [...element.childNodes].some((node) => node instanceof Text && node.data.trim()),
+    );
+    const cut = texts.filter((element) => {
+      const { left, right } = element.getBoundingClientRect();
+      const isClipped = element.clientWidth > 0 && element.scrollWidth > element.clientWidth + 1;
+      return left < 0 || right > innerWidth || isClipped;
+    });
+    return [
+      ...(document.documentElement.scrollWidth > innerWidth ? ['the page'] : []),
+      ...cut.map((element) => element.textContent),
+    ];
+  });
 
 const heading = {
   tk: 'Jisimi kes, içini gör',
@@ -47,29 +64,29 @@ for (const width of [360, 720, 1280]) {
   test(`fits a ${width} px screen in every language, before and after the cut`, async ({ page }) => {
     await page.setViewportSize({ width, height: 740 });
     await page.goto('/');
+    await expect(page.getByRole('link', { name: 'Kesik' })).toHaveAttribute('aria-current', 'page');
     for (const code of ['TK', 'RU', 'EN']) {
       await page.getByRole('button', { name: new RegExp(`^${code}`) }).click();
       for (let solid = 0; solid < 5; solid++) {
         await page.locator('.solids button').nth(solid).click();
         for (const step of ['before', 'after']) {
           if (step === 'after') await page.locator('.guesses button').first().click();
-          const problems = await page.evaluate(() => {
-            const texts = [...document.querySelectorAll<HTMLElement>('body *:not(svg, svg *)')].filter((element) =>
-              [...element.childNodes].some((node) => node instanceof Text && node.data.trim()),
-            );
-            const cut = texts.filter((element) => {
-              const { left, right } = element.getBoundingClientRect();
-              const isClipped = element.clientWidth > 0 && element.scrollWidth > element.clientWidth + 1;
-              return left < 0 || right > innerWidth || isClipped;
-            });
-            return [
-              ...(document.documentElement.scrollWidth > innerWidth ? ['the page'] : []),
-              ...cut.map((element) => element.textContent),
-            ];
-          });
+          const problems = await problemsOnScreen(page);
           expect(problems, `${code}, solid ${solid}, ${step} the cut`).toEqual([]);
         }
       }
+    }
+  });
+}
+
+for (const width of [360, 720, 1280]) {
+  test(`the Matrisa page fits a ${width} px screen in every language`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 740 });
+    await page.goto('/#matrisa');
+    for (const code of ['TK', 'RU', 'EN']) {
+      await page.getByRole('button', { name: new RegExp(`^${code}`) }).click();
+      await expect(page.getByRole('navigation').getByRole('link').nth(1)).toHaveAttribute('aria-current', 'page');
+      expect(await problemsOnScreen(page), code).toEqual([]);
     }
   });
 }

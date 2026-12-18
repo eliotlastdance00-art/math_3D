@@ -38,11 +38,13 @@ describe('saved language', () => {
 describe('messages', () => {
   it.each(LANGUAGES)('%s has no empty text', (language) => {
     const m = messages[language];
-    const { solids, polygons, pointLabel, pointPlace, yes, no, now, why, shapeLabel, area, wrongGuess, sizeNames, sheet, ...texts } = m;
+    const { solids, polygons, pointLabel, pointPlace, yes, no, now, why, shapeLabel, area, wrongGuess, sizeNames, sheet, matrix, tools, ...texts } = m;
     const all = {
       ...texts,
       ...solids,
       ...sizeNames,
+      ...Object.fromEntries(Object.entries(tools).map(([key, text]) => [`tools.${key}`, text])),
+      ...Object.fromEntries(Object.entries(matrix).map(([key, text]) => [`matrix.${key}`, text])),
       ...Object.fromEntries(Object.entries(sheet).filter(([, text]) => typeof text === 'string')),
       pointOn: sheet.pointOn('P', 'C', 'D', '2,5'),
       sheetResult: sheet.result('XYZ'),

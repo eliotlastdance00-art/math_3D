@@ -40,6 +40,14 @@ export interface Messages {
   /** For screen readers: which edge, and how far from its first vertex. */
   pointPlace: (from: string, to: string, distance: string) => string;
   languageGroup: string;
+  /** Names the menu of tools for screen readers. */
+  toolGroup: string;
+  /** Menu names: the school term in the reader's language. The brand already says 3D. */
+  tools: { kesik: string; matrisa: string };
+  matrix: {
+    pageTitle: string;
+    soon: string;
+  };
   sheet: {
     link: string;
     heading: string;

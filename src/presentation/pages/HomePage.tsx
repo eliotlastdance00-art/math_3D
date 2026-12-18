@@ -1,15 +1,15 @@
 import { useRef } from 'react';
 import { useI18n } from '../../i18n/I18nProvider';
-import { LanguageSwitcher } from '../molecules/LanguageSwitcher';
 import { SolidPicker } from '../molecules/SolidPicker';
 import { SizeFields } from '../molecules/SizeFields';
 import { CutPanel } from '../organisms/CutPanel';
 import { CutStage } from '../organisms/CutStage';
+import { SiteHeader } from '../organisms/SiteHeader';
 import { Worksheets } from '../organisms/Worksheets';
 import { useCutModel } from './useCutModel';
 
 export function HomePage() {
-  const { language, setLanguage, m } = useI18n();
+  const { m } = useI18n();
   const { solid, points, view, gap, result, ...model } = useCutModel();
   const { kind } = solid.spec;
   const stage = useRef<HTMLDivElement>(null);
@@ -29,10 +29,7 @@ export function HomePage() {
     <>
       <div className="home">
         <div className="stage">
-          <header>
-            <span className="brand">Kesik 3D</span>
-            <LanguageSwitcher label={m.languageGroup} value={language} onChange={setLanguage} />
-          </header>
+          <SiteHeader tool="kesik" />
           <SolidPicker label={m.solidGroup} names={m.solids} value={kind} onChange={model.start} />
           <CutStage
             ref={stage}

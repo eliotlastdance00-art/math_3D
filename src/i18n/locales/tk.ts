@@ -17,7 +17,7 @@ function given(spec: SolidSpec): string {
 }
 
 export const tk: Messages = {
-  pageTitle: 'Kesik 3D: jisimi tekizlik bilen kes',
+  pageTitle: 'Kesik: jisimi tekizlik bilen kes',
   heading: 'Jisimi kes, içini gör',
   ask: 'Kesik näçeburçluk bolar?',
   how: 'Kesigiň şeklini P, Q, R nokatlar kesgitleýär: olardan diňe bir tekizlik geçýär. Ilki jogabyny çakla, soň kesip göreris.',
@@ -46,6 +46,13 @@ export const tk: Messages = {
   pointLabel: (name) => `${name} nokat`,
   pointPlace: (from, to, distance) => `${from}${to} gapyrga, ${from} depeden ${distance} sm`,
   languageGroup: 'Dil',
+  toolGroup: 'Gurallar',
+  tools: { kesik: 'Kesik', matrisa: 'Matrisa' },
+  matrix: {
+    pageTitle: 'Matrisa: matrisa giňişligi nähili üýtgedýär',
+    soon:
+      'Bu bölüm taýýarlanýar. Matrisanyň sanlaryny ýazarsyň we giňişligiň nähili üýtgeýändigini görersiň: kub süýnýär, aýlanýar ýa-da ýasy bolýar.',
+  },
   sheet: {
     link: 'Mugallym üçin: ýumuş kagyzy',
     heading: 'Ýumuş kagyzy',

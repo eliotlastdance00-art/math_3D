@@ -17,7 +17,7 @@ function given(spec: SolidSpec): string {
 }
 
 export const en: Messages = {
-  pageTitle: 'Kesik 3D: cut a solid with a plane',
+  pageTitle: 'Cross-sections: cut a solid with a plane',
   heading: 'Cut a solid and look inside',
   ask: 'What shape will the cross-section be?',
   how: 'Points P, Q and R decide the shape: only one plane passes through them. Guess the answer first, then we make the cut.',
@@ -46,6 +46,13 @@ export const en: Messages = {
   pointLabel: (name) => `Point ${name}`,
   pointPlace: (from, to, distance) => `Edge ${from}${to}, ${distance} cm from vertex ${from}`,
   languageGroup: 'Language',
+  toolGroup: 'Tools',
+  tools: { kesik: 'Cross-sections', matrisa: 'Matrices' },
+  matrix: {
+    pageTitle: 'Matrices: how a matrix changes space',
+    soon:
+      'This part is being built. You will type the numbers of a matrix and see how space changes: the cube stretches, turns or goes flat.',
+  },
   sheet: {
     link: 'For teachers: worksheet',
     heading: 'Worksheet',

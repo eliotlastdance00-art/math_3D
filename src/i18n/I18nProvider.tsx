@@ -20,7 +20,6 @@ export function I18nProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = language;
-    document.title = messages[language].pageTitle;
   }, [language]);
 
   const value = useMemo<I18n>(
