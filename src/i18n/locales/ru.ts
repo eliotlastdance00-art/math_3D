@@ -76,6 +76,18 @@ export const ru: Messages = {
     right: (answer) => `Верно, ${answer}!`,
     wrong: (answer) => `Нет, ответ: ${answer}`,
     yourGuess: (guess) => `Твой ответ: ${guess}.`,
+    presets: {
+      label: 'Готовые примеры',
+      own: 'Своя матрица',
+      names: {
+        identity: 'Единичная матрица (E)',
+        turn: 'Поворот на 90° вокруг оси z',
+        stretch: 'Растяжение вдоль оси x в 2 раза',
+        shear: 'Сдвиг',
+        mirror: 'Отражение относительно плоскости xy',
+        projection: 'Проекция на плоскость xy',
+      },
+    },
     explain: {
       volume: (det, factor) => `det A = ${det}, поэтому объём умножается на |det A| = ${factor}.`,
       volumeFlat: 'det A = 0: куб становится плоским, объёма не остаётся.',

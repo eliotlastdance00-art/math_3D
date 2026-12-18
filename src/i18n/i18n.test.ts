@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatNumber } from './format';
+import { formatExact, formatNumber } from './format';
 import { LANGUAGES, loadLanguage, saveLanguage } from './language';
 import { messages } from './messages';
 
@@ -17,6 +17,17 @@ describe('formatNumber', () => {
     [-0.04, 'en', '0'],
   ] as const)('%d in %s is %s', (value, language, expected) => {
     expect(formatNumber(value, language)).toBe(expected);
+  });
+});
+
+describe('formatExact', () => {
+  it.each([
+    [0.125, 'tk', '0,125'],
+    [-2, 'en', '-2'],
+    [-0, 'ru', '0'],
+    [13.5, 'en', '13.5'],
+  ] as const)('%d in %s is %s', (value, language, expected) => {
+    expect(formatExact(value, language)).toBe(expected);
   });
 });
 
@@ -50,6 +61,8 @@ describe('messages', () => {
       ...Object.fromEntries(Object.entries(matrix.ask).map(([key, ask]) => [`ask.${key}`, typeof ask === 'string' ? ask : ask('k')])),
       ...Object.fromEntries(Object.entries(matrix.explain).filter(([, text]) => typeof text === 'string').map(([key, text]) => [`explain.${key}`, text])),
       vector: matrix.vector(['1', '2', '3']),
+      presetLabel: matrix.presets.label + matrix.presets.own,
+      ...matrix.presets.names,
       verdicts: matrix.right('X') + matrix.wrong('X') + matrix.yourGuess('X'),
       explained: matrix.explain.volume('-2', '2') + matrix.explain.notFlat('2') + matrix.explain.notMirror('2') + matrix.explain.arrow('k', 3, '(1; 2; 3)'),
       ...Object.fromEntries(Object.entries(sheet).filter(([, text]) => typeof text === 'string')),

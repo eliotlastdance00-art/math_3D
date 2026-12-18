@@ -4,6 +4,7 @@ import { at } from '../../domain/at';
 import { determinant } from '../../domain/matrix';
 import { useI18n } from '../../i18n/I18nProvider';
 import { ChoiceButtons } from '../molecules/ChoiceButtons';
+import { effectSentence } from '../text/effectSentence';
 import { MatrixFields } from '../molecules/MatrixFields';
 
 const BASES = ['i', 'j', 'k'] as const;
@@ -18,7 +19,7 @@ interface Props {
 
 /** Predict, observe, explain: the question, then the verdict and why. */
 export function MatrixTaskPanel({ task, guess, onGuess, onNewTask }: Props) {
-  const { m, n, language } = useI18n();
+  const { m, n, exact, language } = useI18n();
   const t = m.matrix;
   const heading = useRef<HTMLHeadingElement>(null);
   const isPressed = useRef(false);
@@ -83,11 +84,10 @@ export function MatrixTaskPanel({ task, guess, onGuess, onNewTask }: Props) {
 
   function explain(): string {
     const det = determinant(task.matrix);
-    const shown = n(det);
+    const shown = exact(det);
     switch (task.question) {
       case 'volume':
-        if (det === 0) return t.explain.volumeFlat;
-        return [t.explain.volume(shown, n(Math.abs(det))), ...(det < 0 ? [t.explain.mirrorNote] : [])].join(' ');
+        return effectSentence(t, exact, det);
       case 'flat':
         return det === 0 ? t.explain.volumeFlat : t.explain.notFlat(shown);
       case 'mirror':

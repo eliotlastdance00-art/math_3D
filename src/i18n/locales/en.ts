@@ -76,6 +76,18 @@ export const en: Messages = {
     right: (answer) => `Correct, ${answer}!`,
     wrong: (answer) => `No, the answer is ${answer}`,
     yourGuess: (guess) => `Your guess: ${guess}.`,
+    presets: {
+      label: 'Ready-made examples',
+      own: 'My own matrix',
+      names: {
+        identity: 'Identity matrix (E)',
+        turn: 'Turn by 90° about the z axis',
+        stretch: 'Stretch along x by 2',
+        shear: 'Shear',
+        mirror: 'Mirror in the xy plane',
+        projection: 'Projection onto the xy plane',
+      },
+    },
     explain: {
       volume: (det, factor) => `det A = ${det}, so the volume is multiplied by |det A| = ${factor}.`,
       volumeFlat: 'det A = 0: the cube goes flat and has no volume left.',

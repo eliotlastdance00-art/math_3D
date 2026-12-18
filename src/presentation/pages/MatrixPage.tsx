@@ -1,7 +1,10 @@
 import { useRef } from 'react';
 import { useI18n } from '../../i18n/I18nProvider';
+import { determinant } from '../../domain/matrix';
+import { effectSentence } from '../text/effectSentence';
 import { MatrixFields } from '../molecules/MatrixFields';
 import { ModeSwitch } from '../molecules/ModeSwitch';
+import { PresetPicker } from '../molecules/PresetPicker';
 import { TransitionControl } from '../molecules/TransitionControl';
 import { MatrixStage } from '../organisms/MatrixStage';
 import { MatrixTaskPanel } from '../organisms/MatrixTaskPanel';
@@ -11,7 +14,7 @@ import { usePinnedStage } from './usePinnedStage';
 
 /** Same layout as Kesik: the picture on the left, the matrix on the right. On a phone the picture stays in sight. */
 export function MatrixPage() {
-  const { m } = useI18n();
+  const { m, exact } = useI18n();
   const model = useMatrixModel();
   const stage = useRef<HTMLDivElement>(null);
   const column = useRef<HTMLDivElement>(null);
@@ -49,7 +52,17 @@ export function MatrixPage() {
         ) : (
           <>
             <p>{m.matrix.intro}</p>
+            <PresetPicker
+              label={m.matrix.presets.label}
+              own={m.matrix.presets.own}
+              names={m.matrix.presets.names}
+              value={model.preset}
+              onPick={model.pick}
+            />
             <MatrixFields matrix={model.matrix} onChange={model.change} />
+            <p className="readout" aria-live="polite">
+              {effectSentence(m.matrix, exact, determinant(model.matrix))}
+            </p>
           </>
         )}
       </main>

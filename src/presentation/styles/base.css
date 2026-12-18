@@ -4,6 +4,10 @@
   box-sizing: border-box;
   min-width: 0;
 }
+/* Keep the scrollbar's place: otherwise a longer text in the panel narrows the page and the picture jumps. */
+html {
+  scrollbar-gutter: stable;
+}
 body {
   margin: 0;
   background: var(--ground);
@@ -435,6 +439,29 @@ button {
   text-transform: none;
 }
 
+/* Matrisa free mode: examples and what det A does */
+.presets {
+  display: grid;
+  gap: 6px;
+  max-width: 360px;
+}
+.presets label {
+  font-size: 15px;
+  font-weight: 600;
+}
+.presets select {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  background: var(--ground);
+  color: var(--ink);
+  font: inherit;
+}
+.readout {
+  font-weight: 600;
+}
+
 /* Task or free: the same pills as Kesik's solid picker */
 .modes {
   display: flex;
@@ -614,6 +641,16 @@ figcaption strong {
   }
   .paper {
     box-shadow: none;
+  }
+}
+
+/* Wide screens: the picture column keeps the screen's height and stays in place, so the panel's
+   text (one line or two) never resizes the picture, and a long panel scrolls past it. */
+@media (min-width: 761px) {
+  .matrix-page .stage {
+    position: sticky;
+    top: 0;
+    height: max(100svh, 620px);
   }
 }
 

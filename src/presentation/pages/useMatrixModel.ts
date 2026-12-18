@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { newMatrixTask, QUESTIONS, type MatrixTask } from '../../application/matrixTask';
+import { PRESETS, presetOf, type PresetName } from '../../application/presets';
 import { IDENTITY, transition, type Matrix3 } from '../../domain/matrix';
 import type { Mode } from '../molecules/ModeSwitch';
 import { frameFor } from '../scene/matrixPicture';
@@ -74,6 +75,16 @@ export function useMatrixModel() {
       stop();
       setFree(next);
       setProgress(1);
+    },
+    preset: mode === 'free' ? presetOf(free) : null,
+    /** An example plays its change from the first cube, so its effect is seen happening. */
+    pick: (name: PresetName) => {
+      const preset = PRESETS.find((p) => p.name === name);
+      if (!preset) return;
+      stop();
+      setFree(preset.matrix);
+      setProgress(0);
+      replay();
     },
     scrub: (value: number) => {
       stop();

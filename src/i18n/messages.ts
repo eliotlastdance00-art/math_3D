@@ -1,3 +1,4 @@
+import type { PresetName } from '../application/presets';
 import type { SizeMeaning } from '../application/sizes';
 import type { SolidKind, SolidSpec } from '../domain/solids';
 import type { Language } from './language';
@@ -70,6 +71,7 @@ export interface Messages {
     right: (answer: string) => string;
     wrong: (answer: string) => string;
     yourGuess: (guess: string) => string;
+    presets: { label: string; own: string; names: Record<PresetName, string> };
     explain: {
       volume: (det: string, factor: string) => string;
       volumeFlat: string;

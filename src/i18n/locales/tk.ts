@@ -76,6 +76,18 @@ export const tk: Messages = {
     right: (answer) => `Dogry, ${answer}!`,
     wrong: (answer) => `Ýok, jogaby: ${answer}`,
     yourGuess: (guess) => `Seniň çaklamaň: ${guess}.`,
+    presets: {
+      label: 'Taýýar mysallar',
+      own: 'Öz matrisam',
+      names: {
+        identity: 'Birlik matrisa (E)',
+        turn: 'z okuň daşyndan 90° aýlamak',
+        stretch: 'x oky boýunça 2 esse süýndürmek',
+        shear: 'Gyşartmak',
+        mirror: 'xy tekizligine görä aýna şekili',
+        projection: 'xy tekizligine proýeksiýa',
+      },
+    },
     explain: {
       volume: (det, factor) => `det A = ${det}, şonuň üçin göwrüm |det A| = ${factor} esse üýtgeýär.`,
       volumeFlat: 'det A = 0: kub ýasy bolýar, göwrümi galmaýar.',

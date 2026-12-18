@@ -49,7 +49,7 @@ test('opens with a task: the matrix is given and the slider waits for the guess'
 test('the right guess is confirmed and explained, many tasks in a row', async ({ page }) => {
   for (let round = 0; round < 12; round++) {
     const answer = await rightAnswer(page);
-    await choices(page).filter({ hasText: answer }).click();
+    await page.getByRole('group', { name: 'Meniň çaklamam:' }).getByRole('button', { name: answer, exact: true }).click();
     const verdict = page.getByRole('heading', { level: 2 });
     await expect(verdict).toHaveText(`Dogry, ${answer.replace(/^(Hawa|Ýok)$/, (word) => word.toLowerCase())}!`);
     await expect(verdict).toBeFocused();
@@ -63,7 +63,7 @@ test('the right guess is confirmed and explained, many tasks in a row', async ({
 
 test('a wrong guess shows the answer and what was guessed', async ({ page }) => {
   const answer = await rightAnswer(page);
-  const wrong = choices(page).filter({ hasNotText: answer }).first();
+  const wrong = choices(page).filter({ hasNotText: new RegExp(`^${answer.replace(/[()]/g, '\\$&')}$`) }).first();
   const guessed = (await wrong.textContent()) ?? '';
   await wrong.click();
   await expect(page.getByRole('heading', { level: 2 })).toHaveText(/^Ýok, jogaby: /);

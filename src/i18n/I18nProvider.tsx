@@ -1,5 +1,5 @@
 import { createContext, use, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { formatNumber, isShownExactly } from './format';
+import { formatExact, formatNumber, isShownExactly } from './format';
 import { loadLanguage, saveLanguage, type Language } from './language';
 import { messages, type Messages } from './messages';
 
@@ -8,6 +8,8 @@ interface I18n {
   setLanguage: (language: Language) => void;
   m: Messages;
   n: (value: number) => string;
+  /** Up to three decimals, for determinants. */
+  exact: (value: number) => string;
   /** "=" only when the rounded number is exact. */
   area: (value: number) => string;
 }
@@ -31,6 +33,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
       },
       m: messages[language],
       n: (number) => formatNumber(number, language),
+      exact: (number) => formatExact(number, language),
       area: (number) =>
         messages[language].area(isShownExactly(number) ? '=' : '≈', formatNumber(number, language)),
     }),

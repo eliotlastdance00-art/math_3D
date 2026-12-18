@@ -101,6 +101,8 @@ Kesik 3D-däki ýaly, jogap düwmeleri diňe çaklama. Netijäni matrisa kesgitl
 
 **Taýýar mysallar:** birlik matrisa, z okuň daşyndan 90° aýlamak, süýndürmek (2, 1, 1), gyşartmak, xy tekizligine görä aýna şekili, xy tekizligine proýeksiýa (det = 0).
 
+**Karar (M5):** taýýar mysallar «Erkin» tertipde adaty saýlaw sanawynda (telefonda ykjam, hemmä tanyş). Mysal saýlananda geçiş başky kubdan oýnalýar. San ýazylsa, sanaw «Öz matrisam» bolýar. Erkin tertipde aşakda jonly ýazgy bar: det A we onuň manysy. Kesgitleýji üç onluk belgä çenli görkezilýär (0,5 ädimli sanlarda det 0,125-iň kratnysy, şonuň üçin takyk). Uly ekranda surat sütüni ekranyň beýikliginde berkidilýär: paneldäki tekstiň uzynlygy suraty ulaltmaýar ýa-da kiçeltmeýär.
+
 ## 7. Ýumuş kagyzy
 
 Kesik 3D-niňki ýaly: bir SVG kagyz, çap we PNG. Ýumuşda matrisa we sorag, jogapda kubuň öňki we soňky çyzgysy we kesgitleýji.
