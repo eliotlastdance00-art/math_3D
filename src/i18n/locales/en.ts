@@ -46,6 +46,12 @@ export const en: Messages = {
   pointLabel: (name) => `Point ${name}`,
   pointPlace: (from, to, distance) => `Edge ${from}${to}, ${distance} cm from vertex ${from}`,
   languageGroup: 'Language',
+  toolGroup: 'Tools',
+  matrix: {
+    pageTitle: 'Matrisa 3D: how a matrix changes space',
+    soon:
+      'This part is being built. You will type the numbers of a matrix and see how space changes: the cube stretches, turns or goes flat.',
+  },
   sheet: {
     link: 'For teachers: worksheet',
     heading: 'Worksheet',

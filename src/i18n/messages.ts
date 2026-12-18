@@ -40,6 +40,12 @@ export interface Messages {
   /** For screen readers: which edge, and how far from its first vertex. */
   pointPlace: (from: string, to: string, distance: string) => string;
   languageGroup: string;
+  /** Names the menu of tools for screen readers. */
+  toolGroup: string;
+  matrix: {
+    pageTitle: string;
+    soon: string;
+  };
   sheet: {
     link: string;
     heading: string;

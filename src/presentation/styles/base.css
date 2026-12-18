@@ -41,11 +41,38 @@ button {
   flex-direction: column;
   background: var(--field);
 }
-.stage header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+/* One row when it fits; else brand and languages above, the menu below. */
+.site-header {
+  container-type: inline-size;
   padding: 16px 24px 8px;
+}
+.site-header .bar {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  grid-template-areas: 'brand tools languages';
+  align-items: center;
+  column-gap: 20px;
+}
+.site-header .brand {
+  grid-area: brand;
+}
+.site-header .tools {
+  grid-area: tools;
+}
+.site-header .languages {
+  grid-area: languages;
+  justify-self: end;
+}
+@container (max-width: 520px) {
+  .site-header .bar {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      'brand languages'
+      'tools tools';
+  }
+  .site-header .tools {
+    margin-left: -10px;
+  }
 }
 .canvas {
   position: relative;
@@ -312,6 +339,39 @@ figcaption strong {
   text-underline-offset: 6px;
 }
 
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+}
+.tools a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 10px;
+  color: inherit;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.tools a:hover {
+  text-decoration: underline 1px;
+  text-underline-offset: 6px;
+}
+.tools [aria-current='page'] {
+  text-decoration: underline 3px;
+  text-underline-offset: 6px;
+}
+
+.matrix .site-header {
+  background: var(--field);
+}
+.matrix main {
+  display: grid;
+  gap: 12px;
+  max-width: calc(64ch + 48px);
+  padding: clamp(24px, 4vw, 56px) 24px;
+}
+
 .solids {
   display: flex;
   flex-wrap: wrap;
@@ -397,8 +457,11 @@ figcaption strong {
     grid-template-columns: 1fr;
     grid-template-rows: auto 1fr;
   }
-  .stage header {
+  .site-header {
     padding: 8px 16px;
+  }
+  .matrix main {
+    padding-inline: 16px;
   }
   .canvas {
     flex: none;

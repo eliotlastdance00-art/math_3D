@@ -46,6 +46,12 @@ export const ru: Messages = {
   pointLabel: (name) => `Точка ${name}`,
   pointPlace: (from, to, distance) => `Ребро ${from}${to}, ${distance} см от вершины ${from}`,
   languageGroup: 'Язык',
+  toolGroup: 'Инструменты',
+  matrix: {
+    pageTitle: 'Matrisa 3D: как матрица меняет пространство',
+    soon:
+      'Этот раздел готовится. Ты будешь вводить числа матрицы и видеть, как меняется пространство: куб растягивается, поворачивается или становится плоским.',
+  },
   sheet: {
     link: 'Для учителя: лист с задачей',
     heading: 'Лист с задачей',

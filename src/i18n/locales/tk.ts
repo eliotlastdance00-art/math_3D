@@ -46,6 +46,12 @@ export const tk: Messages = {
   pointLabel: (name) => `${name} nokat`,
   pointPlace: (from, to, distance) => `${from}${to} gapyrga, ${from} depeden ${distance} sm`,
   languageGroup: 'Dil',
+  toolGroup: 'Gurallar',
+  matrix: {
+    pageTitle: 'Matrisa 3D: matrisa giňişligi nähili üýtgedýär',
+    soon:
+      'Bu bölüm taýýarlanýar. Matrisanyň sanlaryny ýazarsyň we giňişligiň nähili üýtgeýändigini görersiň: kub süýnýär, aýlanýar ýa-da ýasy bolýar.',
+  },
   sheet: {
     link: 'Mugallym üçin: ýumuş kagyzy',
     heading: 'Ýumuş kagyzy',
