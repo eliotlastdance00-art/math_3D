@@ -2,12 +2,13 @@ import { useRef } from 'react';
 import { SURFACE_PRESET_NAMES } from '../../application/surfacePresets';
 import { useI18n } from '../../i18n/I18nProvider';
 import { FormulaField } from '../molecules/FormulaField';
-import { ModeSwitch } from '../molecules/ModeSwitch';
+import { MODES, ModeSwitch } from '../molecules/ModeSwitch';
 import { SliderField } from '../molecules/SliderField';
 import { CUTS } from '../scene/surfaceCuts';
 import type { ScreenPoint } from '../scene/view';
 import { PresetPicker } from '../molecules/PresetPicker';
 import { SiteHeader } from '../organisms/SiteHeader';
+import { SurfaceTaskPanel } from '../organisms/SurfaceTaskPanel';
 import { TurningStage } from '../organisms/TurningStage';
 import { SurfaceScene } from '../scene/SurfaceScene';
 import { usePinnedStage } from './usePinnedStage';
@@ -63,36 +64,49 @@ export function SurfacePage() {
       <main>
         <h1>{t.heading}</h1>
         <p>{t.intro}</p>
-        <PresetPicker
-          label={t.presets.label}
-          own={t.presets.own}
-          options={SURFACE_PRESET_NAMES}
-          names={t.presets.names}
-          value={model.preset}
-          onPick={model.pick}
-        />
-        <FormulaField label={t.formulaLabel} hint={t.formulaHint} value={model.formula} onChange={model.type} />
-        <ModeSwitch label={t.cutGroup} options={CUTS} names={t.cuts} value={model.cut} onChange={model.chooseCut} />
-        <p>{t.cutAbout[model.cut]}</p>
-        {model.cut === 'level' ? (
-          <SliderField
-            label="C"
-            value={model.place.c}
-            min={Math.floor(model.frame.zFrom * 10) / 10}
-            max={Math.ceil(model.frame.zTo * 10) / 10}
-            step={0.1}
-            shown={n(model.place.c)}
-            onChange={model.moveLevel}
+        <ModeSwitch label={m.matrix.modeGroup} options={MODES} names={m.matrix.modes} value={model.mode} onChange={model.choose} />
+        {model.mode === 'task' ? (
+          <SurfaceTaskPanel
+            task={model.task}
+            guess={model.guess}
+            explanation={readout()}
+            onGuess={model.answer}
+            onNewTask={model.newTask}
           />
         ) : (
           <>
-            <SliderField label="x₀" value={model.place.x0} min={-2} max={2} step={0.1} shown={n(model.place.x0)} onChange={(v) => model.movePoint('x0', v)} />
-            <SliderField label="y₀" value={model.place.y0} min={-2} max={2} step={0.1} shown={n(model.place.y0)} onChange={(v) => model.movePoint('y0', v)} />
+            <PresetPicker
+              label={t.presets.label}
+              own={t.presets.own}
+              options={SURFACE_PRESET_NAMES}
+              names={t.presets.names}
+              value={model.preset}
+              onPick={model.pick}
+            />
+            <FormulaField label={t.formulaLabel} hint={t.formulaHint} value={model.formula} onChange={model.type} />
+            <ModeSwitch label={t.cutGroup} options={CUTS} names={t.cuts} value={model.cut} onChange={model.chooseCut} />
+            <p>{t.cutAbout[model.cut]}</p>
+            {model.cut === 'level' ? (
+              <SliderField
+                label="C"
+                value={model.place.c}
+                min={Math.floor(model.frame.zFrom * 10) / 10}
+                max={Math.ceil(model.frame.zTo * 10) / 10}
+                step={0.1}
+                shown={n(model.place.c)}
+                onChange={model.moveLevel}
+              />
+            ) : (
+              <>
+                <SliderField label="x₀" value={model.place.x0} min={-2} max={2} step={0.1} shown={n(model.place.x0)} onChange={(v) => model.movePoint('x0', v)} />
+                <SliderField label="y₀" value={model.place.y0} min={-2} max={2} step={0.1} shown={n(model.place.y0)} onChange={(v) => model.movePoint('y0', v)} />
+              </>
+            )}
+            <p className="readout" aria-live="polite">
+              {readout()}
+            </p>
           </>
         )}
-        <p className="readout" aria-live="polite">
-          {readout()}
-        </p>
       </main>
     </div>
   );

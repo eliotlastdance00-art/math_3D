@@ -3,11 +3,25 @@ import { expect, test, type Page } from '@playwright/test';
 const formula = (page: Page) => page.getByRole('textbox', { name: 'z = f(x, y) funksiýanyň formulasy' });
 const examples = (page: Page) => page.getByRole('combobox', { name: 'Taýýar mysallar' });
 const faces = (page: Page) => page.locator('.surface-scene polygon:not(.axes polygon)');
+const readout = (page: Page) => page.locator('main .readout');
+const cut = (page: Page, name: string) => page.getByRole('group', { name: 'Kesik' }).getByRole('button', { name, exact: true });
 const picture = (page: Page) =>
   faces(page).evaluateAll((all) => all.slice(0, 40).map((face) => face.getAttribute('points')).join('|'));
 
+/** Free mode goes on from the task's function and cut: start every test from the same place. */
+async function openFree(page: Page) {
+  await page.getByRole('button', { name: 'Erkin', exact: true }).click();
+  await examples(page).selectOption('bowl');
+  await cut(page, 'y = y₀').click();
+  await page.getByRole('slider', { name: 'x₀' }).fill('1');
+  await page.getByRole('slider', { name: 'y₀' }).fill('0.5');
+  await cut(page, 'z = C').click();
+  await page.getByRole('slider', { name: 'C' }).fill('2');
+}
+
 test.beforeEach(async ({ page }) => {
   await page.goto('/#funksiya');
+  await openFree(page);
 });
 
 test('Funksiýa opens from the menu with the paraboloid', async ({ page }) => {
@@ -15,6 +29,7 @@ test('Funksiýa opens from the menu with the paraboloid', async ({ page }) => {
   await page.getByRole('navigation').getByRole('link', { name: 'Funksiýa' }).click();
   await expect(page).toHaveURL(/#funksiya$/);
   await expect(page).toHaveTitle('Funksiýa: iki üýtgeýänli funksiýanyň grafigi — Math 3D');
+  await openFree(page);
   await expect(formula(page)).toHaveValue('x^2 + y^2');
   await expect(examples(page)).toHaveValue('bowl');
   // 24 × 24 cells, some split by the cut; only the corners of the bowl, wholly above the box, are left out.
@@ -70,8 +85,6 @@ test('the picture turns with the arrow keys', async ({ page }) => {
   expect(await picture(page)).not.toBe(before);
 });
 
-const readout = (page: Page) => page.locator('main .readout');
-const cut = (page: Page, name: string) => page.getByRole('group', { name: 'Kesik' }).getByRole('button', { name, exact: true });
 
 test('z = C cuts out the level curve and carries it down to the xy plane', async ({ page }) => {
   await expect(cut(page, 'z = C')).toHaveAttribute('aria-pressed', 'true');

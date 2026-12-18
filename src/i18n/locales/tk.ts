@@ -156,6 +156,15 @@ export const tk: Messages = {
       flat: (axis) => `Galtaşýan O${axis} okuna paralel: bu ugurda funksiýa üýtgemeýär.`,
     },
     noSlope: 'Bu nokatda funksiýa kesgitlenmedik ýa-da hususy önüm ýok.',
+    ask: {
+      level: 'Bu funksiýanyň dereje çyzyklary nähili çyzyklar?',
+      signX: (point) => `A${point} nokatda f′x hususy önümiň alamaty nähili?`,
+      signY: (point) => `A${point} nokatda f′y hususy önümiň alamaty nähili?`,
+      slopeX: (point) => `A${point} nokatda f′x hususy önüm näçä deň?`,
+    },
+    how: 'Ilki jogabyny çakla, soň üsti kesip göreris.',
+    shapes: { circles: 'töwerekler', ellipses: 'ellipsler', hyperbolas: 'giperbolalar', lines: 'göni çyzyklar' },
+    signs: { positive: 'položitel', negative: 'otrisatel', zero: 'nola deň' },
   },
   sheet: {
     link: 'Mugallym üçin: ýumuş kagyzy',

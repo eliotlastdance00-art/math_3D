@@ -26,7 +26,8 @@ export interface CutPicture {
   slope: number;
   /** Whether z = C meets the surface. */
   meets: boolean;
-  plane: CutPlane;
+  /** Null when no cut is drawn. */
+  plane: CutPlane | null;
 }
 
 const CURVE = { color: 'var(--axis-i)', width: 3.5 };

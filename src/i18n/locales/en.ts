@@ -156,6 +156,15 @@ export const en: Messages = {
       flat: (axis) => `The tangent is parallel to the ${axis}-axis: the function does not change this way.`,
     },
     noSlope: 'Here the function is not defined, or the partial derivative does not exist.',
+    ask: {
+      level: 'What are the level curves of this function?',
+      signX: (point) => `What is the sign of the partial derivative f′x at A${point}?`,
+      signY: (point) => `What is the sign of the partial derivative f′y at A${point}?`,
+      slopeX: (point) => `What is the partial derivative f′x at A${point}?`,
+    },
+    how: 'Guess the answer first, then we cut the surface.',
+    shapes: { circles: 'circles', ellipses: 'ellipses', hyperbolas: 'hyperbolas', lines: 'straight lines' },
+    signs: { positive: 'positive', negative: 'negative', zero: 'zero' },
   },
   sheet: {
     link: 'For teachers: worksheet',

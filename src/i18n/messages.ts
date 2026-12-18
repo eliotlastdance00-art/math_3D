@@ -1,4 +1,5 @@
 import type { SurfacePresetName } from '../application/surfacePresets';
+import type { Shape, Sign } from '../application/surfaceTask';
 import type { PresetName } from '../application/presets';
 import type { SizeMeaning } from '../application/sizes';
 import type { SolidKind, SolidSpec } from '../domain/solids';
@@ -116,6 +117,11 @@ export interface Messages {
     slope: (axis: string, angle: string, point: string, value: string) => string;
     trend: { up: (axis: string) => string; down: (axis: string) => string; flat: (axis: string) => string };
     noSlope: string;
+    /** Task mode: `point` is written as (x₀; y₀). */
+    ask: { level: string; signX: (point: string) => string; signY: (point: string) => string; slopeX: (point: string) => string };
+    how: string;
+    shapes: Record<Shape, string>;
+    signs: Record<Sign, string>;
   };
   sheet: {
     link: string;

@@ -7,14 +7,16 @@ interface Props {
   /** The formula shown: the student's text while typing, else the example's. */
   value: string;
   /** Called with every text that can be read; an unreadable one is only marked. */
-  onChange: (text: string) => void;
+  onChange?: (text: string) => void;
+  /** A task's formula: shown, not typed. */
+  readOnly?: boolean;
 }
 
 /**
  * "z =" and the formula, as on the board. A plain text field: the phone keyboards for numbers
  * have no letters, and the one for decimals no minus (WebKit bug 193825).
  */
-export function FormulaField({ label, hint, value, onChange }: Props) {
+export function FormulaField({ label, hint, value, onChange, readOnly = false }: Props) {
   const id = useId();
   const hintId = useId();
   // A draft belongs to the formula it was typed over: a picked example replaces it.
@@ -36,13 +38,14 @@ export function FormulaField({ label, hint, value, onChange }: Props) {
         autoCapitalize="off"
         autoCorrect="off"
         spellCheck={false}
+        readOnly={readOnly}
         aria-invalid={isWrong}
         aria-describedby={isWrong ? hintId : undefined}
         onChange={(event) => {
           const next = event.target.value;
           if (parseFormula(next).ok) {
             setDraft(null);
-            onChange(next);
+            onChange?.(next);
           } else setDraft({ text: next, over: value });
         }}
       />
