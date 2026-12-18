@@ -75,7 +75,7 @@ Kesik 3D-niň gurluşy: çepde sahna, sagda panel, aşakda ýumuş kagyzy.
 - Matrisa A, nokat v → A·v. Sütünler A·i, A·j, A·k. Birlik matrisa E bilen belgilenýär [1, sah. 45].
 - Göwrüm |det(A)| esse üýtgeýär. Üç wektoryň kesgitleýjisiniň absolýut ululygy olaryň üstünde gurlan parallelepipediň göwrümine deň; sagky bazisde položitel, çepkide otrisatel [1, sah. 98]. det(A) < 0: aýna şekili, kub "içi daşyna" öwrülýär, munuň görkezilişi aýdyň bolmaly.
 - det(A) = 0: kub tekizlige ýa-da çyzyga ýasy bolýar. Ekranda galyňlygy ýok surat görünmeli.
-- **Geçiş:** başky görnüşden täzä geçende (1 − t)·E + t·A ulanylýar. Ýöne aýlamakda bu ýol kuby ýarym ýolda kiçeldýär. Şonuň üçin aýlamak mysallarynda burç t bilen ulalýar. Bu tapawut testde barlanýar.
+- **Geçiş:** başky görnüşden täzä geçende (1 − t)·E + t·A ulanylýar. Ýöne aýlamakda bu ýol kuby ýarym ýolda kiçeldýär. Şonuň üçin islendik aýlaýan matrisada (AᵀA = E, det A = 1; talybyň özi ýazanda hem) burç t bilen ulalýar. 180° aýlamakda ok (A + E)/2-den alynýar. Bu tapawut testde barlanýar.
 - Sanlar: −10-dan 10-a çenli, 0,5 ädim bilen. Onluk belgisi dile görä (5,5 ýa-da 5.5).
 - Tötänleýin ýumuşlar: bitin sanlar −3-den 3-e çenli. Kesgitleýji 0, 1, −1 we başgalary deň paýlanýar.
 
