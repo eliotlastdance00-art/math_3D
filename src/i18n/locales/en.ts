@@ -40,8 +40,6 @@ export const en: Messages = {
   sizeNames: { edge: 'Edge', baseSide: 'Base side', height: 'Height', length: 'Length', width: 'Width' },
   sizeHint: 'A size must be a whole number from 2 to 20 cm.',
   unit: 'cm',
-  sceneLoading: 'The 3D scene is loading…',
-  noScene: 'The 3D scene did not open. Reload the page or try another browser.',
   solidGroup: 'Solid',
   solids: { cube: 'Cube', cuboid: 'Cuboid', prism: 'Prism', pyramid: 'Pyramid', tetrahedron: 'Tetrahedron' },
   turnLabel: 'Rotate the solid: use the arrow keys',

@@ -3,9 +3,7 @@ import type { Color } from 'three';
 import { LineMaterial } from 'three/examples/jsm/lines/LineMaterial.js';
 import { LineSegments2 } from 'three/examples/jsm/lines/LineSegments2.js';
 import { LineSegmentsGeometry } from 'three/examples/jsm/lines/LineSegmentsGeometry.js';
-import type { Vec3 } from '../../domain/vector';
-
-export type Segment = readonly [Vec3, Vec3];
+import { DASH, type Segment } from './look';
 
 interface Props {
   segments: readonly Segment[];
@@ -54,7 +52,7 @@ export function Lines(props: Props) {
   );
 
   if (!lines) return null;
-  const dash = 5 / scale;
+  const dash = DASH / scale;
   return (
     <primitive
       object={lines}

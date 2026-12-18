@@ -1,4 +1,4 @@
-import { lazy, Suspense, useRef, type KeyboardEvent, type PointerEvent, type RefObject } from 'react';
+import { lazy, Suspense, useRef, useState, type KeyboardEvent, type PointerEvent, type RefObject } from 'react';
 import type { Pieces } from '../../application/cutting';
 import {
   hopPoint,
@@ -16,6 +16,7 @@ import { useI18n } from '../../i18n/I18nProvider';
 import { ErrorBoundary } from '../atoms/ErrorBoundary';
 import { PointHandle } from '../molecules/PointHandle';
 import { SizeLetters } from '../molecules/SizeLetters';
+import { FlatScene } from '../scene/FlatScene';
 import { placeLetters } from '../scene/letterPlaces';
 import { useSize } from '../scene/useSize';
 import { nearestEdgePoints, scaleFor, toScreen, turnBy, type Size, type View } from '../scene/view';
@@ -44,19 +45,22 @@ interface Props extends ControlsProps {
 }
 
 export function CutStage({ ref, pieces, gap, ...controls }: Props) {
-  const { m } = useI18n();
   const { solid, view } = controls;
   const size = useSize(ref);
+  /** Until the 3D scene has drawn something, the flat one stands in for it. */
+  const [isDrawn, setDrawn] = useState(false);
+  if (!size) return <div className="canvas" ref={ref} />;
+  const scene = { solid, pieces, gap, view, scale: scaleFor(solid, size) };
+  const flat = <FlatScene {...scene} size={size} />;
   return (
     <div className="canvas" ref={ref}>
-      {size && (
-        <ErrorBoundary fallback={<p className="stage-note">{m.noScene}</p>}>
-          <Suspense fallback={<p className="stage-note">{m.sceneLoading}</p>}>
-            <SolidScene solid={solid} pieces={pieces} gap={gap} view={view} scale={scaleFor(solid, size)} />
-            <Controls {...controls} size={size} isWhole={!pieces || gap === 0} />
-          </Suspense>
-        </ErrorBoundary>
-      )}
+      {!isDrawn && flat}
+      <ErrorBoundary fallback={isDrawn && flat}>
+        <Suspense>
+          <SolidScene {...scene} onDrawn={() => setDrawn(true)} />
+        </Suspense>
+      </ErrorBoundary>
+      <Controls {...controls} size={size} isWhole={!pieces || gap === 0} />
     </div>
   );
 }

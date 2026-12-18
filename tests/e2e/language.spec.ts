@@ -43,14 +43,36 @@ test('works when the browser blocks storage', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(heading.en);
 });
 
-test('fits a 360 px phone in every language', async ({ page }) => {
-  await page.setViewportSize({ width: 360, height: 740 });
-  await page.goto('/');
-  for (const code of ['TK', 'RU', 'EN']) {
-    await page.getByRole('button', { name: new RegExp(`^${code}`) }).click();
-    expect(await page.evaluate(() => document.documentElement.scrollWidth), code).toBe(360);
-  }
-});
+for (const width of [360, 720, 1280]) {
+  test(`fits a ${width} px screen in every language, before and after the cut`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 740 });
+    await page.goto('/');
+    for (const code of ['TK', 'RU', 'EN']) {
+      await page.getByRole('button', { name: new RegExp(`^${code}`) }).click();
+      for (let solid = 0; solid < 5; solid++) {
+        await page.locator('.solids button').nth(solid).click();
+        for (const step of ['before', 'after']) {
+          if (step === 'after') await page.locator('.guesses button').first().click();
+          const problems = await page.evaluate(() => {
+            const texts = [...document.querySelectorAll<HTMLElement>('body *:not(svg, svg *)')].filter((element) =>
+              [...element.childNodes].some((node) => node instanceof Text && node.data.trim()),
+            );
+            const cut = texts.filter((element) => {
+              const { left, right } = element.getBoundingClientRect();
+              const isClipped = element.clientWidth > 0 && element.scrollWidth > element.clientWidth + 1;
+              return left < 0 || right > innerWidth || isClipped;
+            });
+            return [
+              ...(document.documentElement.scrollWidth > innerWidth ? ['the page'] : []),
+              ...cut.map((element) => element.textContent),
+            ];
+          });
+          expect(problems, `${code}, solid ${solid}, ${step} the cut`).toEqual([]);
+        }
+      }
+    }
+  });
+}
 
 test('asks no other host for anything, and the font loads', async ({ page, baseURL }) => {
   const foreign: string[] = [];

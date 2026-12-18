@@ -92,6 +92,7 @@ Garpyz pikiri: daşy ýaşyl, içi gyzyl. Gyzyl reňk diňe kesik üçin. Fon a�
 - Ölçegleriň harplary jisimiň üstünde hem görünmeli. Nusgada bu entek ýok.
 - Ýumuş kagyzy ak fonda gara çyzyk, harplar biri-birini ýapmaly däl.
 - 360 px ekranda gapdala süýşmek bolmaly däl.
+- 3D ýüklenýänçä şol bir surat SVG bolup derrew görünýär we işleýär. WebGL ýok kompýuterde şol SVG galýar.
 - Nokatlar klawiatura bilen hem süýşýär. Hereketi azaltmak sazlamasy açyk bolsa, animasiýa ýok.
 
 ## 8. Gurmagyň ýollary
@@ -146,7 +147,7 @@ Her ädim bir issue we bir PR. Her ädimiň soňunda ekran suraty ýa-da açyp g
 
 ## 12. Açyk sorag
 
-Nirede ýerleşdirmeli? Repo häzir ýapyk (private). Türkmenistandan haýsy hosting açylýar: **anyk däl**, barlamaly. Bu 1–6 ädimleri saklamaýar.
+Nirede ýerleşdirmeli? Repo açyk (public). Türkmenistandan haýsy hosting açylýar: **anyk däl**, barlamaly. Bu 1–6 ädimleri saklamaýar.
 
 ## Çeşmeler
 
