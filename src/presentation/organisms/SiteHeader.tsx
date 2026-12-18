@@ -9,7 +9,7 @@ export function SiteHeader({ tool }: { tool: Tool }) {
     <header className="site-header">
       <div className="bar">
         <span className="brand">Math 3D</span>
-        <ToolMenu label={m.toolGroup} current={tool} />
+        <ToolMenu label={m.toolGroup} names={m.tools} current={tool} />
         <LanguageSwitcher label={m.languageGroup} value={language} onChange={setLanguage} />
       </div>
     </header>

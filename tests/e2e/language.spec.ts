@@ -64,7 +64,7 @@ for (const width of [360, 720, 1280]) {
   test(`fits a ${width} px screen in every language, before and after the cut`, async ({ page }) => {
     await page.setViewportSize({ width, height: 740 });
     await page.goto('/');
-    await expect(page.getByRole('link', { name: 'Kesik 3D' })).toHaveAttribute('aria-current', 'page');
+    await expect(page.getByRole('link', { name: 'Kesik' })).toHaveAttribute('aria-current', 'page');
     for (const code of ['TK', 'RU', 'EN']) {
       await page.getByRole('button', { name: new RegExp(`^${code}`) }).click();
       for (let solid = 0; solid < 5; solid++) {
@@ -80,12 +80,12 @@ for (const width of [360, 720, 1280]) {
 }
 
 for (const width of [360, 720, 1280]) {
-  test(`the Matrisa 3D page fits a ${width} px screen in every language`, async ({ page }) => {
+  test(`the Matrisa page fits a ${width} px screen in every language`, async ({ page }) => {
     await page.setViewportSize({ width, height: 740 });
     await page.goto('/#matrisa');
     for (const code of ['TK', 'RU', 'EN']) {
       await page.getByRole('button', { name: new RegExp(`^${code}`) }).click();
-      await expect(page.getByRole('link', { name: 'Matrisa 3D' })).toHaveAttribute('aria-current', 'page');
+      await expect(page.getByRole('navigation').getByRole('link').nth(1)).toHaveAttribute('aria-current', 'page');
       expect(await problemsOnScreen(page), code).toEqual([]);
     }
   });

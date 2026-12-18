@@ -58,6 +58,9 @@ button {
 }
 .site-header .tools {
   grid-area: tools;
+  /* Sets the menu apart from the brand: the brand is the site, the links are its parts. */
+  padding-left: 10px;
+  border-left: 2px solid color-mix(in srgb, currentColor 22%, transparent);
 }
 .site-header .languages {
   grid-area: languages;
@@ -72,6 +75,8 @@ button {
   }
   .site-header .tools {
     margin-left: -10px;
+    padding-left: 0;
+    border-left: 0;
   }
 }
 .canvas {

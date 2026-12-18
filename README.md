@@ -2,7 +2,7 @@
 
 An interactive 3D maths lab in Turkmen, Russian and English.
 
-The first tool is **Kesik 3D**: cut a solid with a plane, guess the shape of the cross-section, then see it. It is being built step by step: you can turn five solids and slide the three points; cutting comes next.
+The first tool is **Kesik** (cross-sections): cut a solid with a plane, guess the shape of the cross-section, then see it. It is being built step by step: you can turn five solids and slide the three points; cutting comes next.
 
 ## Run it
 

@@ -7,7 +7,7 @@ export function MatrixPage() {
     <div className="matrix">
       <SiteHeader tool="matrisa" />
       <main>
-        <h1>Matrisa 3D</h1>
+        <h1>{m.tools.matrisa}</h1>
         <p>{m.matrix.soon}</p>
       </main>
     </div>

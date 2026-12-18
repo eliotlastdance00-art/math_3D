@@ -42,8 +42,12 @@ Matrisa 3D Math 3D-niň ikinji guraly. Talyp 3×3 matrisanyň sanlaryny ýazýar
 Kesik 3D we Matrisa 3D ýokarda iki salgy bolup durýar. Aýratyn baş sahypa ýok: saýt açylanda soňky ulanylan gural açylýar, ilkinji gezek Kesik 3D. Salgylar `#kesik` we `#matrisa`, şonuň üçin olary bellik edip ýa-da ugradyp bolýar.
 
 ```
-Math 3D    [Kesik 3D]  Matrisa 3D                 TK  RU  EN
+Math 3D │ [Kesik]  Matrisa                        TK  RU  EN
+Math 3D │ [Сечения]  Матрицы                      TK  RU  EN
+Math 3D │ [Cross-sections]  Matrices              TK  RU  EN
 ```
+
+Täzelendi 2026-12-18 (ulanyjy setiri düşnüksiz tapdy): «3D» diňe markada galýar, bölüm atlary okyjynyň dilindäki mekdep termini (kesik/сечение/cross-section [Kesik dizaýny, 3, sah. 133]; matrisa/матрица/matrix [1, sah. 43]). Marka bilen menýunyň arasynda inçe dik çyzyk. Esas: menýu ady tanyş, gysga we salgynyň aňyrsynda näme bardygyny aýdýan bolmaly (NN/g, «Menu-Design Checklist», nngroup.com/articles/menu-design/). Brauzer goýmasy: «<bölüm>: <düşündiriş> — Math 3D».
 
 - **Näme üçin bolýar?** Bir basyş bilen geçilýär, artykmaç sahypa ýok.
 - **Näme üçin bolanok?** Gural köpelende (Funksiýa 3D we başgalar) setir doldy. Şonda baş sahypa goşmaly bolar.
