@@ -47,7 +47,7 @@ export const en: Messages = {
   pointPlace: (from, to, distance) => `Edge ${from}${to}, ${distance} cm from vertex ${from}`,
   languageGroup: 'Language',
   toolGroup: 'Tools',
-  tools: { kesik: 'Cross-sections', matrisa: 'Matrices' },
+  tools: { kesik: 'Cross-sections', matrisa: 'Matrices', funksiya: 'Functions' },
   matrix: {
     pageTitle: 'Matrices: how a matrix changes space',
     heading: 'How a matrix changes space',
@@ -116,6 +116,29 @@ export const en: Messages = {
         kept: '3. Neither flat nor turned inside out: det A > 0.',
       },
       columns: '4. The answer is the columns of the matrix:',
+    },
+  },
+  surface: {
+    pageTitle: 'Functions: the graph of a function of two variables',
+    heading: 'The graph of a function of two variables',
+    intro: 'The graph of z = f(x, y) is a surface. Type a formula or pick an example, then turn the picture.',
+    formulaLabel: 'Formula of the function z = f(x, y)',
+    formulaHint: 'The formula cannot be read. For example: x^2 + y^2, sin(x) cos(y), e^(-x^2-y^2).',
+    turnLabel: 'Turn the picture: use the arrow keys',
+    tip: 'Turn the picture: the top of the surface is green, the underside red.',
+    presets: {
+      label: 'Examples',
+      own: 'My own function',
+      names: {
+        bowl: 'Paraboloid: x² + y²',
+        saddle: 'Hyperbolic paraboloid: x² − y²',
+        oval: 'Elliptic paraboloid: x² + 4y²',
+        plane: 'Plane: x + y',
+        hill: 'e^(−x² − y²)',
+        cone: 'Cone: √(x² + y²)',
+        waves: 'sin x + cos y',
+        book: 'From the textbook: x² sin y',
+      },
     },
   },
   sheet: {

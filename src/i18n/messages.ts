@@ -1,3 +1,4 @@
+import type { SurfacePresetName } from '../application/surfacePresets';
 import type { PresetName } from '../application/presets';
 import type { SizeMeaning } from '../application/sizes';
 import type { SolidKind, SolidSpec } from '../domain/solids';
@@ -44,7 +45,7 @@ export interface Messages {
   /** Names the menu of tools for screen readers. */
   toolGroup: string;
   /** Menu names: the school term in the reader's language. The brand already says 3D. */
-  tools: { kesik: string; matrisa: string };
+  tools: { kesik: string; matrisa: string; funksiya: string };
   matrix: {
     pageTitle: string;
     heading: string;
@@ -95,6 +96,17 @@ export interface Messages {
       shape: { flat: string; mirror: string; kept: string };
       columns: string;
     };
+  };
+  surface: {
+    pageTitle: string;
+    heading: string;
+    intro: string;
+    /** Read out for the formula field; "z =" is shown beside it. */
+    formulaLabel: string;
+    formulaHint: string;
+    turnLabel: string;
+    tip: string;
+    presets: { label: string; own: string; names: Record<SurfacePresetName, string> };
   };
   sheet: {
     link: string;

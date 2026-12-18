@@ -49,13 +49,16 @@ describe('saved language', () => {
 describe('messages', () => {
   it.each(LANGUAGES)('%s has no empty text', (language) => {
     const m = messages[language];
-    const { solids, polygons, pointLabel, pointPlace, yes, no, now, why, shapeLabel, area, wrongGuess, sizeNames, sheet, matrix, tools, ...texts } = m;
+    const { solids, polygons, pointLabel, pointPlace, yes, no, now, why, shapeLabel, area, wrongGuess, sizeNames, sheet, matrix, surface, tools, ...texts } = m;
     const all = {
       ...texts,
       ...solids,
       ...sizeNames,
       ...Object.fromEntries(Object.entries(tools).map(([key, text]) => [`tools.${key}`, text])),
       ...Object.fromEntries(Object.entries(matrix).filter(([, text]) => typeof text === 'string').map(([key, text]) => [`matrix.${key}`, text])),
+      ...Object.fromEntries(Object.entries(surface).filter(([, text]) => typeof text === 'string').map(([key, text]) => [`surface.${key}`, text])),
+      surfacePresets: surface.presets.label + surface.presets.own,
+      ...Object.fromEntries(Object.entries(surface.presets.names).map(([key, text]) => [`surface.${key}`, text])),
       entry: matrix.entryLabel(2, 3),
       ...matrix.modes,
       ...Object.fromEntries(Object.entries(matrix.ask).map(([key, ask]) => [`ask.${key}`, typeof ask === 'string' ? ask : ask('k')])),

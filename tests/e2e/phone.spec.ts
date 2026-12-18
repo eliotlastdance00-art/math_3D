@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 
-const stage = (page: Page) => page.locator('.matrix-page .stage');
+const stage = (page: Page) => page.locator('.lab-page .stage');
 const entries = (page: Page) => page.locator('main input.entry');
 
 /** Is the middle of the element the element itself, not something pinned over it? */

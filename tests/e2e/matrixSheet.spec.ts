@@ -72,7 +72,7 @@ test('the link leads to the sheet and keeps Matrisa open', async ({ page }) => {
   await page.getByRole('link', { name: 'Mugallym üçin: ýumuş kagyzy' }).click();
   await expect(task(page)).toBeInViewport();
   await expect(page).toHaveURL(/#matrisa$/);
-  await expect(page.locator('.matrix-page')).toHaveCount(1);
+  await expect(page.locator('.lab-page')).toHaveCount(1);
 });
 
 test('prints the sheet alone, on one A4 page', async ({ page }) => {

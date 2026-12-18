@@ -47,7 +47,7 @@ export const tk: Messages = {
   pointPlace: (from, to, distance) => `${from}${to} gapyrga, ${from} depeden ${distance} sm`,
   languageGroup: 'Dil',
   toolGroup: 'Gurallar',
-  tools: { kesik: 'Kesik', matrisa: 'Matrisa' },
+  tools: { kesik: 'Kesik', matrisa: 'Matrisa', funksiya: 'Funksiýa' },
   matrix: {
     pageTitle: 'Matrisa: matrisa giňişligi nähili üýtgedýär',
     heading: 'Matrisa giňişligi nähili üýtgedýär',
@@ -116,6 +116,29 @@ export const tk: Messages = {
         kept: '3. Ýasy hem bolmaýar, aýna şekili ýaly hem öwrülmeýär: det A > 0.',
       },
       columns: '4. Jogap matrisanyň sütünleri:',
+    },
+  },
+  surface: {
+    pageTitle: 'Funksiýa: iki üýtgeýänli funksiýanyň grafigi',
+    heading: 'Iki üýtgeýänli funksiýanyň grafigi',
+    intro: 'z = f(x, y) funksiýanyň grafigi üstdir. Formulany ýaz ýa-da mysal saýla, soň suraty aýla.',
+    formulaLabel: 'z = f(x, y) funksiýanyň formulasy',
+    formulaHint: 'Formulany okap bolmady. Mysal: x^2 + y^2, sin(x) cos(y), e^(-x^2-y^2).',
+    turnLabel: 'Suraty aýlamak: ok düwmelerini ulan',
+    tip: 'Suraty aýla: üstüň ýokarsy ýaşyl, aşagy gyzyl.',
+    presets: {
+      label: 'Taýýar mysallar',
+      own: 'Öz funksiýam',
+      names: {
+        bowl: 'Paraboloid: x² + y²',
+        saddle: 'Giperbolik paraboloid: x² − y²',
+        oval: 'Elliptik paraboloid: x² + 4y²',
+        plane: 'Tekizlik: x + y',
+        hill: 'e^(−x² − y²)',
+        cone: 'Konus: √(x² + y²)',
+        waves: 'sin x + cos y',
+        book: 'Kitapdaky mysal: x² sin y',
+      },
     },
   },
   sheet: {

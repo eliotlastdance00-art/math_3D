@@ -1,4 +1,5 @@
 import { useRef } from 'react';
+import { PRESETS } from '../../application/presets';
 import { useI18n } from '../../i18n/I18nProvider';
 import { determinant } from '../../domain/matrix';
 import { effectSentence } from '../text/effectSentence';
@@ -14,6 +15,8 @@ import { MatrixAnswerSheet, MatrixTaskSheet } from '../worksheet/MatrixSheets';
 import { useMatrixModel } from './useMatrixModel';
 import { usePinnedStage } from './usePinnedStage';
 
+const PRESET_NAMES = PRESETS.map(({ name }) => name);
+
 /** Same layout as Kesik: the picture on the left, the matrix on the right. On a phone the picture stays in sight. */
 export function MatrixPage() {
   const { m, exact } = useI18n();
@@ -24,7 +27,7 @@ export function MatrixPage() {
 
   return (
     <>
-      <div className="home matrix-page">
+      <div className="home lab-page">
         <div className="stage" ref={column}>
           <SiteHeader tool="matrisa" />
           <MatrixStage
@@ -58,6 +61,7 @@ export function MatrixPage() {
               <PresetPicker
                 label={m.matrix.presets.label}
                 own={m.matrix.presets.own}
+                options={PRESET_NAMES}
                 names={m.matrix.presets.names}
                 value={model.preset}
                 onPick={model.pick}
