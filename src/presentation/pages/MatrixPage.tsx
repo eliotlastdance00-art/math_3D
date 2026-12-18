@@ -1,8 +1,10 @@
 import { useRef } from 'react';
 import { useI18n } from '../../i18n/I18nProvider';
 import { MatrixFields } from '../molecules/MatrixFields';
+import { ModeSwitch } from '../molecules/ModeSwitch';
 import { TransitionControl } from '../molecules/TransitionControl';
 import { MatrixStage } from '../organisms/MatrixStage';
+import { MatrixTaskPanel } from '../organisms/MatrixTaskPanel';
 import { SiteHeader } from '../organisms/SiteHeader';
 import { useMatrixModel } from './useMatrixModel';
 import { usePinnedStage } from './usePinnedStage';
@@ -28,20 +30,28 @@ export function MatrixPage() {
           onView={model.turnTo}
         />
         <TransitionControl
-          value={model.progress}
-          label={m.matrix.slider}
-          start={m.matrix.start}
-          end={m.matrix.end}
-          play={m.matrix.play}
-          onChange={model.scrub}
-          onPlay={model.replay}
-        />
+            value={model.progress}
+            label={m.matrix.slider}
+            start={m.matrix.start}
+            end={m.matrix.end}
+            play={m.matrix.play}
+            onChange={model.scrub}
+            onPlay={model.replay}
+            disabled={!model.canScrub}
+          />
         <p className="tip">{m.matrix.tip}</p>
       </div>
       <main>
         <h1>{m.matrix.heading}</h1>
-        <p>{m.matrix.intro}</p>
-        <MatrixFields matrix={model.matrix} onChange={model.change} />
+        <ModeSwitch label={m.matrix.modeGroup} names={m.matrix.modes} value={model.mode} onChange={model.choose} />
+        {model.mode === 'task' ? (
+          <MatrixTaskPanel task={model.task} guess={model.guess} onGuess={model.answer} onNewTask={model.newTask} />
+        ) : (
+          <>
+            <p>{m.matrix.intro}</p>
+            <MatrixFields matrix={model.matrix} onChange={model.change} />
+          </>
+        )}
       </main>
     </div>
   );

@@ -249,6 +249,10 @@ button {
   font: 600 20px Geologica, system-ui, sans-serif;
   text-align: center;
 }
+.entry:read-only {
+  border-color: transparent;
+  background: none;
+}
 .entry[aria-invalid='true'] {
   border-style: dashed;
   border-color: var(--cut);
@@ -303,6 +307,9 @@ button {
   width: min(320px, 52vw);
   height: 44px;
   accent-color: var(--solid-low);
+}
+.transition[aria-disabled='true'] {
+  opacity: 0.45;
 }
 .play {
   min-height: 44px;
@@ -418,6 +425,35 @@ button {
   border-radius: 14px;
   font-size: 15px;
 }
+/* Matrisa answers are words and numbers: larger type stands in for Kesik's icons. */
+.panel .choices button {
+  padding: 16px 8px;
+  font-size: 20px;
+  font-weight: 600;
+}
+.choices span {
+  text-transform: none;
+}
+
+/* Task or free: the same pills as Kesik's solid picker */
+.modes {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+.modes button {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 2px solid var(--ink);
+  border-radius: 22px;
+  background: none;
+  font-weight: 600;
+}
+.modes [aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--ground);
+}
+
 .guesses svg {
   width: 52px;
   fill: var(--solid-high);
@@ -582,6 +618,9 @@ figcaption strong {
 }
 
 @media (max-width: 760px) {
+  html:has(.matrix-page) {
+    scroll-padding-top: calc(var(--pinned-height, 0px) + 12px);
+  }
   /* The picture stays at the top while the matrix is typed below it; the header scrolls away. */
   .matrix-page .stage {
     position: sticky;

@@ -9,14 +9,16 @@ interface Props {
   play: string;
   onChange: (value: number) => void;
   onPlay: () => void;
+  /** Before a guess: shown, so nothing moves when it opens, but not usable. */
+  disabled?: boolean;
 }
 
 const STEPS = 100;
 
-export function TransitionControl({ value, label, start, end, play, onChange, onPlay }: Props) {
+export function TransitionControl({ value, label, start, end, play, onChange, onPlay, disabled = false }: Props) {
   const id = useId();
   return (
-    <div className="transition">
+    <div className="transition" aria-disabled={disabled || undefined}>
       <label htmlFor={id}>{label}</label>
       <div className="transition-row">
         <span aria-hidden="true">{start}</span>
@@ -25,13 +27,14 @@ export function TransitionControl({ value, label, start, end, play, onChange, on
           type="range"
           min={0}
           max={STEPS}
+          disabled={disabled}
           value={Math.round(value * STEPS)}
           aria-valuetext={`${Math.round(value * 100)}%`}
           onChange={(event) => onChange(Number(event.target.value) / STEPS)}
         />
         <span aria-hidden="true">{end}</span>
       </div>
-      <button type="button" className="play" onClick={onPlay}>
+      <button type="button" className="play" disabled={disabled} onClick={onPlay}>
         {play}
       </button>
     </div>

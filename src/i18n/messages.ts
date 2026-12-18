@@ -59,6 +59,26 @@ export interface Messages {
     play: string;
     turnLabel: string;
     tip: string;
+    modeGroup: string;
+    modes: { task: string; free: string };
+    ask: { volume: string; flat: string; mirror: string; arrow: (basis: string) => string };
+    how: string;
+    yes: string;
+    no: string;
+    /** Coordinates as the book writes them: (3; 5; −8). */
+    vector: (values: readonly string[]) => string;
+    right: (answer: string) => string;
+    wrong: (answer: string) => string;
+    yourGuess: (guess: string) => string;
+    explain: {
+      volume: (det: string, factor: string) => string;
+      volumeFlat: string;
+      mirrorNote: string;
+      notFlat: (det: string) => string;
+      notMirror: (det: string) => string;
+      /** `index` is 1, 2 or 3. */
+      arrow: (basis: string, index: number, vector: string) => string;
+    };
   };
   sheet: {
     link: string;

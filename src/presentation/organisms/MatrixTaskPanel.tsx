@@ -1,0 +1,99 @@
+import { useEffect, useRef } from 'react';
+import { checkGuess, type Choice, type MatrixTask } from '../../application/matrixTask';
+import { at } from '../../domain/at';
+import { determinant } from '../../domain/matrix';
+import { useI18n } from '../../i18n/I18nProvider';
+import { ChoiceButtons } from '../molecules/ChoiceButtons';
+import { MatrixFields } from '../molecules/MatrixFields';
+
+const BASES = ['i', 'j', 'k'] as const;
+
+interface Props {
+  task: MatrixTask;
+  /** The option chosen, or null before the guess. */
+  guess: number | null;
+  onGuess: (option: number) => void;
+  onNewTask: () => void;
+}
+
+/** Predict, observe, explain: the question, then the verdict and why. */
+export function MatrixTaskPanel({ task, guess, onGuess, onNewTask }: Props) {
+  const { m, n, language } = useI18n();
+  const t = m.matrix;
+  const heading = useRef<HTMLHeadingElement>(null);
+  const isPressed = useRef(false);
+  const isAnswered = guess !== null;
+
+  // The pressed button is gone, so the keyboard continues from the new heading (as in Kesik).
+  useEffect(() => {
+    if (isPressed.current) {
+      // On a phone the picture is pinned above: bring the verdict into sight below it.
+      heading.current?.scrollIntoView({ block: 'nearest' });
+      heading.current?.focus({ preventScroll: true });
+    }
+    isPressed.current = false;
+  }, [isAnswered, task]);
+  const press = (action: () => void) => {
+    isPressed.current = true;
+    action();
+  };
+
+  const say = (choice: Choice): string => {
+    switch (choice.kind) {
+      case 'number':
+        return `×${n(choice.value)}`;
+      case 'yes-no':
+        return choice.value ? t.yes : t.no;
+      case 'vector':
+        return t.vector(choice.value.map(n));
+    }
+  };
+  /** Inside a sentence "Hawa" is "hawa"; numbers and coordinates stay as they are. */
+  const inSentence = (choice: Choice) => (choice.kind === 'yes-no' ? say(choice).toLocaleLowerCase(language) : say(choice));
+  const basis = BASES[task.basis];
+  const question = task.question === 'arrow' ? t.ask.arrow(basis) : t.ask[task.question];
+  const answer = inSentence(at(task.options, task.correct));
+
+  return (
+    <section className="panel">
+      <h2 ref={heading} tabIndex={-1} aria-live="polite">
+        {!isAnswered ? question : checkGuess(task, guess) ? t.right(answer) : t.wrong(answer)}
+      </h2>
+      <MatrixFields matrix={task.matrix} readOnly />
+      {!isAnswered ? (
+        <>
+          <p>{t.how}</p>
+          <ChoiceButtons label={m.guessGroup} options={task.options.map(say)} onChoose={(i) => press(() => onGuess(i))} />
+        </>
+      ) : (
+        <>
+          {!checkGuess(task, guess) && (
+            <p className="soft">{t.yourGuess(inSentence(at(task.options, guess)))}</p>
+          )}
+          <p>{explain()}</p>
+          <div className="actions">
+            <button type="button" className="main" onClick={() => press(onNewTask)}>
+              {m.newTask}
+            </button>
+          </div>
+        </>
+      )}
+    </section>
+  );
+
+  function explain(): string {
+    const det = determinant(task.matrix);
+    const shown = n(det);
+    switch (task.question) {
+      case 'volume':
+        if (det === 0) return t.explain.volumeFlat;
+        return [t.explain.volume(shown, n(Math.abs(det))), ...(det < 0 ? [t.explain.mirrorNote] : [])].join(' ');
+      case 'flat':
+        return det === 0 ? t.explain.volumeFlat : t.explain.notFlat(shown);
+      case 'mirror':
+        return det < 0 ? `det A = ${shown}. ${t.explain.mirrorNote}` : t.explain.notMirror(shown);
+      case 'arrow':
+        return t.explain.arrow(basis, task.basis + 1, answer);
+    }
+  }
+}

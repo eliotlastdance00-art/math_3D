@@ -1,46 +1,85 @@
 import { useMemo, useState } from 'react';
-import { transition, type Matrix3 } from '../../domain/matrix';
+import { newMatrixTask, QUESTIONS, type MatrixTask } from '../../application/matrixTask';
+import { IDENTITY, transition, type Matrix3 } from '../../domain/matrix';
+import type { Mode } from '../molecules/ModeSwitch';
 import { frameFor } from '../scene/matrixPicture';
 import type { View } from '../scene/view';
 import { useTween } from './useTween';
 
-/** The first example: stretching along x, from the list in design §6. */
-const START: Matrix3 = [
-  [2, 0, 0],
-  [0, 1, 0],
-  [0, 0, 1],
-];
 const START_VIEW: View = { yaw: -0.55, pitch: 0.42 };
 /** Long enough to follow each arrow with the eye. */
 const PLAY_MS = 1800;
 
-/** Free mode: the matrix, how far the animation is, and how the picture is turned. */
+/** A different kind of question each time, so the four kinds come round. */
+function nextTask(previous: MatrixTask | null): MatrixTask {
+  const kinds = QUESTIONS.filter((question) => question !== previous?.question);
+  return newMatrixTask(Math.random, kinds[Math.floor(Math.random() * kinds.length)]);
+}
+
+/**
+ * Task mode (design §6): the matrix is given, the cube stays as it was until the guess,
+ * then the change plays. Free mode: the student types, the cube follows at once.
+ */
 export function useMatrixModel() {
-  const [matrix, setMatrix] = useState(START);
-  const [progress, setProgress] = useState(1);
+  const [mode, setMode] = useState<Mode>('task');
+  const [task, setTask] = useState(() => nextTask(null));
+  const [guess, setGuess] = useState<number | null>(null);
+  /** Free mode starts from the task's matrix, so the student can play with it. */
+  const [free, setFree] = useState<Matrix3>(IDENTITY);
+  const [progress, setProgress] = useState(0);
   const [view, setView] = useState(START_VIEW);
   const { play, stop } = useTween();
 
+  const matrix = mode === 'task' ? task.matrix : free;
   const frame = useMemo(() => frameFor(matrix), [matrix]);
   const shown = useMemo(() => transition(matrix, progress), [matrix, progress]);
+  const replay = () => play(PLAY_MS, (t) => setProgress(easeInOut(t)));
 
   return {
+    mode,
+    task,
+    guess,
     matrix,
     shown,
     progress,
     frame,
     view,
+    /** The slider would give the answer away before the guess. */
+    canScrub: mode === 'free' || guess !== null,
+    choose: (next: Mode) => {
+      if (next === mode) return;
+      stop();
+      setMode(next);
+      if (next === 'free') {
+        setFree(task.matrix);
+        setProgress(1);
+      } else {
+        setTask(nextTask(task));
+        setGuess(null);
+        setProgress(0);
+      }
+    },
+    answer: (option: number) => {
+      setGuess(option);
+      replay();
+    },
+    newTask: () => {
+      stop();
+      setTask(nextTask(task));
+      setGuess(null);
+      setProgress(0);
+    },
     /** A typed number shows its result at once (design §6, free mode). */
     change: (next: Matrix3) => {
       stop();
-      setMatrix(next);
+      setFree(next);
       setProgress(1);
     },
     scrub: (value: number) => {
       stop();
       setProgress(value);
     },
-    replay: () => play(PLAY_MS, (t) => setProgress(easeInOut(t))),
+    replay,
     turnTo: setView,
   };
 }

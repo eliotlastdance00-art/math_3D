@@ -8,8 +8,13 @@ const tip = async (page: Page, index: number) =>
 const faceFills = (page: Page) =>
   page.locator('.cube polygon').evaluateAll((faces) => faces.map((face) => face.getAttribute('fill') ?? ''));
 
+/** Free mode with the stretch along x: diag(2, 1, 1). */
 test.beforeEach(async ({ page }) => {
   await page.goto('/#matrisa');
+  await page.getByRole('button', { name: 'Erkin' }).click();
+  const values = ['2', '0', '0', '0', '1', '0', '0', '0', '1'];
+  for (let i = 0; i < 9; i++) await entry(page, Math.floor(i / 3) + 1, (i % 3) + 1).fill(values[i] ?? '');
+  await entry(page, 3, 3).blur();
   await expect(entry(page, 1, 1)).toHaveValue('2');
 });
 

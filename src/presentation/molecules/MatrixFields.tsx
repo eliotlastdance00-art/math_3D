@@ -9,21 +9,23 @@ const COLUMNS = ['i', 'j', 'k'] as const;
 
 interface Props {
   matrix: Matrix3;
-  onChange: (matrix: Matrix3) => void;
+  /** Without it the numbers are shown, not typed: a task gives the matrix. */
+  onChange?: (matrix: Matrix3) => void;
+  readOnly?: boolean;
 }
 
 /**
  * The nine numbers in brackets, as in the book. The column letters say which arrow each
  * column draws. The cube changes as soon as a typed number is allowed.
  */
-export function MatrixFields({ matrix, onChange }: Props) {
+export function MatrixFields({ matrix, onChange, readOnly = false }: Props) {
   const { m, n } = useI18n();
   const hint = useId();
   const [draft, setDraft] = useState<{ row: Index; col: Index; text: string } | null>(null);
   const isWrong = draft !== null && parseEntry(draft.text) === null;
 
   const set = (row: Index, col: Index, value: number) => {
-    if (value !== matrix[row][col]) onChange(withEntry(matrix, row, col, value));
+    if (value !== matrix[row][col]) onChange?.(withEntry(matrix, row, col, value));
   };
   const type = (row: Index, col: Index, text: string) => {
     setDraft({ row, col, text });
@@ -55,6 +57,8 @@ export function MatrixFields({ matrix, onChange }: Props) {
               <input
                 key={`${row}${col}`}
                 className={`entry column-${COLUMNS[col]}`}
+                readOnly={readOnly}
+                tabIndex={readOnly ? -1 : undefined}
                 autoComplete="off"
                 spellCheck={false}
                 aria-label={m.matrix.entryLabel(row + 1, col + 1)}
@@ -63,7 +67,7 @@ export function MatrixFields({ matrix, onChange }: Props) {
                 aria-describedby={isTyped && isWrong ? hint : undefined}
                 onFocus={(event) => event.target.select()}
                 onChange={(event) => type(row, col, event.target.value)}
-                onKeyDown={(event) => step(row, col, event)}
+                onKeyDown={(event) => !readOnly && step(row, col, event)}
                 onBlur={() => setDraft(null)}
               />
             );

@@ -84,7 +84,14 @@ Kesik 3D-niň gurluşy: çepde sahna, sagda panel, aşakda ýumuş kagyzy.
 1. **Göwrüm näçe esse üýtgär?** Dört jogap.
 2. **Kub ýasy bolarmy?** Hawa / ýok.
 3. **Aýna şekili ýaly öwrülermi?** Hawa / ýok.
-4. **i, j, k nirä gider?** Surat saýlamak.
+4. **i, j, k nirä gider?** Koordinatalar saýlamak, kitapdaky ýaly (2; 3; 2) [1].
+
+**Karar (M4):**
+- 4-nji soragda surat däl-de koordinatalar. Ýalňyş jogaplaryň biri hemişe sütüniň ýerine **setir**: bu sorag şol ýalňyşlyk üçin.
+- Göwrüm soragynda ýalňyş jogaplar ýaýran ýalňyşlyklardan: diagonalyň köpeltmek hasyly, diagonalyň jemi, |det| ± 1, 2·|det|.
+- Ýumuş tertibinde süýşüriji çaklamadan öň öçük durýar (jogaby görkezmezlik üçin), ýöne ýerinde durýar, şonuň üçin sahypa bökmeýär.
+- Her gezek başga görnüşli sorag gelýär. Erkin tertip ýumşuň matrisasyndan başlaýar.
+- Jogapdan soň düşündiriş: det A-nyň bahasy we manysy.
 
 Kesik 3D-däki ýaly, jogap düwmeleri diňe çaklama. Netijäni matrisa kesgitleýär.
 
