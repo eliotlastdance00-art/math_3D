@@ -50,8 +50,17 @@ export const en: Messages = {
   tools: { kesik: 'Cross-sections', matrisa: 'Matrices' },
   matrix: {
     pageTitle: 'Matrices: how a matrix changes space',
-    soon:
-      'This part is being built. You will type the numbers of a matrix and see how space changes: the cube stretches, turns or goes flat.',
+    heading: 'How a matrix changes space',
+    intro: 'The columns of the matrix show where i, j and k go. Change the numbers and watch the cube.',
+    fieldsGroup: 'Matrix A',
+    entryLabel: (row, column) => `Row ${row}, column ${column}`,
+    entryHint: 'Type a number from −10 to 10 in steps of 0.5.',
+    slider: 'From the first cube to the new one',
+    start: 'first',
+    end: 'new',
+    play: 'Show the change',
+    turnLabel: 'Turn the picture: use the arrow keys',
+    tip: 'Turn the picture. Use the slider to go from the first cube to the new one.',
   },
   sheet: {
     link: 'For teachers: worksheet',

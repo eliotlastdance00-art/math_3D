@@ -33,4 +33,8 @@
   --edge-hidden: #ffffff;
   --shade: light-dark(#f3bdb9, #071d16);
   --cut: light-dark(#f5364c, #ff5a6c);
+  /* Where i, j and k go: one colour each, shared by the arrows and the matrix columns. */
+  --axis-i: light-dark(#1d4fd8, #8fb4ff);
+  --axis-j: light-dark(#7a2fb8, #d9a6ff);
+  --axis-k: light-dark(#8a4b00, #ffc35c);
 }

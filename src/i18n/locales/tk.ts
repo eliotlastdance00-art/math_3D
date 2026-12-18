@@ -50,8 +50,17 @@ export const tk: Messages = {
   tools: { kesik: 'Kesik', matrisa: 'Matrisa' },
   matrix: {
     pageTitle: 'Matrisa: matrisa giňişligi nähili üýtgedýär',
-    soon:
-      'Bu bölüm taýýarlanýar. Matrisanyň sanlaryny ýazarsyň we giňişligiň nähili üýtgeýändigini görersiň: kub süýnýär, aýlanýar ýa-da ýasy bolýar.',
+    heading: 'Matrisa giňişligi nähili üýtgedýär',
+    intro: 'Matrisanyň sütünleri i, j, k ortlarynyň nirä geçýändigini görkezýär. Sanlary üýtget we kubuň nähili üýtgeýändigine seret.',
+    fieldsGroup: 'A matrisa',
+    entryLabel: (row, column) => `${row}-nji setir, ${column}-nji sütün`,
+    entryHint: '−10-dan 10-a çenli san ýaz, ädimi 0,5.',
+    slider: 'Başky kubdan täze kuba',
+    start: 'başky',
+    end: 'täze',
+    play: 'Geçişi görkez',
+    turnLabel: 'Suraty aýlamak: ok düwmelerini ulan',
+    tip: 'Suraty aýla. Süýşüriji bilen başky kubdan täze kuba geç.',
   },
   sheet: {
     link: 'Mugallym üçin: ýumuş kagyzy',

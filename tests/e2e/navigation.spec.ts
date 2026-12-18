@@ -9,7 +9,7 @@ test('opens Kesik 3D first, and Matrisa 3D from the menu', async ({ page }) => {
   await expect(point(page, 'P')).toBeVisible();
   await page.getByRole('link', { name: 'Matrisa' }).click();
   await expect(page).toHaveURL(/#matrisa$/);
-  await expect(h1(page)).toHaveText('Matrisa');
+  await expect(h1(page)).toHaveText('Matrisa giňişligi nähili üýtgedýär');
   await expect(page).toHaveTitle('Matrisa: matrisa giňişligi nähili üýtgedýär — Math 3D');
   await page.goBack();
   await expect(point(page, 'P')).toBeVisible();
@@ -17,11 +17,11 @@ test('opens Kesik 3D first, and Matrisa 3D from the menu', async ({ page }) => {
 
 test('opens the address it is given and remembers the last tool', async ({ page }) => {
   await page.goto('/#matrisa');
-  await expect(h1(page)).toHaveText('Matrisa');
+  await expect(h1(page)).toHaveText('Matrisa giňişligi nähili üýtgedýär');
   await page.goto('/');
-  await expect(h1(page)).toHaveText('Matrisa');
+  await expect(h1(page)).toHaveText('Matrisa giňişligi nähili üýtgedýär');
   await page.goto('/#abc');
-  await expect(h1(page)).toHaveText('Matrisa');
+  await expect(h1(page)).toHaveText('Matrisa giňişligi nähili üýtgedýär');
 });
 
 test('the menu works when storage is blocked', async ({ page }) => {
@@ -34,7 +34,7 @@ test('the menu works when storage is blocked', async ({ page }) => {
   });
   await page.goto('/');
   await page.getByRole('link', { name: 'Matrisa' }).click();
-  await expect(h1(page)).toHaveText('Matrisa');
+  await expect(h1(page)).toHaveText('Matrisa giňişligi nähili üýtgedýär');
 });
 
 test('the menu is reachable by keyboard and says where you are', async ({ page }) => {
@@ -61,12 +61,13 @@ test('both tools carry the same header', async ({ page }) => {
 
 test('names the tools in the reader’s language, without repeating 3D', async ({ page }) => {
   const names = { RU: ['Сечения', 'Матрицы'], EN: ['Cross-sections', 'Matrices'], TK: ['Kesik', 'Matrisa'] };
+  const headings = { RU: 'Как матрица меняет пространство', EN: 'How a matrix changes space', TK: 'Matrisa giňişligi nähili üýtgedýär' };
   await page.goto('/#matrisa');
   for (const [code, [kesik, matrisa]] of Object.entries(names)) {
     await page.getByRole('button', { name: new RegExp(`^${code}`) }).click();
     const menu = page.getByRole('navigation');
     await expect(menu.getByRole('link')).toHaveText([kesik ?? '', matrisa ?? '']);
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(matrisa ?? '');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(headings[code as keyof typeof headings]);
     await expect(page).toHaveTitle(new RegExp(`^${matrisa}: .* — Math 3D$`));
   }
   await expect(page.locator('header')).not.toContainText('Kesik 3D');
@@ -75,7 +76,7 @@ test('names the tools in the reader’s language, without repeating 3D', async (
 test('Back leaves the keyboard focus alone when it was not on the menu', async ({ page }) => {
   await page.goto('/#kesik');
   await page.goto('/#matrisa');
-  await expect(h1(page)).toHaveText('Matrisa');
+  await expect(h1(page)).toHaveText('Matrisa giňişligi nähili üýtgedýär');
   await page.goBack();
   await expect(point(page, 'P')).toBeVisible();
   await expect(page.getByRole('link', { name: 'Kesik' })).not.toBeFocused();

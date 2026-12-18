@@ -148,7 +148,11 @@ src/
 ```
 
 - `domain` hiç zada bagly däl, öňküsi ýaly.
-- Sahypa `#matrisa` salgyda açylýar. 3D faýly diňe gerek wagty ýüklenýär.
+- Sahypa `#matrisa` salgyda açylýar.
+- **Karar (M3):** sahna three.js däl-de SVG. Kub güberçek, şonuň üçin seredijä bakýan granlary çyzmak ýeterlik (Kesik 3D-niň `FlatScene`-i şeýle işleýär we WebGL suratyndan 1%-den az tapawutlanýar). Peýdasy: 937 kB 3D faýly ýüklenmeýär, WebGL-siz hem işleýär, sahypa derrew açylýar.
+- Aýna şekili (det < 0): öňdäki granlar içki tarapyny görkezýär we Kesik 3D-däki kesigiň reňkinde (gyzyl) boýalýar. det = 0: ýasy surat ýarym-dury çyzylýar.
+- i, j, k oklarynyň we matrisanyň sütünleriniň reňki birmeňzeş (kontrast ≥ 5,1 : 1).
+- Telefonda surat we süýşüriji ýokarda berkidilýär (sözbaşy aşak gidýär), matrisa aşagynda ýazylýar: san ýazylanda kub görünip durýar.
 - Kesik 3D-niň häzirki testleriniň hemmesi geçmeli.
 
 ## 11. Barlag

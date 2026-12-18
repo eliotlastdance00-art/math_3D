@@ -1,14 +1,47 @@
+import { useRef } from 'react';
 import { useI18n } from '../../i18n/I18nProvider';
+import { MatrixFields } from '../molecules/MatrixFields';
+import { TransitionControl } from '../molecules/TransitionControl';
+import { MatrixStage } from '../organisms/MatrixStage';
 import { SiteHeader } from '../organisms/SiteHeader';
+import { useMatrixModel } from './useMatrixModel';
+import { usePinnedStage } from './usePinnedStage';
 
+/** Same layout as Kesik: the picture on the left, the matrix on the right. On a phone the picture stays in sight. */
 export function MatrixPage() {
   const { m } = useI18n();
+  const model = useMatrixModel();
+  const stage = useRef<HTMLDivElement>(null);
+  const column = useRef<HTMLDivElement>(null);
+  usePinnedStage(column);
+
   return (
-    <div className="matrix">
-      <SiteHeader tool="matrisa" />
+    <div className="home matrix-page">
+      <div className="stage" ref={column}>
+        <SiteHeader tool="matrisa" />
+        <MatrixStage
+          ref={stage}
+          matrix={model.shown}
+          showStart={model.progress > 0}
+          frame={model.frame}
+          view={model.view}
+          onView={model.turnTo}
+        />
+        <TransitionControl
+          value={model.progress}
+          label={m.matrix.slider}
+          start={m.matrix.start}
+          end={m.matrix.end}
+          play={m.matrix.play}
+          onChange={model.scrub}
+          onPlay={model.replay}
+        />
+        <p className="tip">{m.matrix.tip}</p>
+      </div>
       <main>
-        <h1>{m.tools.matrisa}</h1>
-        <p>{m.matrix.soon}</p>
+        <h1>{m.matrix.heading}</h1>
+        <p>{m.matrix.intro}</p>
+        <MatrixFields matrix={model.matrix} onChange={model.change} />
       </main>
     </div>
   );

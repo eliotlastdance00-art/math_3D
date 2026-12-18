@@ -46,7 +46,19 @@ export interface Messages {
   tools: { kesik: string; matrisa: string };
   matrix: {
     pageTitle: string;
-    soon: string;
+    heading: string;
+    /** What the columns mean: where i, j, k go. */
+    intro: string;
+    fieldsGroup: string;
+    /** For screen readers, 1-based. */
+    entryLabel: (row: number, column: number) => string;
+    entryHint: string;
+    slider: string;
+    start: string;
+    end: string;
+    play: string;
+    turnLabel: string;
+    tip: string;
   };
   sheet: {
     link: string;
