@@ -6,6 +6,8 @@ import { CutPanel } from '../organisms/CutPanel';
 import { CutStage } from '../organisms/CutStage';
 import { SiteHeader } from '../organisms/SiteHeader';
 import { Worksheets } from '../organisms/Worksheets';
+import { AnswerSheet } from '../worksheet/AnswerSheet';
+import { TaskSheet } from '../worksheet/TaskSheet';
 import { useCutModel } from './useCutModel';
 
 export function HomePage() {
@@ -55,7 +57,12 @@ export function HomePage() {
           />
         </main>
       </div>
-      <Worksheets solid={solid} points={points} view={view} />
+      <Worksheets
+        about={m.sheet.about}
+        files={{ task: 'kesik-yumus.png', answer: 'kesik-jogap.png' }}
+        task={(ref) => <TaskSheet ref={ref} solid={solid} points={points} view={view} />}
+        answer={(ref) => <AnswerSheet ref={ref} solid={solid} points={points} view={view} />}
+      />
     </>
   );
 }

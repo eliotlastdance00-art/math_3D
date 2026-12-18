@@ -81,6 +81,20 @@ export interface Messages {
       /** `index` is 1, 2 or 3. */
       arrow: (basis: string, index: number, vector: string) => string;
     };
+    /** The worksheet of the matrix. Numbered lines answer the numbered questions. */
+    sheet: {
+      about: string;
+      group: string;
+      given: string;
+      /** Reads the drawn matrix out: each row as a vector. */
+      rows: (rows: readonly string[]) => string;
+      questions: readonly string[];
+      det: (det: string) => string;
+      volume: (factor: string) => string;
+      volumeFlat: string;
+      shape: { flat: string; mirror: string; kept: string };
+      columns: string;
+    };
   };
   sheet: {
     link: string;

@@ -377,7 +377,8 @@ button {
 .panel h2:focus {
   outline: none;
 }
-.panel a {
+.panel a,
+.sheet-link {
   width: fit-content;
   padding: 10px 0;
   color: inherit;
@@ -657,6 +658,10 @@ figcaption strong {
 @media (max-width: 760px) {
   html:has(.matrix-page) {
     scroll-padding-top: calc(var(--pinned-height, 0px) + 12px);
+  }
+  /* The pinned picture ends with the page above the sheet: the sheet may go to the very top. */
+  .matrix-page ~ .worksheets {
+    scroll-margin-top: calc(-1 * var(--pinned-height, 0px) - 12px);
   }
   /* The picture stays at the top while the matrix is typed below it; the header scrolls away. */
   .matrix-page .stage {

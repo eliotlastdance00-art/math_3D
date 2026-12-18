@@ -9,6 +9,8 @@ import { TransitionControl } from '../molecules/TransitionControl';
 import { MatrixStage } from '../organisms/MatrixStage';
 import { MatrixTaskPanel } from '../organisms/MatrixTaskPanel';
 import { SiteHeader } from '../organisms/SiteHeader';
+import { Worksheets } from '../organisms/Worksheets';
+import { MatrixAnswerSheet, MatrixTaskSheet } from '../worksheet/MatrixSheets';
 import { useMatrixModel } from './useMatrixModel';
 import { usePinnedStage } from './usePinnedStage';
 
@@ -21,18 +23,19 @@ export function MatrixPage() {
   usePinnedStage(column);
 
   return (
-    <div className="home matrix-page">
-      <div className="stage" ref={column}>
-        <SiteHeader tool="matrisa" />
-        <MatrixStage
-          ref={stage}
-          matrix={model.shown}
-          showStart={model.progress > 0}
-          frame={model.frame}
-          view={model.view}
-          onView={model.turnTo}
-        />
-        <TransitionControl
+    <>
+      <div className="home matrix-page">
+        <div className="stage" ref={column}>
+          <SiteHeader tool="matrisa" />
+          <MatrixStage
+            ref={stage}
+            matrix={model.shown}
+            showStart={model.progress > 0}
+            frame={model.frame}
+            view={model.view}
+            onView={model.turnTo}
+          />
+          <TransitionControl
             value={model.progress}
             label={m.matrix.slider}
             start={m.matrix.start}
@@ -42,30 +45,40 @@ export function MatrixPage() {
             onPlay={model.replay}
             disabled={!model.canScrub}
           />
-        <p className="tip">{m.matrix.tip}</p>
+          <p className="tip">{m.matrix.tip}</p>
+        </div>
+        <main>
+          <h1>{m.matrix.heading}</h1>
+          <ModeSwitch label={m.matrix.modeGroup} names={m.matrix.modes} value={model.mode} onChange={model.choose} />
+          {model.mode === 'task' ? (
+            <MatrixTaskPanel task={model.task} guess={model.guess} onGuess={model.answer} onNewTask={model.newTask} />
+          ) : (
+            <>
+              <p>{m.matrix.intro}</p>
+              <PresetPicker
+                label={m.matrix.presets.label}
+                own={m.matrix.presets.own}
+                names={m.matrix.presets.names}
+                value={model.preset}
+                onPick={model.pick}
+              />
+              <MatrixFields matrix={model.matrix} onChange={model.change} />
+              <p className="readout" aria-live="polite">
+                {effectSentence(m.matrix, exact, determinant(model.matrix))}
+              </p>
+            </>
+          )}
+          <a className="sheet-link" href="#worksheet">
+            {m.sheet.link}
+          </a>
+        </main>
       </div>
-      <main>
-        <h1>{m.matrix.heading}</h1>
-        <ModeSwitch label={m.matrix.modeGroup} names={m.matrix.modes} value={model.mode} onChange={model.choose} />
-        {model.mode === 'task' ? (
-          <MatrixTaskPanel task={model.task} guess={model.guess} onGuess={model.answer} onNewTask={model.newTask} />
-        ) : (
-          <>
-            <p>{m.matrix.intro}</p>
-            <PresetPicker
-              label={m.matrix.presets.label}
-              own={m.matrix.presets.own}
-              names={m.matrix.presets.names}
-              value={model.preset}
-              onPick={model.pick}
-            />
-            <MatrixFields matrix={model.matrix} onChange={model.change} />
-            <p className="readout" aria-live="polite">
-              {effectSentence(m.matrix, exact, determinant(model.matrix))}
-            </p>
-          </>
-        )}
-      </main>
-    </div>
+      <Worksheets
+        about={m.matrix.sheet.about}
+        files={{ task: 'matrisa-yumus.png', answer: 'matrisa-jogap.png' }}
+        task={(ref) => <MatrixTaskSheet ref={ref} matrix={model.matrix} frame={model.frame} view={model.view} />}
+        answer={(ref) => <MatrixAnswerSheet ref={ref} matrix={model.matrix} frame={model.frame} view={model.view} />}
+      />
+    </>
   );
 }

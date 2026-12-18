@@ -65,6 +65,10 @@ describe('messages', () => {
       ...matrix.presets.names,
       verdicts: matrix.right('X') + matrix.wrong('X') + matrix.yourGuess('X'),
       explained: matrix.explain.volume('-2', '2') + matrix.explain.notFlat('2') + matrix.explain.notMirror('2') + matrix.explain.arrow('k', 3, '(1; 2; 3)'),
+      ...Object.fromEntries(Object.entries(matrix.sheet).filter(([, text]) => typeof text === 'string').map(([key, text]) => [`matrixSheet.${key}`, text])),
+      ...Object.fromEntries(matrix.sheet.questions.map((text, i) => [`question${i}`, text])),
+      ...Object.fromEntries(Object.entries(matrix.sheet.shape).map(([key, text]) => [`shape.${key}`, text])),
+      matrixAnswers: matrix.sheet.rows(['(1; 0; 0)']) + matrix.sheet.det('2') + matrix.sheet.volume('2'),
       ...Object.fromEntries(Object.entries(sheet).filter(([, text]) => typeof text === 'string')),
       pointOn: sheet.pointOn('P', 'C', 'D', '2,5'),
       sheetResult: sheet.result('XYZ'),
@@ -80,6 +84,8 @@ describe('messages', () => {
       area: area('≈', '46,8'),
     };
     for (const [key, text] of Object.entries(all)) expect(text.trim(), key).not.toBe('');
+    // One question for each numbered answer on the matrix sheet.
+    expect(matrix.sheet.questions).toHaveLength(4);
     expect(all.point).toContain('P');
     expect(all.place).toContain('AB');
     expect(all.place).toContain('2,5');

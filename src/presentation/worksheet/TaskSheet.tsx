@@ -34,7 +34,7 @@ export function TaskSheet({ ref, solid, points, view }: Props) {
 }
 
 /** A line to write on, with its name below. */
-function Blank({ label, from, to }: { label: string; from: number; to: number }) {
+export function Blank({ label, from, to }: { label: string; from: number; to: number }) {
   return (
     <>
       <line x1={from} y1="32" x2={to} y2="32" stroke={INK} strokeWidth="1" />

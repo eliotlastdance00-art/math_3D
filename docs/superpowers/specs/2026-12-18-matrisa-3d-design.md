@@ -107,6 +107,8 @@ Kesik 3D-däki ýaly, jogap düwmeleri diňe çaklama. Netijäni matrisa kesgitl
 
 Kesik 3D-niňki ýaly: bir SVG kagyz, çap we PNG. Ýumuşda matrisa we sorag, jogapda kubuň öňki we soňky çyzgysy we kesgitleýji.
 
+**Karar (M6):** kagyza ekrandaky matrisa geçýär (ýumuş tertibinde ýumşuň matrisasy, erkin tertipde ýazylany) we suraty nähili aýlanan bolsa, şeýle çyzylýar. Ýumuşda dört sorag bar: det A, göwrüm näçe esse üýtgeýär, ýasymy ýa-da aýna şekilimi, A·i, A·j, A·k. Çyzgyda oklar we başky kub bar. Çäk (frame) jogapdaky bilen birmeňzeş, şonuň üçin talybyň çyzan täze kuby jogapdaky ýerine düşýär. Jogapda her soraga belgili jogap, täze kub, başky kub nokatly çyzyk bilen. Ady astynda «Topary» ýazylýar (talyplar üçin). Kagyz reňkleri diňe ak, gara we çal: PNG-ä öwürmek CSS üýtgeýänlerini okap bilmeýär. Kesik bilen umumy bölekler: `Worksheets` (çap, PNG, jogap düwmesi) we `Sheet` (indi tekstiň arasynda formula üçin orun berýär).
+
 ## 8. Diller we adalgalar
 
 Türkmen adalgalary [1] we [2] kitaplardan alyndy (sahypalar kitabyň öz belgisi).

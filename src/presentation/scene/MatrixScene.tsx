@@ -1,8 +1,9 @@
 import { column, IDENTITY, type Matrix3 } from '../../domain/matrix';
 import { scale as times, sub, type Vec3 } from '../../domain/vector';
+import { beyond, head, xy } from './arrowHead';
 import { DASH, lightOn, WIDTH } from './look';
-import { cubeAfter, toScene, type Frame } from './matrixPicture';
-import { toScreen, type ScreenPoint, type Size, type View } from './view';
+import { cubeAfter, scaleFor, toScene, type Frame } from './matrixPicture';
+import { toScreen, type Size, type View } from './view';
 
 interface Props {
   /** The matrix at this moment of the animation. */
@@ -24,29 +25,6 @@ const AXES = ['x', 'y', 'z'] as const;
 const HEAD = 11;
 const ARROW_WIDTH = 4;
 
-const scaleFor = (frame: Frame, { width, height }: Size) => (Math.min(width, height) * 0.44) / frame.radius;
-
-const xy = ({ x, y }: ScreenPoint) => `${x},${y}`;
-
-/** A triangle at `to`, pointing away from `from`; nothing when the line is too short to show one. */
-function head(from: ScreenPoint, to: ScreenPoint): string | null {
-  const [dx, dy] = [to.x - from.x, to.y - from.y];
-  const length = Math.hypot(dx, dy);
-  if (length < HEAD) return null;
-  const [ux, uy] = [dx / length, dy / length];
-  const back = { x: to.x - ux * HEAD, y: to.y - uy * HEAD };
-  const side = HEAD * 0.45;
-  return [to, { x: back.x - uy * side, y: back.y + ux * side }, { x: back.x + uy * side, y: back.y - ux * side }]
-    .map(xy)
-    .join(' ');
-}
-
-/** Where to write a letter: a little past the tip, in the direction of the line. */
-function beyond(from: ScreenPoint, to: ScreenPoint, gap = 14): ScreenPoint {
-  const [dx, dy] = [to.x - from.x, to.y - from.y];
-  const length = Math.hypot(dx, dy) || 1;
-  return { x: to.x + (dx / length) * gap, y: to.y + (dy / length) * gap };
-}
 
 /**
  * The textbook picture of a matrix: the axes, the first cube faintly, the cube after the
@@ -73,8 +51,8 @@ export function MatrixScene({ matrix, showStart, frame, view, size }: Props) {
         {AXES.map((name, i) => {
           const direction = toScene(column(IDENTITY, i as 0 | 1 | 2));
           const [from, to] = [place(times(direction, -frame.axis)), place(times(direction, frame.axis))];
-          const arrow = head(origin, to);
-          const label = beyond(origin, to);
+          const arrow = head(origin, to, HEAD);
+          const label = beyond(origin, to, 14);
           return (
             <g key={name}>
               <line x1={from.x} y1={from.y} x2={to.x} y2={to.y} stroke="var(--ink-soft)" strokeWidth={1.5} />
@@ -124,7 +102,7 @@ export function MatrixScene({ matrix, showStart, frame, view, size }: Props) {
       <g className="arrows">
         {ARROWS.map(({ name, color }, j) => {
           const to = place(toScene(column(matrix, j as 0 | 1 | 2)));
-          const arrow = head(origin, to);
+          const arrow = head(origin, to, HEAD);
           const label = beyond(origin, to, 16);
           return (
             <g key={name} style={{ color }}>

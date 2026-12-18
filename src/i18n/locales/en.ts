@@ -96,6 +96,27 @@ export const en: Messages = {
       notMirror: (det) => `det A = ${det} is positive: the cube is not mirrored.`,
       arrow: (basis, index, vector) => `${basis} goes to column ${index} of the matrix: ${vector}. The column, not the row.`,
     },
+    sheet: {
+      about: 'The matrix A on the screen goes onto the sheet. Turn the picture, and it looks the same on paper.',
+      group: 'Group',
+      given: 'The edges of the cube are i, j, k. The matrix A changes the cube:',
+      rows: (rows) => `Rows of A: ${rows.join(', ')}.`,
+      questions: [
+        '1. Find det A.',
+        '2. By what factor does the volume of the cube change?',
+        '3. Does the cube become flat? Is it turned inside out, as in a mirror?',
+        '4. Find A·i, A·j, A·k and draw the new cube on the drawing.',
+      ],
+      det: (det) => `1. det A = ${det}.`,
+      volume: (factor) => `2. The volume is multiplied by |det A| = ${factor}.`,
+      volumeFlat: '2. No volume is left: det A = 0.',
+      shape: {
+        flat: '3. The cube becomes flat.',
+        mirror: '3. Not flat. det A < 0, so the cube is turned inside out, as in a mirror.',
+        kept: '3. Neither flat nor turned inside out: det A > 0.',
+      },
+      columns: '4. The answer is the columns of the matrix:',
+    },
   },
   sheet: {
     link: 'For teachers: worksheet',

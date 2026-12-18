@@ -96,6 +96,27 @@ export const tk: Messages = {
       notMirror: (det) => `det A = ${det} položitel: kub aýna şekili ýaly öwrülmeýär.`,
       arrow: (basis, index, vector) => `${basis} matrisanyň ${index}-nji sütünine geçýär: ${vector}. Setir däl-de, sütün.`,
     },
+    sheet: {
+      about: 'Ekrandaky A matrisa kagyza geçýär. Suraty nähili aýlasaň, kagyzda hem şeýle çykar.',
+      group: 'Topary',
+      given: 'Kubuň gapyrgalary i, j, k ortlar. A matrisa kuby üýtgedýär:',
+      rows: (rows) => `A-nyň setirleri: ${rows.join(', ')}.`,
+      questions: [
+        '1. det A-ny hasapla.',
+        '2. Kubuň göwrümi näçe esse üýtgeýär?',
+        '3. Kub ýasy bolýarmy? Aýna şekili ýaly öwrülýärmi?',
+        '4. A·i, A·j, A·k-ny tap we täze kuby çyzgyda çyz.',
+      ],
+      det: (det) => `1. det A = ${det}.`,
+      volume: (factor) => `2. Göwrüm |det A| = ${factor} esse üýtgeýär.`,
+      volumeFlat: '2. Göwrüm galmaýar: det A = 0.',
+      shape: {
+        flat: '3. Kub ýasy bolýar.',
+        mirror: '3. Ýasy bolmaýar. det A < 0, şonuň üçin aýna şekili ýaly öwrülýär.',
+        kept: '3. Ýasy hem bolmaýar, aýna şekili ýaly hem öwrülmeýär: det A > 0.',
+      },
+      columns: '4. Jogap matrisanyň sütünleri:',
+    },
   },
   sheet: {
     link: 'Mugallym üçin: ýumuş kagyzy',

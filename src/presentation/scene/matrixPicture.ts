@@ -1,6 +1,6 @@
 import { apply, determinant, IDENTITY, type Matrix3 } from '../../domain/matrix';
 import { cross, length, scale, sub, unit, type Vec3 } from '../../domain/vector';
-import { turn, type View } from './view';
+import { turn, type Size, type View } from './view';
 
 /**
  * Textbook axes to scene axes. In the book z points up and x towards the reader [2, p. 181];
@@ -93,3 +93,6 @@ export function frameFor(m: Matrix3): Frame {
   const axis = Math.max(1.6, reach * 1.2);
   return { centre: [0, 0, 0], radius: Math.max(axis, ...corners.map(length)), axis };
 }
+
+/** The share of the picture's side the frame's radius takes, on the screen and on paper. */
+export const scaleFor = (frame: Frame, { width, height }: Size): number => (Math.min(width, height) * 0.44) / frame.radius;
