@@ -20,9 +20,11 @@ const FUNCTIONS: Record<string, (value: number) => number> = {
   abs: Math.abs,
 };
 const CONSTANTS: Record<string, number> = { pi: Math.PI, 'π': Math.PI, e: Math.E };
-const VARIABLES = ['x', 'y'];
+/** The letters of z = f(x, y); a sequence xₙ has the one letter n. */
+const XY: readonly string[] = ['x', 'y'];
 /** Longest first: a run of letters such as "xsin" is read greedily, as x · sin. */
-const NAMES = [...Object.keys(FUNCTIONS), ...Object.keys(CONSTANTS), ...VARIABLES].sort((a, b) => b.length - a.length);
+const namesFor = (variables: readonly string[]) =>
+  [...Object.keys(FUNCTIONS), ...Object.keys(CONSTANTS), ...variables].sort((a, b) => b.length - a.length);
 
 type Token =
   | { kind: 'number'; value: number; at: number }
@@ -50,7 +52,7 @@ class Unreadable extends Error {
   }
 }
 
-function tokens(text: string): Token[] {
+function tokens(text: string, names: readonly string[]): Token[] {
   const found: Token[] = [];
   let i = 0;
   while (i < text.length) {
@@ -78,7 +80,7 @@ function tokens(text: string): Token[] {
       continue;
     }
     const rest = text.slice(i).toLowerCase();
-    const name = NAMES.find((candidate) => rest.startsWith(candidate));
+    const name = names.find((candidate) => rest.startsWith(candidate));
     if (!name) throw new Unreadable(i);
     found.push({ kind: 'name', value: name, at: i });
     i += name.length;
@@ -90,11 +92,13 @@ function tokens(text: string): Token[] {
 /**
  * Reads a formula as written in a textbook: "x^2 + y^2", "4x² + y²", "e^(-x^2-y^2)",
  * "x^2 sin y". No `eval`: the text becomes a tree of plain JavaScript functions.
+ * `variables` are the letters it may use, in the order of the function's arguments:
+ * ['n'] reads a sequence "1 + 1/n" as f(n, ·).
  */
-export function parseFormula(text: string): Parsed {
+export function parseFormula(text: string, variables: readonly string[] = XY): Parsed {
   if (text.length > MOST_LETTERS) return { ok: false, at: MOST_LETTERS };
   try {
-    const list = tokens(text);
+    const list = tokens(text, namesFor(variables));
     let next = 0;
     let depth = 0;
     const peek = () => list[next] ?? list[list.length - 1]!;
@@ -177,8 +181,9 @@ export function parseFormula(text: string): Parsed {
         }
         if (token.kind !== 'name') throw new Unreadable(token.at);
         const name = token.value;
-        if (name === 'x') return (x) => x;
-        if (name === 'y') return (_, y) => y;
+        const slot = variables.indexOf(name);
+        if (slot === 0) return (x) => x;
+        if (slot === 1) return (_, y) => y;
         const constant = CONSTANTS[name];
         if (constant !== undefined) return () => constant;
         const apply = FUNCTIONS[name]!;

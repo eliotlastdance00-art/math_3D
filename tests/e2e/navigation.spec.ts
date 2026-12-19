@@ -61,18 +61,18 @@ test('both tools carry the same header', async ({ page }) => {
 
 test('names the tools in the reader’s language, without repeating 3D', async ({ page }) => {
   const names = {
-    RU: ['Сечения', 'Матрицы', 'Функции'],
-    EN: ['Cross-sections', 'Matrices', 'Functions'],
-    TK: ['Kesik', 'Matrisa', 'Funksiýa'],
+    RU: ['Сечения', 'Матрицы', 'Функции', 'Последовательности'],
+    EN: ['Cross-sections', 'Matrices', 'Functions', 'Sequences'],
+    TK: ['Kesik', 'Matrisa', 'Funksiýa', 'Yzygiderlik'],
   };
   const headings = { RU: 'Как матрица меняет пространство', EN: 'How a matrix changes space', TK: 'Matrisa giňişligi nähili üýtgedýär' };
   await page.goto('/#matrisa');
-  for (const [code, [kesik, matrisa, funksiya]] of Object.entries(names)) {
+  for (const [code, list] of Object.entries(names)) {
     await page.getByRole('button', { name: new RegExp(`^${code}`) }).click();
     const menu = page.getByRole('navigation');
-    await expect(menu.getByRole('link')).toHaveText([kesik ?? '', matrisa ?? '', funksiya ?? '']);
+    await expect(menu.getByRole('link')).toHaveText(list);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(headings[code as keyof typeof headings]);
-    await expect(page).toHaveTitle(new RegExp(`^${matrisa}: .* — Math 3D$`));
+    await expect(page).toHaveTitle(new RegExp(`^${list[1]}: .* — Math 3D$`));
   }
   await expect(page.locator('header')).not.toContainText('Kesik 3D');
 });

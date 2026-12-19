@@ -839,3 +839,63 @@ figcaption strong {
   stroke-width: 3.5px;
   stroke-linecap: round;
 }
+
+/* Yzygiderlik: the graph of the terms and the ε band */
+.sequence-graph text {
+  font: 600 14px Geologica, system-ui, sans-serif;
+  dominant-baseline: central;
+  fill: var(--ink-soft);
+}
+.sequence-graph .grid line {
+  stroke: var(--line);
+  stroke-width: 1px;
+}
+.sequence-graph .axis {
+  stroke: var(--ink-soft);
+  stroke-width: 1.5px;
+}
+.sequence-graph .band rect {
+  fill: var(--axis-i);
+  fill-opacity: 0.14;
+}
+.sequence-graph .limit {
+  stroke: var(--axis-i);
+  stroke-width: 2px;
+  stroke-dasharray: 8 5;
+}
+.sequence-graph .n0 line {
+  stroke: var(--axis-k);
+  stroke-width: 2px;
+  stroke-dasharray: 4 4;
+}
+.sequence-graph .n0 text {
+  fill: var(--axis-k);
+  font-weight: 700;
+}
+.sequence-graph circle.term {
+  fill: var(--ink);
+}
+.sequence-graph circle.inside {
+  fill: var(--solid-low);
+}
+.sequence-graph circle.outside {
+  fill: var(--cut);
+}
+.sequence-graph .projections line {
+  stroke: var(--ink);
+  stroke-width: 1.5px;
+}
+.sequence-graph .projections .inside {
+  stroke: var(--solid-low);
+}
+.sequence-graph .projections .outside {
+  stroke: var(--cut);
+}
+/* Five values of ε: they wrap to a second row rather than squeeze. */
+.sequence-page .modes {
+  flex-wrap: wrap;
+}
+.sequence-page .modes button {
+  padding: 0 14px;
+  white-space: nowrap;
+}

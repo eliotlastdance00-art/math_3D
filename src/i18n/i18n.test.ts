@@ -49,7 +49,7 @@ describe('saved language', () => {
 describe('messages', () => {
   it.each(LANGUAGES)('%s has no empty text', (language) => {
     const m = messages[language];
-    const { solids, polygons, pointLabel, pointPlace, yes, no, now, why, shapeLabel, area, wrongGuess, sizeNames, sheet, matrix, surface, tools, ...texts } = m;
+    const { solids, polygons, pointLabel, pointPlace, yes, no, now, why, shapeLabel, area, wrongGuess, sizeNames, sheet, matrix, surface, sequence, tools, ...texts } = m;
     const all = {
       ...texts,
       ...solids,
@@ -62,6 +62,12 @@ describe('messages', () => {
       cutNames: Object.values(surface.cuts).join(''),
       cutTexts: surface.levelNote('1') + surface.levelNone('9') + surface.slope('x', 'α', '(1; 2; 3)', '2') + surface.trend.up('x') + surface.trend.down('x') + surface.trend.flat('x'),
       ...Object.fromEntries(Object.entries(surface.presets.names).map(([key, text]) => [`surface.${key}`, text])),
+      ...Object.fromEntries(Object.entries(sequence).filter(([, text]) => typeof text === 'string').map(([key, text]) => [`sequence.${key}`, text])),
+      sequenceTexts:
+        sequence.limitNote('1') + sequence.settled('10', '10') + sequence.notSettled('1000') + sequence.monotony('1000', 'x') + sequence.bounds('0', '2'),
+      ...Object.fromEntries(Object.entries(sequence.monotonyWords).map(([key, text]) => [`monotony.${key}`, text])),
+      sequencePresets: sequence.presets.label + sequence.presets.own,
+      ...Object.fromEntries(Object.entries(sequence.presets.names).map(([key, text]) => [`sequence.${key}`, text])),
       entry: matrix.entryLabel(2, 3),
       ...matrix.modes,
       ...Object.fromEntries(Object.entries(matrix.ask).map(([key, ask]) => [`ask.${key}`, typeof ask === 'string' ? ask : ask('k')])),

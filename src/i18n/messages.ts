@@ -1,4 +1,6 @@
 import type { SurfacePresetName } from '../application/surfacePresets';
+import type { SequencePresetName } from '../application/sequencePresets';
+import type { Monotony } from '../domain/sequence';
 import type { Shape, Sign } from '../application/surfaceTask';
 import type { PresetName } from '../application/presets';
 import type { SizeMeaning } from '../application/sizes';
@@ -46,7 +48,7 @@ export interface Messages {
   /** Names the menu of tools for screen readers. */
   toolGroup: string;
   /** Menu names: the school term in the reader's language. The brand already says 3D. */
-  tools: { kesik: string; matrisa: string; funksiya: string };
+  tools: { kesik: string; matrisa: string; funksiya: string; yzygiderlik: string };
   matrix: {
     pageTitle: string;
     heading: string;
@@ -134,6 +136,27 @@ export interface Messages {
       partialsAre: (point: string, is: string, fx: string, fy: string) => string;
       planeIs: (through: string, solved: string) => string;
     };
+  };
+  sequence: {
+    pageTitle: string;
+    heading: string;
+    intro: string;
+    formulaLabel: string;
+    formulaHint: string;
+    limitLabel: string;
+    limitHint: string;
+    /** For the book's examples: the limit the book gives, or that there is none. */
+    limitNote: (a: string) => string;
+    limitNone: string;
+    epsilonGroup: string;
+    graphLabel: string;
+    settled: (n0: string, count: string) => string;
+    allInside: string;
+    notSettled: (checked: string) => string;
+    monotony: (checked: string, word: string) => string;
+    monotonyWords: Record<Monotony, string>;
+    bounds: (low: string, high: string) => string;
+    presets: { label: string; own: string; names: Record<SequencePresetName, string> };
   };
   sheet: {
     link: string;

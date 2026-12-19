@@ -1,4 +1,4 @@
-export const TOOLS = ['kesik', 'matrisa', 'funksiya'] as const;
+export const TOOLS = ['kesik', 'matrisa', 'funksiya', 'yzygiderlik'] as const;
 export type Tool = (typeof TOOLS)[number];
 export const DEFAULT_TOOL: Tool = 'kesik';
 

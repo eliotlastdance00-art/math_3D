@@ -80,3 +80,25 @@ describe('parseFormula', () => {
     expect(parseFormula('('.repeat(60) + 'x' + ')'.repeat(60)).ok).toBe(false);
   });
 });
+
+describe('parseFormula with the letter n', () => {
+  const read = (text: string) => {
+    const parsed = parseFormula(text, ['n']);
+    if (!parsed.ok) throw new Error(`cannot read ${text}`);
+    return (n: number) => parsed.f(n, 0);
+  };
+
+  it('reads the book’s sequences', () => {
+    expect(read('1 + 1/n')(4)).toBe(1.25);
+    expect(read('1/n^2')(3)).toBeCloseTo(1 / 9);
+    expect(read('cos(n pi)')(3)).toBeCloseTo(-1);
+    expect(read('1 + (-1)^n')(2)).toBe(2);
+    expect(read('(1 + 1/n)^n')(1000)).toBeCloseTo(Math.E, 2);
+    expect(read('sin n / n')(2)).toBeCloseTo(Math.sin(2) / 2);
+  });
+
+  it('does not take x or y as letters of a sequence', () => {
+    expect(parseFormula('x + n', ['n']).ok).toBe(false);
+    expect(parseFormula('n + y', ['n']).ok).toBe(false);
+  });
+});

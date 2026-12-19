@@ -4,18 +4,25 @@ import type { Tool } from '../navigation/tools';
 import { useTool } from '../navigation/useTool';
 import { HomePage } from './HomePage';
 import { MatrixPage } from './MatrixPage';
+import { SequencePage } from './SequencePage';
 import { SurfacePage } from './SurfacePage';
 
 const PAGES: Record<Tool, ComponentType> = {
   kesik: HomePage,
   matrisa: MatrixPage,
   funksiya: SurfacePage,
+  yzygiderlik: SequencePage,
 };
 
 export function App() {
   const { m } = useI18n();
   const tool = useTool();
-  const titles: Record<Tool, string> = { kesik: m.pageTitle, matrisa: m.matrix.pageTitle, funksiya: m.surface.pageTitle };
+  const titles: Record<Tool, string> = {
+    kesik: m.pageTitle,
+    matrisa: m.matrix.pageTitle,
+    funksiya: m.surface.pageTitle,
+    yzygiderlik: m.sequence.pageTitle,
+  };
   const title = `${titles[tool]} — Math 3D`;
 
   useEffect(() => {
