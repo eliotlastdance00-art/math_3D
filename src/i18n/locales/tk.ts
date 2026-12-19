@@ -165,6 +165,16 @@ export const tk: Messages = {
     how: 'Ilki jogabyny çakla, soň üsti kesip göreris.',
     shapes: { circles: 'töwerekler', ellipses: 'ellipsler', hyperbolas: 'giperbolalar', lines: 'göni çyzyklar' },
     signs: { positive: 'položitel', negative: 'otrisatel', zero: 'nola deň' },
+    sheet: {
+      about: 'Ekrandaky funksiýa we A nokat kagyza geçýär: dereje çyzyklary, hususy önümler we galtaşýan tekizlik.',
+      given: (formula) => `Funksiýa: z = ${formula}.`,
+      levels: (list) => `1. f(x, y) = C dereje çyzyklaryny C = ${list} üçin xy tekizlikde gur.`,
+      partials: (point) => `2. A${point} nokatda f′x we f′y hususy önümleri tap.`,
+      plane: '3. Şol nokatda üste geçirilen galtaşýan tekizligiň deňlemesini ýaz.',
+      levelsDrawn: (list) => `1. C = ${list} dereje çyzyklary çyzgyda.`,
+      partialsAre: (point, is, fx, fy) => `2. A${point} nokatda f′x ${is} ${fx}, f′y ${is} ${fy}.`,
+      planeIs: (through, solved) => `3. ${through}, ýagny ${solved}.`,
+    },
   },
   sheet: {
     link: 'Mugallym üçin: ýumuş kagyzy',

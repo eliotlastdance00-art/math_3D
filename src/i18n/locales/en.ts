@@ -165,6 +165,16 @@ export const en: Messages = {
     how: 'Guess the answer first, then we cut the surface.',
     shapes: { circles: 'circles', ellipses: 'ellipses', hyperbolas: 'hyperbolas', lines: 'straight lines' },
     signs: { positive: 'positive', negative: 'negative', zero: 'zero' },
+    sheet: {
+      about: 'The function on screen and the point A go onto the sheet: level curves, partial derivatives and the tangent plane.',
+      given: (formula) => `Function: z = ${formula}.`,
+      levels: (list) => `1. Draw the level curves f(x, y) = C in the xy plane for C = ${list}.`,
+      partials: (point) => `2. Find the partial derivatives f′x and f′y at A${point}.`,
+      plane: '3. Write the equation of the tangent plane to the surface at that point.',
+      levelsDrawn: (list) => `1. The level curves C = ${list} are in the drawing.`,
+      partialsAre: (point, is, fx, fy) => `2. At A${point}: f′x ${is} ${fx}, f′y ${is} ${fy}.`,
+      planeIs: (through, solved) => `3. ${through}, that is ${solved}.`,
+    },
   },
   sheet: {
     link: 'For teachers: worksheet',

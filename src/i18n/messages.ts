@@ -122,6 +122,18 @@ export interface Messages {
     how: string;
     shapes: Record<Shape, string>;
     signs: Record<Sign, string>;
+    sheet: {
+      about: string;
+      given: (formula: string) => string;
+      /** `list` is the levels joined, as "1; 2; 3". */
+      levels: (list: string) => string;
+      partials: (point: string) => string;
+      plane: string;
+      levelsDrawn: (list: string) => string;
+      /** `is` is "=" or "≈". */
+      partialsAre: (point: string, is: string, fx: string, fy: string) => string;
+      planeIs: (through: string, solved: string) => string;
+    };
   };
   sheet: {
     link: string;

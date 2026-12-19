@@ -13,6 +13,8 @@ import { TurningStage } from '../organisms/TurningStage';
 import { SurfaceScene } from '../scene/SurfaceScene';
 import { usePinnedStage } from './usePinnedStage';
 import { useSurfaceModel } from './useSurfaceModel';
+import { Worksheets } from '../organisms/Worksheets';
+import { SurfaceAnswerSheet, SurfaceTaskSheet } from '../worksheet/SurfaceSheets';
 
 /** Same layout as Kesik and Matrisa: the surface on the left, the formula on the right. */
 export function SurfacePage() {
@@ -35,80 +37,92 @@ export function SurfacePage() {
     return `${t.slope(axis, angle, where, exact(value))} ${trend}`;
   }
 
+  const sheet = { formula: model.formula, f: model.f, point: { x0: model.place.x0, y0: model.place.y0 } };
   return (
-    <div className="home lab-page surface-page">
-      <div className="stage" ref={column}>
-        <SiteHeader tool="funksiya" />
-        <TurningStage ref={stage} view={model.view} onView={model.turnTo} label={t.turnLabel}>
-          {(size) => (
-            <SurfaceScene
-              grid={model.grid}
-              frame={model.frame}
-              view={model.view}
-              size={size}
-              lines={model.picture.lines}
-              panes={model.picture.panes}
-              cut={model.picture.plane}
-            >
-              {(place) => (
+    <>
+      <div className="home lab-page surface-page">
+        <div className="stage" ref={column}>
+          <SiteHeader tool="funksiya" />
+          <TurningStage ref={stage} view={model.view} onView={model.turnTo} label={t.turnLabel}>
+            {(size) => (
+              <SurfaceScene
+                grid={model.grid}
+                frame={model.frame}
+                view={model.view}
+                size={size}
+                lines={model.picture.lines}
+                panes={model.picture.panes}
+                cut={model.picture.plane}
+              >
+                {(place) => (
+                  <>
+                    {model.picture.tangent && <Tangent from={place(model.picture.tangent[0])} to={place(model.picture.tangent[1])} />}
+                    {model.picture.point && <PointA at={place(model.picture.point)} />}
+                  </>
+                )}
+              </SurfaceScene>
+            )}
+          </TurningStage>
+          <p className="tip">{t.tip}</p>
+        </div>
+        <main>
+          <h1>{t.heading}</h1>
+          <p>{t.intro}</p>
+          <ModeSwitch label={m.matrix.modeGroup} options={MODES} names={m.matrix.modes} value={model.mode} onChange={model.choose} />
+          {model.mode === 'task' ? (
+            <SurfaceTaskPanel
+              task={model.task}
+              guess={model.guess}
+              explanation={readout()}
+              onGuess={model.answer}
+              onNewTask={model.newTask}
+            />
+          ) : (
+            <>
+              <PresetPicker
+                label={t.presets.label}
+                own={t.presets.own}
+                options={SURFACE_PRESET_NAMES}
+                names={t.presets.names}
+                value={model.preset}
+                onPick={model.pick}
+              />
+              <FormulaField label={t.formulaLabel} hint={t.formulaHint} value={model.formula} onChange={model.type} />
+              <ModeSwitch label={t.cutGroup} options={CUTS} names={t.cuts} value={model.cut} onChange={model.chooseCut} />
+              <p>{t.cutAbout[model.cut]}</p>
+              {model.cut === 'level' ? (
+                <SliderField
+                  label="C"
+                  value={model.place.c}
+                  min={Math.floor(model.frame.zFrom * 10) / 10}
+                  max={Math.ceil(model.frame.zTo * 10) / 10}
+                  step={0.1}
+                  shown={n(model.place.c)}
+                  onChange={model.moveLevel}
+                />
+              ) : (
                 <>
-                  {model.picture.tangent && <Tangent from={place(model.picture.tangent[0])} to={place(model.picture.tangent[1])} />}
-                  {model.picture.point && <PointA at={place(model.picture.point)} />}
+                  <SliderField label="x₀" value={model.place.x0} min={-2} max={2} step={0.1} shown={n(model.place.x0)} onChange={(v) => model.movePoint('x0', v)} />
+                  <SliderField label="y₀" value={model.place.y0} min={-2} max={2} step={0.1} shown={n(model.place.y0)} onChange={(v) => model.movePoint('y0', v)} />
                 </>
               )}
-            </SurfaceScene>
+              <p className="readout" aria-live="polite">
+                {readout()}
+              </p>
+            </>
           )}
-        </TurningStage>
-        <p className="tip">{t.tip}</p>
+          <a className="sheet-link" href="#worksheet">
+            {m.sheet.link}
+          </a>
+        </main>
       </div>
-      <main>
-        <h1>{t.heading}</h1>
-        <p>{t.intro}</p>
-        <ModeSwitch label={m.matrix.modeGroup} options={MODES} names={m.matrix.modes} value={model.mode} onChange={model.choose} />
-        {model.mode === 'task' ? (
-          <SurfaceTaskPanel
-            task={model.task}
-            guess={model.guess}
-            explanation={readout()}
-            onGuess={model.answer}
-            onNewTask={model.newTask}
-          />
-        ) : (
-          <>
-            <PresetPicker
-              label={t.presets.label}
-              own={t.presets.own}
-              options={SURFACE_PRESET_NAMES}
-              names={t.presets.names}
-              value={model.preset}
-              onPick={model.pick}
-            />
-            <FormulaField label={t.formulaLabel} hint={t.formulaHint} value={model.formula} onChange={model.type} />
-            <ModeSwitch label={t.cutGroup} options={CUTS} names={t.cuts} value={model.cut} onChange={model.chooseCut} />
-            <p>{t.cutAbout[model.cut]}</p>
-            {model.cut === 'level' ? (
-              <SliderField
-                label="C"
-                value={model.place.c}
-                min={Math.floor(model.frame.zFrom * 10) / 10}
-                max={Math.ceil(model.frame.zTo * 10) / 10}
-                step={0.1}
-                shown={n(model.place.c)}
-                onChange={model.moveLevel}
-              />
-            ) : (
-              <>
-                <SliderField label="x₀" value={model.place.x0} min={-2} max={2} step={0.1} shown={n(model.place.x0)} onChange={(v) => model.movePoint('x0', v)} />
-                <SliderField label="y₀" value={model.place.y0} min={-2} max={2} step={0.1} shown={n(model.place.y0)} onChange={(v) => model.movePoint('y0', v)} />
-              </>
-            )}
-            <p className="readout" aria-live="polite">
-              {readout()}
-            </p>
-          </>
-        )}
-      </main>
-    </div>
+      <Worksheets
+        about={t.sheet.about}
+        files={{ task: 'funksiya-yumus.png', answer: 'funksiya-jogap.png' }}
+        task={(ref) => <SurfaceTaskSheet ref={ref} {...sheet} />}
+        answer={(ref) => <SurfaceAnswerSheet ref={ref} {...sheet} />}
+      />
+    </>
   );
 }
 

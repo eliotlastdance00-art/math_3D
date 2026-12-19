@@ -165,6 +165,16 @@ export const ru: Messages = {
     how: 'Сначала угадай ответ, потом разрежем поверхность.',
     shapes: { circles: 'окружности', ellipses: 'эллипсы', hyperbolas: 'гиперболы', lines: 'прямые' },
     signs: { positive: 'положительная', negative: 'отрицательная', zero: 'равна нулю' },
+    sheet: {
+      about: 'Функция с экрана и точка A переходят на лист: линии уровня, частные производные и касательная плоскость.',
+      given: (formula) => `Функция: z = ${formula}.`,
+      levels: (list) => `1. Построй на плоскости xy линии уровня f(x, y) = C для C = ${list}.`,
+      partials: (point) => `2. Найди частные производные f′x и f′y в точке A${point}.`,
+      plane: '3. Напиши уравнение касательной плоскости к поверхности в этой точке.',
+      levelsDrawn: (list) => `1. Линии уровня C = ${list} на чертеже.`,
+      partialsAre: (point, is, fx, fy) => `2. В точке A${point}: f′x ${is} ${fx}, f′y ${is} ${fy}.`,
+      planeIs: (through, solved) => `3. ${through}, то есть ${solved}.`,
+    },
   },
   sheet: {
     link: 'Для учителя: лист с задачей',

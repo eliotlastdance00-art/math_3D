@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { levelSegments, partialX, partialY, sampleGrid, sectionCurve, SQUARE } from './surface';
+import { chainSegments, levelSegments, partialX, partialY, sampleGrid, sectionCurve, SQUARE } from './surface';
 
 const bowl = (x: number, y: number) => x * x + y * y;
 
@@ -66,5 +66,30 @@ describe('sectionCurve', () => {
   it('breaks where the function is not defined', () => {
     expect(sectionCurve((x) => 1 / x, 'x', 0, SQUARE, 40)).toHaveLength(2);
     expect(sectionCurve((_, y) => Math.sqrt(y), 'y', 0, SQUARE, 40)[0]?.[0]?.[1]).toBe(0);
+  });
+});
+
+describe('chainSegments', () => {
+  it('joins the circle x² + y² = 1 into one closed piece', () => {
+    const pieces = chainSegments(levelSegments((x, y) => x * x + y * y, 1, SQUARE, 24));
+    expect(pieces).toHaveLength(1);
+    const piece = pieces[0]!;
+    const [first, last] = [piece[0]!, piece[piece.length - 1]!];
+    expect(Math.hypot(first[0] - last[0], first[1] - last[1])).toBeLessThan(1e-6);
+    for (const [x, y] of piece) expect(Math.hypot(x, y)).toBeCloseTo(1, 1);
+  });
+
+  it('keeps the two branches of the hyperbola x² − y² = 1 apart, each in order', () => {
+    const pieces = chainSegments(levelSegments((x, y) => x * x - y * y, 1, SQUARE, 24));
+    expect(pieces).toHaveLength(2);
+    for (const piece of pieces) {
+      const sides = new Set(piece.map(([x]) => Math.sign(x)));
+      expect(sides.size).toBe(1);
+      // In order: neighbours are close, so the piece does not jump about.
+      for (let i = 1; i < piece.length; i++) {
+        const [a, b] = [piece[i - 1]!, piece[i]!];
+        expect(Math.hypot(a[0] - b[0], a[1] - b[1])).toBeLessThan(0.3);
+      }
+    }
   });
 });

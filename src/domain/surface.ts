@@ -94,3 +94,42 @@ export function sectionCurve(f: Formula, along: 'x' | 'y', at: number, { from, t
   if (run.length) runs.push(run);
   return runs.filter((points) => points.length > 1);
 }
+
+/** Ends closer than this are the same point: neighbouring cells work out a shared crossing apart. */
+const SAME = 1e-7;
+const keyOf = ([x, y]: Point2) => `${Math.round(x / SAME)},${Math.round(y / SAME)}`;
+
+/**
+ * The segments joined end to end into pieces of curve, each an unbroken line of points; a closed
+ * curve ends where it starts. Needed to dash a curve evenly and to name each piece of it once.
+ */
+export function chainSegments(segments: readonly Segment2[]): Point2[][] {
+  const at = new Map<string, number[]>();
+  segments.forEach(([a, b], i) => {
+    for (const end of [a, b]) at.set(keyOf(end), [...(at.get(keyOf(end)) ?? []), i]);
+  });
+  // Where the curve goes through a corner of the grid, marching squares gives segments of no length.
+  const used = new Set(segments.flatMap(([a, b], i) => (keyOf(a) === keyOf(b) ? [i] : [])));
+  /** From `from`, along unused segments, as far as they go. */
+  const walk = (from: Point2): Point2[] => {
+    const line: Point2[] = [];
+    let here = from;
+    for (;;) {
+      const next = (at.get(keyOf(here)) ?? []).find((i) => !used.has(i));
+      if (next === undefined) return line;
+      used.add(next);
+      const [a, b] = segments[next]!;
+      here = keyOf(a) === keyOf(here) ? b : a;
+      line.push(here);
+    }
+  };
+  const pieces: Point2[][] = [];
+  segments.forEach(([a, b], i) => {
+    if (used.has(i)) return;
+    used.add(i);
+    const forward = walk(b);
+    const backward = walk(a);
+    pieces.push([...backward.reverse(), a, b, ...forward]);
+  });
+  return pieces;
+}
