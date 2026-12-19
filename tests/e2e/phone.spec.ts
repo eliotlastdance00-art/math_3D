@@ -65,3 +65,32 @@ test('a phone on its side keeps the slider and its button in sight', async ({ pa
   await page.mouse.wheel(0, 600);
   await expect(page.getByRole('button', { name: 'Geçişi görkez' })).toBeInViewport({ ratio: 1 });
 });
+
+test('Funksiýa on a phone: the formula and the sliders are not covered by the pinned picture', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('/#funksiya');
+  await page.getByRole('button', { name: 'Erkin', exact: true }).click();
+  await page.getByRole('button', { name: 'y = y₀', exact: true }).click();
+  for (const field of [page.locator('main .formula-text'), page.getByRole('slider', { name: 'x₀' }), page.getByRole('slider', { name: 'y₀' })]) {
+    await field.focus();
+    await field.scrollIntoViewIfNeeded();
+    const uncovered = await field.evaluate((element) => {
+      const { left, top, width, height } = element.getBoundingClientRect();
+      return element.contains(document.elementFromPoint(left + width / 2, top + height / 2));
+    });
+    expect(uncovered).toBe(true);
+  }
+});
+
+test('Funksiýa tasks can be solved from the keyboard alone', async ({ page }) => {
+  await page.goto('/#funksiya');
+  const choice = page.locator('.choices button').first();
+  await choice.focus();
+  await page.keyboard.press('Enter');
+  const heading = page.locator('main').getByRole('heading', { level: 2 });
+  await expect(heading).toBeFocused();
+  await expect(heading).toHaveText(/^(Dogry|Ýok)/);
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('button', { name: 'Täze ýumuş' })).toBeFocused();
+});

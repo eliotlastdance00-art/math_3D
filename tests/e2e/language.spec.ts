@@ -3,7 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 /** Texts cut off or outside the screen, and "the page" when it scrolls sideways. */
 const problemsOnScreen = (page: Page) =>
   page.evaluate(() => {
-    const texts = [...document.querySelectorAll<HTMLElement>('body *:not(svg, svg *)')].filter((element) =>
+    const texts = [...document.querySelectorAll<HTMLElement>('body *:not(svg, svg *, .visually-hidden)')].filter((element) =>
       [...element.childNodes].some((node) => node instanceof Text && node.data.trim()),
     );
     const cut = texts.filter((element) => {
@@ -119,3 +119,34 @@ test('asks no other host for anything, and the font loads', async ({ page, baseU
   }
   expect(foreign).toEqual([]);
 });
+
+for (const width of [360, 720, 1280]) {
+  test(`the Funksiýa page fits a ${width} px screen in every language`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 740 });
+    await page.goto('/#funksiya');
+    for (const code of ['TK', 'RU', 'EN']) {
+      await page.getByRole('button', { name: new RegExp(`^${code}`) }).click();
+      await expect(page.getByRole('navigation').getByRole('link').nth(2)).toHaveAttribute('aria-current', 'page');
+      const modes = page.locator('main > [role="group"]').first().locator('[aria-pressed]');
+      await modes.first().click();
+      expect(await problemsOnScreen(page), `${code}, task`).toEqual([]);
+      // Every kind of question comes round in four tasks; each before and after the guess.
+      for (let task = 0; task < 4; task++) {
+        await page.locator('.choices button').first().click();
+        expect(await problemsOnScreen(page), `${code}, answered`).toEqual([]);
+        await page.locator('.panel .actions button').click();
+        expect(await problemsOnScreen(page), `${code}, next task`).toEqual([]);
+      }
+      await modes.nth(1).click();
+      for (const cut of ['y = y₀', 'x = x₀', 'z = C']) {
+        await page.getByRole('button', { name: cut, exact: true }).click();
+        expect(await problemsOnScreen(page), `${code}, free, ${cut}`).toEqual([]);
+      }
+      await page.locator('main .formula-text').fill('x +* y');
+      expect(await problemsOnScreen(page), `${code}, free, a formula that cannot be read`).toEqual([]);
+      await page.locator('.worksheets .turn').click();
+      expect(await problemsOnScreen(page), `${code}, the answer sheet`).toEqual([]);
+      await page.locator('.worksheets .turn').click();
+    }
+  });
+}
