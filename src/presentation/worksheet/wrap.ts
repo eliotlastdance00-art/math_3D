@@ -1,7 +1,7 @@
 const HELD = '\u00a0';
 
-/** A small ₁ takes hardly any room. */
-const roomOf = (line: string) => line.replaceAll('₁', '').length;
+/** A small ₁ or ₙ takes hardly any room. */
+const roomOf = (line: string) => line.replace(/[₀₁₂₃₄₅ₙ]/g, '').length;
 
 /**
  * Breaks a sentence into lines of at most `most` characters, between words.

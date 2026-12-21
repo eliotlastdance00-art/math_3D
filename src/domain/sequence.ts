@@ -40,13 +40,23 @@ export function neighbourhood(values: readonly number[], a: number, epsilon: num
 /** The book's words [§ 2.1, 3]: increasing, decreasing, non-decreasing, non-increasing. */
 export type Monotony = 'increasing' | 'decreasing' | 'nonDecreasing' | 'nonIncreasing' | 'constant' | 'none';
 
-export function monotony(values: readonly number[]): Monotony {
+/** Past these sizes 2ⁿ soon overflows and (1/2)ⁿ soon becomes 0: such terms say nothing. */
+const isBeyondNumbers = (value: number) => Math.abs(value) > 1e280 || (value !== 0 && Math.abs(value) < 1e-280);
+
+export function monotony(all: readonly number[]): Monotony {
+  const end = all.findIndex(isBeyondNumbers);
+  const values = end === -1 ? all : all.slice(0, end);
   if (values.some((value) => !Number.isFinite(value))) return 'none';
-  const steps = values.slice(1).map((value, i) => value - values[i]!);
-  // Rounding makes equal terms differ a little: smaller differences count as none.
-  const tiny = 1e-12 * Math.max(1, ...values.map(Math.abs));
-  const up = steps.filter((d) => d > tiny).length;
-  const down = steps.filter((d) => d < -tiny).length;
+  // sin πn is 0 but for rounding.
+  if (values.every((value) => Math.abs(value) < 1e-10)) return 'constant';
+  // Rounding makes equal terms differ a little, in proportion to their own size: that counts as none.
+  const steps = values.slice(1).map((value, i) => {
+    const before = values[i]!;
+    const step = value - before;
+    return Math.abs(step) <= 1e-12 * Math.max(Math.abs(value), Math.abs(before)) ? 0 : step;
+  });
+  const up = steps.filter((d) => d > 0).length;
+  const down = steps.filter((d) => d < 0).length;
   const flat = steps.length - up - down;
   if (up === 0 && down === 0) return 'constant';
   if (down === 0) return flat === 0 ? 'increasing' : 'nonDecreasing';

@@ -151,11 +151,10 @@ const MONOTONIC: Record<Direction, readonly ((random: Random) => Family)[]> = {
   increasing: [(random) => moebius(random, 1), (random) => moebius(random, 1), (random) => shiftedTail(random, 1)],
   decreasing: [(random) => moebius(random, -1), (random) => moebius(random, -1), (random) => shiftedTail(random, -1)],
   none: [
-    (random) => ({
-      formula: pick(random, ['(-1)^n / n', '(-1)^n * n', '(-1)^n / (n + 1)']),
-      limit: null,
-      reason: { kind: 'alternates' },
-    }),
+    (random) => {
+      const formula = pick(random, ['(-1)^n / n', '(-1)^n * n', '(-1)^n / (n + 1)']);
+      return { formula, limit: formula.includes('*') ? null : '0', reason: { kind: 'alternates' } };
+    },
     // It falls, then rises: with 10n the five terms given all fall, and mislead.
     (random) => {
       const k = pick(random, [4, 6, 8, 10]);

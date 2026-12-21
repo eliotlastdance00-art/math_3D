@@ -94,3 +94,51 @@ test('Funksiýa tasks can be solved from the keyboard alone', async ({ page }) =
   await page.keyboard.press('Tab');
   await expect(page.getByRole('button', { name: 'Täze ýumuş' })).toBeFocused();
 });
+
+test('Yzygiderlik on a phone: both fields and every ε are not covered by the pinned graph', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('/#yzygiderlik');
+  await page.getByRole('button', { name: 'Erkin', exact: true }).click();
+  const fields = [page.locator('main .formula-text').nth(0), page.locator('main .formula-text').nth(1), ...(await page.getByRole('group', { name: 'ε etrap' }).getByRole('button').all())];
+  expect(fields).toHaveLength(7);
+  for (const field of fields) {
+    await field.focus();
+    await field.scrollIntoViewIfNeeded();
+    const uncovered = await field.evaluate((element) => {
+      const { left, top, width, height } = element.getBoundingClientRect();
+      return element.contains(document.elementFromPoint(left + width / 2, top + height / 2));
+    });
+    expect(uncovered).toBe(true);
+  }
+});
+
+test('Yzygiderlik tasks can be solved from the keyboard alone', async ({ page }) => {
+  await page.goto('/#yzygiderlik');
+  await page.locator('.choices button').first().focus();
+  await page.keyboard.press('Enter');
+  const heading = page.locator('main').getByRole('heading', { level: 2 });
+  await expect(heading).toBeFocused();
+  await expect(heading).toHaveText(/^(Dogry|Ýok)/);
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('button', { name: 'Täze ýumuş' })).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(heading).toBeFocused();
+  await expect(page.locator('.choices button').first()).toBeVisible();
+});
+
+test('a task’s formula is seen whole on a phone, however long', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('/#yzygiderlik');
+  const field = page.locator('main .formula-text');
+  let longest = 0;
+  for (let task = 0; task < 25; task++) {
+    longest = Math.max(longest, (await field.inputValue()).length);
+    const hidden = await field.evaluate((element) => [element.scrollWidth - element.clientWidth, element.scrollHeight - element.clientHeight]);
+    expect(Math.max(...hidden), await field.inputValue()).toBeLessThanOrEqual(1);
+    await page.locator('.choices button').first().click();
+    await page.locator('.panel .actions button').click();
+  }
+  // Long ones did come.
+  expect(longest).toBeGreaterThan(14);
+});

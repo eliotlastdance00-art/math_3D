@@ -60,9 +60,11 @@ export function Sheet({ ref, title, sentences, room, children }: Props) {
       fontFamily="Geologica, system-ui, sans-serif"
       // Otherwise letters snap to the screen's pixels and move as the sheet changes size.
       textRendering="geometricPrecision"
+      // savePicture paints letter by letter: "fi" must be two letters on the page as well.
+      style={{ fontVariantLigatures: 'none' }}
       fill={INK}
       role="img"
-      aria-label={[title, ...read].join(' ')}
+      aria-label={[title, ...read].join(' ').replaceAll('\u00a0', ' ')}
     >
       <rect width={SHEET.width} height={SHEET.height} fill="#ffffff" />
       <text x="24" y="92" fontSize="30" fontWeight="700">

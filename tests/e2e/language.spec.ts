@@ -150,3 +150,33 @@ for (const width of [360, 720, 1280]) {
     }
   });
 }
+
+for (const width of [360, 720, 1280]) {
+  test(`the Yzygiderlik page fits a ${width} px screen in every language`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 740 });
+    await page.goto('/#yzygiderlik');
+    for (const code of ['TK', 'RU', 'EN']) {
+      await page.getByRole('button', { name: new RegExp(`^${code}`) }).click();
+      await expect(page.getByRole('navigation').getByRole('link').nth(3)).toHaveAttribute('aria-current', 'page');
+      const modes = page.locator('main > [role="group"]').first().locator('[aria-pressed]');
+      await modes.first().click();
+      expect(await problemsOnScreen(page), `${code}, task`).toEqual([]);
+      for (let task = 0; task < 8; task++) {
+        await page.locator('.choices button').first().click();
+        expect(await problemsOnScreen(page), `${code}, answered`).toEqual([]);
+        await page.locator('.panel .actions button').click();
+        expect(await problemsOnScreen(page), `${code}, next task`).toEqual([]);
+      }
+      await modes.nth(1).click();
+      for (const example of ['ratio', 'jumps', 'growing']) {
+        await page.locator('main select').selectOption(example);
+        expect(await problemsOnScreen(page), `${code}, free, ${example}`).toEqual([]);
+      }
+      await page.locator('main .formula-text').first().fill('n +* 1');
+      expect(await problemsOnScreen(page), `${code}, free, a formula that cannot be read`).toEqual([]);
+      await page.locator('.worksheets .turn').click();
+      expect(await problemsOnScreen(page), `${code}, the answer sheet`).toEqual([]);
+      await page.locator('.worksheets .turn').click();
+    }
+  });
+}

@@ -70,6 +70,9 @@ describe('messages', () => {
       ...Object.fromEntries(
         Object.entries(sequence.reasons).map(([key, text]) => [`reason.${key}`, typeof text === 'string' ? text : (text as (...values: string[]) => string)('1', '2', '3')]),
       ),
+      ...Object.fromEntries(
+        Object.entries(sequence.sheet).map(([key, text]) => [`sequenceSheet.${key}`, typeof text === 'string' ? text : (text as (...values: string[]) => string)('1', '2')]),
+      ),
       verdictNames: Object.values(sequence.verdicts).join(''),
       ...Object.fromEntries(Object.entries(sequence.monotonyWords).map(([key, text]) => [`monotony.${key}`, text])),
       sequencePresets: sequence.presets.label + sequence.presets.own,

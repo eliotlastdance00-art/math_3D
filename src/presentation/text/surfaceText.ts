@@ -8,6 +8,9 @@ export function prettyFormula(text: string): string {
   return text
     .replace(/\^2(?![\d.])/g, '²')
     .replace(/\^3(?![\d.])/g, '³')
+    .replace(/\^n(?!\w)/g, 'ⁿ')
+    .replace(/(\w) pi\b/g, '$1π')
+    .replace(/\bpi\b/g, 'π')
     .replace(/\*/g, '·')
     .replace(/sqrt/g, '√')
     .replace(/-/g, MINUS);

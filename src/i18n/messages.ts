@@ -177,6 +177,22 @@ export interface Messages {
       turns: (difference: string, until: string) => string;
       alternates: string;
     };
+    sheet: {
+      about: string;
+      given: (formula: string) => string;
+      terms: (count: string) => string;
+      limit: string;
+      n0: (epsilon: string) => string;
+      /** One's own sequence: a is the number typed, not a known limit. */
+      n0Own: (a: string, epsilon: string) => string;
+      monotony: string;
+      undefinedTerm: string;
+      limitIs: (a: string) => string;
+      limitNone: string;
+      n0Is: (n0: string, epsilon: string) => string;
+      n0None: string;
+      n0Far: (checked: string) => string;
+    };
     presets: { label: string; own: string; names: Record<SequencePresetName, string> };
   };
   sheet: {

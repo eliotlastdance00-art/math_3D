@@ -78,6 +78,14 @@ describe('newSequenceTask', () => {
     expect(Math.abs(convergent - 300)).toBeLessThan(60);
   });
 
+  it('knows the limit of every sequence, whatever is asked', () => {
+    for (const task of many(1000)) {
+      const [p, q] = [sequence(task)(1e7, 0), sequence(task)(1e7 + 1, 0)];
+      if (task.limit !== null) expect(p, task.formula).toBeCloseTo(number(task.limit), 4);
+      else expect(!Number.isFinite(p) || Math.abs(p) > 1000 || Math.abs(p - q) > 1, task.formula).toBe(true);
+    }
+  });
+
   it('gives the limit among four different numbers in order', () => {
     for (const task of many(600, 'limit')) {
       expect(sequence(task)(1e7, 0), task.formula).toBeCloseTo(number(answer(task)), 4);

@@ -43,3 +43,18 @@ describe('range', () => {
     expect(range([NaN])).toBeNull();
   });
 });
+
+describe('monotony of powers', () => {
+  const powers = (q: number) => monotony(terms((n) => q ** n, 1000));
+  it('is strict though the terms overflow or fade to 0', () => {
+    expect(powers(2)).toBe('increasing');
+    expect(powers(3)).toBe('increasing');
+    expect(powers(1 / 2)).toBe('decreasing');
+    expect(powers(1 / 3)).toBe('decreasing');
+    expect(powers(-2)).toBe('none');
+  });
+  it('takes rounding for none', () => {
+    expect(monotony(terms((n) => Math.sin(n * Math.PI), 1000))).toBe('constant');
+    expect(monotony(terms((n) => 1 + Math.sin(n * Math.PI), 1000))).toBe('constant');
+  });
+});

@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { sequencePreset, sequencePresetOf, type SequencePresetName } from '../../application/sequencePresets';
+import { sequenceSheet } from '../../application/sequenceSheet';
 import { newSequenceTask, SEQUENCE_QUESTIONS, type SequenceTask } from '../../application/sequenceTask';
 import { parseFormula } from '../../domain/formula';
 import { monotony, neighbourhood, range, terms } from '../../domain/sequence';
@@ -57,9 +58,16 @@ export function useSequenceModel() {
   const eps = isTask ? (task.epsilon ?? TASK_EPSILON) : Number(epsilon);
   const near = useMemo(() => (a === null ? null : neighbourhood(values, a, eps)), [values, a, eps]);
   const n0 = !isHidden && near?.isSettled ? near.n0 : null;
-  const count = isHidden ? FEWEST_SHOWN : ((isTask ? task.shown : undefined) ?? shownCount(n0));
+  // Free mode starts on the task's sequence: what is known of it is still known.
+  const isTasks = formula === task.formula;
+  const count = isHidden ? FEWEST_SHOWN : ((isTasks ? task.shown : undefined) ?? shownCount(n0));
   const shown = values.slice(0, count).map((value, i) => (isHidden && i >= GIVEN ? NaN : value));
   const preset = sequencePresetOf(formula);
+  /** The exact limit, null where there is none; undefined for one's own sequence. */
+  const known = isTasks ? task.limit : preset === null ? undefined : sequencePreset(preset).limit;
+  // The sheet gives nothing away by itself, so it does not wait for the guess.
+  const sheetLimit = known === undefined ? a : known === null ? null : number(known);
+  const sheet = useMemo(() => sequenceSheet(values, sheetLimit, eps), [values, sheetLimit, eps]);
   return {
     mode,
     task,
@@ -89,8 +97,8 @@ export function useSequenceModel() {
     n0,
     near,
     preset,
-    /** What the book says of the example's limit: a number's text, 'none', or nothing for one's own. */
-    bookLimit: preset === null ? undefined : sequencePreset(preset).limit,
+    known,
+    sheet: { ...sheet, formula, known, limit: known ?? limit, shown: values.slice(0, (isTasks ? task.shown : undefined) ?? shownCount(sheet.n0)) },
     monotony: useMemo(() => monotony(values), [values]),
     range: useMemo(() => range(values), [values]),
     type: setFormula,
