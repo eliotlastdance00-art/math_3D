@@ -7,8 +7,14 @@ const limit = (page: Page) => page.getByRole('textbox', { name: 'Barlanýan pred
 const epsilon = (page: Page, value: string) => page.getByRole('button', { name: `ε = ${value}`, exact: true });
 const outside = (page: Page) => page.locator('.sequence-graph circle.outside');
 
+const openFree = (page: Page) => page.getByRole('button', { name: 'Erkin', exact: true }).click();
+
+/** Free mode goes on from the task's sequence: these tests start from 1 + 1/n. */
+const startFromFirst = (page: Page) => examples(page).selectOption('book');
+
 test.beforeEach(async ({ page }) => {
   await page.goto('/#yzygiderlik');
+  await openFree(page);
 });
 
 test('opens from the menu with the book’s first example', async ({ page }) => {
@@ -16,12 +22,15 @@ test('opens from the menu with the book’s first example', async ({ page }) => 
   await page.getByRole('navigation').getByRole('link', { name: 'Yzygiderlik' }).click();
   await expect(page).toHaveURL(/#yzygiderlik$/);
   await expect(page).toHaveTitle('Yzygiderlik: yzygiderligiň predeli — Math 3D');
+  await openFree(page);
+  await startFromFirst(page);
   await expect(sequence(page)).toHaveValue('1 + 1/n');
   await expect(limit(page)).toHaveValue('1');
-  await expect(page.getByText('Kitapda bu yzygiderligiň predeli: 1.')).toBeVisible();
+  await expect(page.getByText('Bu yzygiderligiň predeli: 1.')).toBeVisible();
 });
 
 test('gives the book’s n₀: 10 for ε = 0,1 and 100 for ε = 0,01', async ({ page }) => {
+  await startFromFirst(page);
   await expect(readout(page)).toHaveText(
     'n > n₀ = 10 bolanda ähli barlanan agzalar a-nyň ε etrabynda: |xₙ − a| < ε. Etrabyň daşynda 10 agza bar.',
   );
@@ -34,10 +43,11 @@ test('gives the book’s n₀: 10 for ε = 0,1 and 100 for ε = 0,01', async ({ 
 });
 
 test('a number that is not the limit, and a sequence with none, do not settle', async ({ page }) => {
+  await startFromFirst(page);
   await limit(page).fill('1.5');
   await expect(readout(page)).toHaveText(/^n ≤ 1000 aralygynda etrapdan çykýan agzalar gutarmaýar/);
   await examples(page).selectOption('cosine');
-  await expect(page.getByText('Kitapda bu yzygiderligiň predeli ýok, ol dargaýan.', { exact: false })).toBeVisible();
+  await expect(page.getByText('Bu yzygiderligiň predeli ýok, ol dargaýan.', { exact: false })).toBeVisible();
   await limit(page).fill('1');
   await expect(readout(page)).toContainText('gutarmaýar');
   await expect(page.getByText(/yzygiderlik monoton däl/)).toBeVisible();

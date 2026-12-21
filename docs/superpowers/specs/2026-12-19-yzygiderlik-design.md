@@ -53,7 +53,7 @@ Dört görnüşli sorag, her gezek başga görnüş (Matrisa we Funksiýa ýaly)
 3. **ε üçin n₀ näçe?** xₙ = a + k/n, ε = 0,1 ýa-da 0,01: iň kiçi n₀ = ⌊|k|/ε⌋ (kitapdaky 1-nji mysal: k = 1, ε = 0,1 → n₀ = 10).
 4. **Monotonmy?** artýan / kemelýän / monoton däl [1, sah. 188].
 
-Jogapdan soň grafik zolagy we n₀ bilen görkezilýär, düşündiriş ýazylýar.
+Jogapdan öň diňe ilkinji 5 agza çyzylýar: doly grafik jogaby açyp goýardy. Jogapdan soň galan agzalar, zolak we n₀ görkezilýär, düşündiriş ýazylýar.
 
 ## 5. Tehniki kararlar
 

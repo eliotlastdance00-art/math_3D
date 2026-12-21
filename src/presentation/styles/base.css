@@ -488,8 +488,12 @@ button {
   width: 52px;
   fill: var(--solid-high);
 }
+/* Only the first word: "Monoton däl". A first letter needs a block of its own. */
 .guesses span {
-  text-transform: capitalize;
+  display: inline-block;
+}
+.guesses span::first-letter {
+  text-transform: uppercase;
 }
 .true-shape {
   display: block;

@@ -65,6 +65,12 @@ describe('messages', () => {
       ...Object.fromEntries(Object.entries(sequence).filter(([, text]) => typeof text === 'string').map(([key, text]) => [`sequence.${key}`, text])),
       sequenceTexts:
         sequence.limitNote('1') + sequence.settled('10', '10') + sequence.notSettled('1000') + sequence.monotony('1000', 'x') + sequence.bounds('0', '2'),
+      sequenceAsk: sequence.ask.n0('2', '0,1') + sequence.how('5'),
+      ...Object.fromEntries(Object.entries(sequence.ask).filter(([, text]) => typeof text === 'string').map(([key, text]) => [`sequenceAsk.${key}`, text as string])),
+      ...Object.fromEntries(
+        Object.entries(sequence.reasons).map(([key, text]) => [`reason.${key}`, typeof text === 'string' ? text : (text as (...values: string[]) => string)('1', '2', '3')]),
+      ),
+      verdictNames: Object.values(sequence.verdicts).join(''),
       ...Object.fromEntries(Object.entries(sequence.monotonyWords).map(([key, text]) => [`monotony.${key}`, text])),
       sequencePresets: sequence.presets.label + sequence.presets.own,
       ...Object.fromEntries(Object.entries(sequence.presets.names).map(([key, text]) => [`sequence.${key}`, text])),

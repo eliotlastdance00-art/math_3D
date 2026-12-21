@@ -1,0 +1,69 @@
+import { useEffect, useRef, type ReactNode } from 'react';
+import { at } from '../../domain/at';
+import { useI18n } from '../../i18n/I18nProvider';
+import { ChoiceButtons } from '../molecules/ChoiceButtons';
+
+interface Props {
+  /** The task on show: a new one brings the question back. */
+  task: object;
+  question: string;
+  how: string;
+  options: readonly string[];
+  correct: number;
+  /** The option chosen, or null before the guess. */
+  guess: number | null;
+  /** Why the answer is so. */
+  explanation: string;
+  onGuess: (option: number) => void;
+  onNewTask: () => void;
+  /** What is given: the formula. */
+  children: ReactNode;
+}
+
+/** Predict, observe, explain: the question and the choices, then the verdict and why. */
+export function GuessPanel({ task, question, how, options, correct, guess, explanation, onGuess, onNewTask, children }: Props) {
+  const { m } = useI18n();
+  const heading = useRef<HTMLHeadingElement>(null);
+  const isPressed = useRef(false);
+  const isAnswered = guess !== null;
+  const answer = at(options, correct);
+
+  // The pressed button is gone, so the keyboard continues from the new heading.
+  useEffect(() => {
+    if (isPressed.current) {
+      // On a phone the picture is pinned above: bring the verdict into sight below it.
+      heading.current?.scrollIntoView({ block: 'nearest' });
+      heading.current?.focus({ preventScroll: true });
+    }
+    isPressed.current = false;
+  }, [isAnswered, task]);
+  const press = (action: () => void) => {
+    isPressed.current = true;
+    action();
+  };
+
+  return (
+    <section className="panel">
+      <h2 ref={heading} tabIndex={-1} aria-live="polite">
+        {!isAnswered ? question : guess === correct ? m.matrix.right(answer) : m.matrix.wrong(answer)}
+      </h2>
+      {children}
+      {!isAnswered ? (
+        <>
+          <p>{how}</p>
+          <ChoiceButtons label={m.guessGroup} options={options} onChoose={(i) => press(() => onGuess(i))} />
+        </>
+      ) : (
+        <>
+          {guess !== correct && <p className="soft">{m.matrix.yourGuess(at(options, guess))}</p>}
+          <p>{explanation}</p>
+          <div className="actions">
+            <button type="button" className="main" onClick={() => press(onNewTask)}>
+              {m.newTask}
+            </button>
+          </div>
+        </>
+      )}
+    </section>
+  );
+}

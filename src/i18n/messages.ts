@@ -1,5 +1,6 @@
 import type { SurfacePresetName } from '../application/surfacePresets';
 import type { SequencePresetName } from '../application/sequencePresets';
+import type { Verdict } from '../application/sequenceTask';
 import type { Monotony } from '../domain/sequence';
 import type { Shape, Sign } from '../application/surfaceTask';
 import type { PresetName } from '../application/presets';
@@ -145,7 +146,7 @@ export interface Messages {
     formulaHint: string;
     limitLabel: string;
     limitHint: string;
-    /** For the book's examples: the limit the book gives, or that there is none. */
+    /** For the ready examples: the known limit, or that there is none. */
     limitNote: (a: string) => string;
     limitNone: string;
     epsilonGroup: string;
@@ -156,6 +157,26 @@ export interface Messages {
     monotony: (checked: string, word: string) => string;
     monotonyWords: Record<Monotony, string>;
     bounds: (low: string, high: string) => string;
+    /** Task mode: the first `given` terms are drawn before the guess. */
+    ask: { converges: string; limit: string; n0: (a: string, epsilon: string) => string; monotony: string };
+    how: (given: string) => string;
+    verdicts: Record<Verdict, string>;
+    /** Why the answer is so, one text for each kind of reason. */
+    reasons: {
+      leading: (limit: string) => string;
+      lowerDegree: string;
+      higherDegree: string;
+      powerShrinks: (q: string) => string;
+      powerGrows: (q: string) => string;
+      signShrinks: string;
+      twoLimits: (even: string, odd: string) => string;
+      tail: (tail: string, limit: string) => string;
+      distance: (k: string, epsilon: string, n0: string) => string;
+      rises: (difference: string) => string;
+      falls: (difference: string) => string;
+      turns: (difference: string, until: string) => string;
+      alternates: string;
+    };
     presets: { label: string; own: string; names: Record<SequencePresetName, string> };
   };
   sheet: {
