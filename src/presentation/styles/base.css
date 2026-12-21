@@ -71,7 +71,8 @@ button {
   grid-area: languages;
   justify-self: end;
 }
-@container (max-width: 520px) {
+/* Five tools and the languages in Russian need about 850 px in one row. */
+@container (max-width: 880px) {
   .site-header .bar {
     grid-template-columns: 1fr auto;
     grid-template-areas:
@@ -187,7 +188,8 @@ button {
 }
 /* Matrisa and Funksiýa: the picture */
 .matrix-scene text,
-.surface-scene text {
+.surface-scene text,
+.outcome-scene text {
   font: 600 16px Geologica, system-ui, sans-serif;
   text-anchor: middle;
   dominant-baseline: central;
@@ -908,4 +910,26 @@ textarea.formula-text {
 .sequence-page .modes button {
   padding: 0 14px;
   white-space: nowrap;
+}
+
+/* Ähtimallyk: the dice are told apart by the colours of their numbers */
+.outcome-scene .die-name {
+  font-size: 21px;
+  font-weight: 700;
+}
+.chance-page .slider-field {
+  grid-template-columns: auto minmax(0, 1fr) 2.5ch;
+}
+.chance-page .modes {
+  flex-wrap: wrap;
+}
+@media (max-width: 760px) {
+  /* All three in one row on a phone. */
+  .chance-page .modes button {
+    padding: 0 8px;
+  }
+}
+.chance-value {
+  font-size: 22px;
+  font-weight: 700;
 }

@@ -1,4 +1,5 @@
 import type { SurfacePresetName } from '../application/surfacePresets';
+import type { Dice, EventKind } from '../application/diceEvents';
 import type { SequencePresetName } from '../application/sequencePresets';
 import type { Verdict } from '../application/sequenceTask';
 import type { Monotony } from '../domain/sequence';
@@ -49,7 +50,7 @@ export interface Messages {
   /** Names the menu of tools for screen readers. */
   toolGroup: string;
   /** Menu names: the school term in the reader's language. The brand already says 3D. */
-  tools: { kesik: string; matrisa: string; funksiya: string; yzygiderlik: string };
+  tools: { kesik: string; matrisa: string; funksiya: string; yzygiderlik: string; ahtimallyk: string };
   matrix: {
     pageTitle: string;
     heading: string;
@@ -194,6 +195,22 @@ export interface Messages {
       n0Far: (checked: string) => string;
     };
     presets: { label: string; own: string; names: Record<SequencePresetName, string> };
+  };
+  chance: {
+    pageTitle: string;
+    heading: string;
+    /** What a small cube is, for one, two and three dice. */
+    intro: Record<Dice, string>;
+    tip: string;
+    diceGroup: string;
+    dice: Record<Dice, string>;
+    eventLabel: string;
+    events: Record<EventKind, string>;
+    /** With one die there is no sum and no "all". */
+    oneDie: { sum: string; even: string };
+    counts: (m: string, n: string) => string;
+    /** Where the event's cubes stand, and so how to count them. */
+    why: Record<Dice, Record<EventKind, string>>;
   };
   sheet: {
     link: string;

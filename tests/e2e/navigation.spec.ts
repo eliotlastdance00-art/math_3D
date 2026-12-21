@@ -61,9 +61,9 @@ test('both tools carry the same header', async ({ page }) => {
 
 test('names the tools in the reader’s language, without repeating 3D', async ({ page }) => {
   const names = {
-    RU: ['Сечения', 'Матрицы', 'Функции', 'Последовательности'],
-    EN: ['Cross-sections', 'Matrices', 'Functions', 'Sequences'],
-    TK: ['Kesik', 'Matrisa', 'Funksiýa', 'Yzygiderlik'],
+    RU: ['Сечения', 'Матрицы', 'Функции', 'Последовательности', 'Вероятность'],
+    EN: ['Cross-sections', 'Matrices', 'Functions', 'Sequences', 'Probability'],
+    TK: ['Kesik', 'Matrisa', 'Funksiýa', 'Yzygiderlik', 'Ähtimallyk'],
   };
   const headings = { RU: 'Как матрица меняет пространство', EN: 'How a matrix changes space', TK: 'Matrisa giňişligi nähili üýtgedýär' };
   await page.goto('/#matrisa');
@@ -76,6 +76,24 @@ test('names the tools in the reader’s language, without repeating 3D', async (
   }
   await expect(page.locator('header')).not.toContainText('Kesik 3D');
 });
+
+for (const width of [360, 800, 1000, 1200, 1280, 1500, 1920]) {
+  test(`the menu does not run into the languages on a ${width} px screen`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 740 });
+    await page.goto('/#ahtimallyk');
+    for (const code of ['TK', 'RU', 'EN']) {
+      await page.getByRole('button', { name: new RegExp(`^${code}`) }).click();
+      const overlaps = await page.evaluate(() => {
+        const boxes = (selector: string) => [...document.querySelectorAll(selector)].map((element) => element.getBoundingClientRect());
+        const buttons = boxes('.site-header .languages button');
+        return boxes('.site-header .tools a').filter((a) =>
+          buttons.some((b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom),
+        ).length;
+      });
+      expect(overlaps, code).toBe(0);
+    }
+  });
+}
 
 test('Back leaves the keyboard focus alone when it was not on the menu', async ({ page }) => {
   await page.goto('/#kesik');

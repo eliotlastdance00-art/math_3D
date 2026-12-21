@@ -49,7 +49,7 @@ describe('saved language', () => {
 describe('messages', () => {
   it.each(LANGUAGES)('%s has no empty text', (language) => {
     const m = messages[language];
-    const { solids, polygons, pointLabel, pointPlace, yes, no, now, why, shapeLabel, area, wrongGuess, sizeNames, sheet, matrix, surface, sequence, tools, ...texts } = m;
+    const { solids, polygons, pointLabel, pointPlace, yes, no, now, why, shapeLabel, area, wrongGuess, sizeNames, sheet, matrix, surface, sequence, chance, tools, ...texts } = m;
     const all = {
       ...texts,
       ...solids,
@@ -77,6 +77,13 @@ describe('messages', () => {
       ...Object.fromEntries(Object.entries(sequence.monotonyWords).map(([key, text]) => [`monotony.${key}`, text])),
       sequencePresets: sequence.presets.label + sequence.presets.own,
       ...Object.fromEntries(Object.entries(sequence.presets.names).map(([key, text]) => [`sequence.${key}`, text])),
+      ...Object.fromEntries(Object.entries(chance).filter(([, text]) => typeof text === 'string').map(([key, text]) => [`chance.${key}`, text as string])),
+      ...Object.fromEntries(
+        [chance.intro, chance.dice, chance.events, chance.oneDie, ...Object.values(chance.why)].flatMap((group, i) =>
+          Object.entries(group).map(([key, text]) => [`chance.${i}.${key}`, text]),
+        ),
+      ),
+      chanceCounts: chance.counts('27', '216'),
       entry: matrix.entryLabel(2, 3),
       ...matrix.modes,
       ...Object.fromEntries(Object.entries(matrix.ask).map(([key, ask]) => [`ask.${key}`, typeof ask === 'string' ? ask : ask('k')])),

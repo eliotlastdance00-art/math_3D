@@ -2,6 +2,7 @@ import { useEffect, type ComponentType } from 'react';
 import { useI18n } from '../../i18n/I18nProvider';
 import type { Tool } from '../navigation/tools';
 import { useTool } from '../navigation/useTool';
+import { ChancePage } from './ChancePage';
 import { HomePage } from './HomePage';
 import { MatrixPage } from './MatrixPage';
 import { SequencePage } from './SequencePage';
@@ -12,6 +13,7 @@ const PAGES: Record<Tool, ComponentType> = {
   matrisa: MatrixPage,
   funksiya: SurfacePage,
   yzygiderlik: SequencePage,
+  ahtimallyk: ChancePage,
 };
 
 export function App() {
@@ -22,6 +24,7 @@ export function App() {
     matrisa: m.matrix.pageTitle,
     funksiya: m.surface.pageTitle,
     yzygiderlik: m.sequence.pageTitle,
+    ahtimallyk: m.chance.pageTitle,
   };
   const title = `${titles[tool]} — Math 3D`;
 
