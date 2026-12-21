@@ -22,20 +22,26 @@ export function Experiment({ path, probability, last, fraction, onThrow, onClear
   const t = m.chance.experiment;
   const graph = useRef<HTMLDivElement>(null);
   const size = useSize(graph);
+  const throws = useRef<HTMLDivElement>(null);
   const now = path.at(-1);
   const isFull = now?.n === MOST_THROWS;
+  const clear = () => {
+    onClear();
+    // The pressed button is about to go: the keyboard continues from the first throw.
+    throws.current?.querySelector('button')?.focus();
+  };
   return (
     <section className="experiment">
       <h2>{t.heading}</h2>
       <p>{t.about}</p>
-      <div className="throws" role="group" aria-label={t.group}>
+      <div className="throws" ref={throws} role="group" aria-label={t.group}>
         {THROWS.map((times) => (
           <button key={times} type="button" aria-disabled={isFull} onClick={() => !isFull && onThrow(times)}>
             {t.throws(String(times))}
           </button>
         ))}
         {now && (
-          <button type="button" className="clear" onClick={onClear}>
+          <button type="button" className="clear" onClick={clear}>
             {t.clear}
           </button>
         )}

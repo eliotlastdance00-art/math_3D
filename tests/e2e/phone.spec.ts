@@ -142,3 +142,66 @@ test('a task’s formula is seen whole on a phone, however long', async ({ page 
   // Long ones did come.
   expect(longest).toBeGreaterThan(14);
 });
+
+test('Ähtimallyk on a phone: every control is reached and not covered by the pinned picture', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('/#ahtimallyk');
+  await page.evaluate(() => document.fonts.ready);
+  await page.getByRole('button', { name: 'Erkin', exact: true }).click();
+  await expect(stage(page)).toHaveAttribute('data-pinned');
+  await page.locator('.throws button').first().click();
+  const controls = await page.locator('main button, main select, main input, main a').all();
+  // Two modes, two things, three counts, the event, the sum, four throws, clear, the sheet's link.
+  expect(controls).toHaveLength(15);
+  for (const control of controls) {
+    await control.focus();
+    const isUncovered = await control.evaluate((element) => {
+      const { left, top, width, height } = element.getBoundingClientRect();
+      return element.contains(document.elementFromPoint(left + width / 2, top + height / 2));
+    });
+    expect(isUncovered, (await control.textContent()) ?? '').toBe(true);
+    const box = (await control.boundingBox())!;
+    expect(box.height, 'tall enough for a finger').toBeGreaterThanOrEqual(44);
+  }
+});
+
+test('Ähtimallyk tasks can be solved and tried from the keyboard alone', async ({ page }) => {
+  await page.goto('/#ahtimallyk');
+  await page.locator('.choices button').first().focus();
+  await page.keyboard.press('Enter');
+  const heading = page.locator('main .panel').getByRole('heading', { level: 2 });
+  await expect(heading).toBeFocused();
+  await expect(heading).toHaveText('Ýok, jogaby: 10');
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('button', { name: 'Täze ýumuş' })).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('button', { name: 'Jemi 9', exact: true })).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.chance-value')).toContainText('25/216');
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('button', { name: '1 gezek', exact: true })).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.last-throw')).toHaveCount(1);
+  // Clearing takes its own button away: the keyboard must not be thrown back to the top.
+  await page.getByRole('button', { name: 'Arassala' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.last-throw')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: '1 gezek', exact: true })).toBeFocused();
+});
+
+for (const size of [{ width: 844, height: 390 }, { width: 640, height: 400 }, { width: 320, height: 256 }]) {
+  test(`Ähtimallyk at ${size.width} × ${size.height}: every control can still be reached`, async ({ page }) => {
+    await page.setViewportSize(size);
+    await page.goto('/#ahtimallyk');
+    await page.getByRole('button', { name: 'Erkin', exact: true }).click();
+    for (const control of await page.locator('main button, main select, main input, main a').all()) {
+      await control.focus();
+      const isUncovered = await control.evaluate((element) => {
+        const { left, top, width, height } = element.getBoundingClientRect();
+        return element.contains(document.elementFromPoint(left + width / 2, top + height / 2));
+      });
+      expect(isUncovered, (await control.textContent()) ?? '').toBe(true);
+    }
+  });
+}

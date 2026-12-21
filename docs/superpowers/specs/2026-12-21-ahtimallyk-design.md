@@ -68,6 +68,8 @@ Geometrik ähtimallyk (tegelege nokat oklamak, kitapda 0,09 mysaly [1, sah. 26])
 4. Ýumuş kagyzy.
 5. Telefon, klawiatura we dil barlagy.
 
+Bäş ädimiň hemmesi 2026-12-21-de tamamlandy.
+
 ## 8. Adalgalar (kitaplardan)
 
 waka, tötän waka, hökmany waka, mümkin däl waka, garşylykly waka, elementar wakalaryň giňişligi, deňmümkinçilikli, ähtimallyk, otnositel ýygylyk, synag, oýnalýan kubjagaz, teňňe.
