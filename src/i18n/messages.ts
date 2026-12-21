@@ -1,6 +1,7 @@
 import type { SurfacePresetName } from '../application/surfacePresets';
 import type { SequencePresetName } from '../application/sequencePresets';
 import type { Monotony } from '../domain/sequence';
+import type { Trend, Verdict } from '../application/sequenceTask';
 import type { Shape, Sign } from '../application/surfaceTask';
 import type { PresetName } from '../application/presets';
 import type { SizeMeaning } from '../application/sizes';
@@ -157,6 +158,41 @@ export interface Messages {
     monotonyWords: Record<Monotony, string>;
     bounds: (low: string, high: string) => string;
     presets: { label: string; own: string; names: Record<SequencePresetName, string> };
+    /** Task mode (design §4). Numbers come written out, minus signs and decimal commas included. */
+    task: {
+      ask: { converges: string; limit: string; n0: (epsilon: string) => string; monotony: string };
+      how: string;
+      verdicts: Record<Verdict, string>;
+      trends: Record<Trend, string>;
+      /** Why the answer is so, shown with the graph after the guess. */
+      reasons: {
+        lower: string;
+        equal: (lead: string) => string;
+        higher: string;
+        shrinking: (q: string) => string;
+        growing: (q: string) => string;
+        signOverN: string;
+        jumps: string;
+        /** `part` is the k/n written out, such as 3/n. */
+        tail: (part: string, a: string) => string;
+        step: (k: string) => string;
+        n0: (k: string, epsilon: string, n0: string) => string;
+      };
+    };
+    /** The worksheet: the sequence on screen, with its a and ε. Numbered lines answer the numbered questions. */
+    sheet: {
+      about: string;
+      given: (formula: string) => string;
+      termsAsk: string;
+      n0Ask: (a: string, epsilon: string) => string;
+      propertiesAsk: (number: number) => string;
+      /** `list` is the terms written out, as "x₁ = 2; x₂ = 1,5". */
+      termsAre: (list: string) => string;
+      n0Is: (n0: string) => string;
+      allInside: string;
+      notSettled: (checked: string) => string;
+      properties: (number: number, checked: string, word: string, low: string, high: string) => string;
+    };
   };
   sheet: {
     link: string;

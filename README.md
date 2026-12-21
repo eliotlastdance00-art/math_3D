@@ -2,7 +2,12 @@
 
 An interactive 3D maths lab in Turkmen, Russian and English.
 
-The first tool is **Kesik** (cross-sections): cut a solid with a plane, guess the shape of the cross-section, then see it. It is being built step by step: you can turn five solids and slide the three points; cutting comes next.
+Four tools, each with tasks (guess first, then see why), a free mode and a worksheet to print or save as a picture:
+
+- **Kesik** (`#kesik`): cut a solid with a plane, guess the shape of the cross-section, then see it.
+- **Matrisa** (`#matrisa`): type a 3×3 matrix and watch what it does to the cube, the axes and i, j, k.
+- **Funksiýa** (`#funksiya`): the graph of z = f(x, y), its level curves, partial derivatives and tangent plane.
+- **Yzygiderlik** (`#yzygiderlik`): the terms of a sequence on a graph, the ε-neighbourhood of a limit and n₀.
 
 ## Run it
 

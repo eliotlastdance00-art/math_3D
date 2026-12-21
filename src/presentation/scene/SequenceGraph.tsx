@@ -1,5 +1,5 @@
 import { isNear } from '../../domain/sequence';
-import { heights, niceTicks } from './sequencePicture';
+import { FEWEST_SHOWN, heights, niceTicks } from './sequencePicture';
 import type { Size } from './view';
 
 interface Props {
@@ -22,7 +22,8 @@ const ROOM = { left: 52, right: 30, top: 18, bottom: 36 };
 export function SequenceGraph({ values, band, n0, size, label, show }: Props) {
   const { width, height } = size;
   const { low, high } = heights(values, band);
-  const count = values.length;
+  // No terms yet (a task before the guess): the empty axes of the first terms.
+  const count = values.length || FEWEST_SHOWN;
   const x = (n: number) => ROOM.left + ((n - 0.5) / count) * (width - ROOM.left - ROOM.right);
   const y = (v: number) => ROOM.top + ((high - v) / (high - low)) * (height - ROOM.top - ROOM.bottom);
   const axisX = ROOM.left - 6;
