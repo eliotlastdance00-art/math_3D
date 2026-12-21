@@ -94,3 +94,22 @@ test('Funksiýa tasks can be solved from the keyboard alone', async ({ page }) =
   await page.keyboard.press('Tab');
   await expect(page.getByRole('button', { name: 'Täze ýumuş' })).toBeFocused();
 });
+
+test('Yzygiderlik on a phone: the formula, a and ε are not covered by the pinned graph', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('/#yzygiderlik');
+  await page.getByRole('button', { name: 'Erkin', exact: true }).click();
+  for (const field of [
+    page.getByRole('textbox', { name: 'Yzygiderligiň umumy agzasy xₙ' }),
+    page.getByRole('textbox', { name: 'Barlanýan predel a' }),
+    page.getByRole('button', { name: 'ε = 0,01', exact: true }),
+  ]) {
+    await field.focus();
+    await field.scrollIntoViewIfNeeded();
+    const uncovered = await field.evaluate((element) => {
+      const { left, top, width, height } = element.getBoundingClientRect();
+      return element.contains(document.elementFromPoint(left + width / 2, top + height / 2));
+    });
+    expect(uncovered).toBe(true);
+  }
+});

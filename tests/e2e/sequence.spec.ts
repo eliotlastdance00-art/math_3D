@@ -7,15 +7,25 @@ const limit = (page: Page) => page.getByRole('textbox', { name: 'Barlanýan pred
 const epsilon = (page: Page, value: string) => page.getByRole('button', { name: `ε = ${value}`, exact: true });
 const outside = (page: Page) => page.locator('.sequence-graph circle.outside');
 
+/** Free mode with the book’s first example and ε = 0,1: free mode goes on from the task’s sequence. */
+async function free(page: Page) {
+  await page.getByRole('button', { name: 'Erkin', exact: true }).click();
+  await examples(page).selectOption('book');
+  await epsilon(page, '0,1').click();
+}
+
 test.beforeEach(async ({ page }) => {
   await page.goto('/#yzygiderlik');
+  await free(page);
 });
 
-test('opens from the menu with the book’s first example', async ({ page }) => {
+test('opens from the menu with a task; free mode has the book’s first example', async ({ page }) => {
   await page.goto('/#kesik');
   await page.getByRole('navigation').getByRole('link', { name: 'Yzygiderlik' }).click();
   await expect(page).toHaveURL(/#yzygiderlik$/);
   await expect(page).toHaveTitle('Yzygiderlik: yzygiderligiň predeli — Math 3D');
+  await expect(page.getByRole('button', { name: 'Ýumuş', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await free(page);
   await expect(sequence(page)).toHaveValue('1 + 1/n');
   await expect(limit(page)).toHaveValue('1');
   await expect(page.getByText('Kitapda bu yzygiderligiň predeli: 1.')).toBeVisible();

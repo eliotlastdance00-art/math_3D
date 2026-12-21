@@ -150,3 +150,35 @@ for (const width of [360, 720, 1280]) {
     }
   });
 }
+
+for (const width of [360, 720, 1280]) {
+  test(`the Yzygiderlik page fits a ${width} px screen in every language`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 740 });
+    await page.goto('/#yzygiderlik');
+    for (const code of ['TK', 'RU', 'EN']) {
+      await page.getByRole('button', { name: new RegExp(`^${code}`) }).click();
+      await expect(page.getByRole('navigation').getByRole('link').nth(3)).toHaveAttribute('aria-current', 'page');
+      const modes = page.locator('main > [role="group"]').first().locator('[aria-pressed]');
+      await modes.first().click();
+      expect(await problemsOnScreen(page), `${code}, task`).toEqual([]);
+      // Every kind of question comes round in four tasks; each before and after the guess.
+      for (let task = 0; task < 4; task++) {
+        await page.locator('.choices button').first().click();
+        expect(await problemsOnScreen(page), `${code}, answered`).toEqual([]);
+        await page.locator('.panel .actions button').click();
+        expect(await problemsOnScreen(page), `${code}, next task`).toEqual([]);
+      }
+      await modes.nth(1).click();
+      await page.locator('main select').selectOption('ratio');
+      for (const epsilon of [/^ε = 1$/, /^ε = 0[.,]01$/]) {
+        await page.getByRole('button', { name: epsilon }).click();
+        expect(await problemsOnScreen(page), `${code}, free, ${epsilon}`).toEqual([]);
+      }
+      await page.locator('main .formula-text').first().fill('n +* 1');
+      expect(await problemsOnScreen(page), `${code}, free, a formula that cannot be read`).toEqual([]);
+      await page.locator('.worksheets .turn').click();
+      expect(await problemsOnScreen(page), `${code}, the answer sheet`).toEqual([]);
+      await page.locator('.worksheets .turn').click();
+    }
+  });
+}
