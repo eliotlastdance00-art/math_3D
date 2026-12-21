@@ -1012,3 +1012,10 @@ textarea.formula-text {
 .frequency-graph .first {
   fill: var(--cut);
 }
+.chance-page .given {
+  font-weight: 600;
+}
+/* Each sum is worked out on a line of its own, so the two can be compared. */
+.chance-page .panel p {
+  white-space: pre-line;
+}

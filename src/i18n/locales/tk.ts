@@ -319,6 +319,25 @@ export const tk: Messages = {
         same: 'Iki netije: hemmesinde san ýa-da hemmesinde şekil.',
       },
     },
+    task: {
+      thrown: (things) => `${things} oklanýar.`,
+      event: (event) => `A waka: ${event}.`,
+      sumIs: { die: (sum) => `jemi ${sum}`, coin: (sum) => `san ${sum} gezek düşýär` },
+      ask: {
+        likelier: (a, b) => `Haýsy jem köp düşer: ${a} ýa-da ${b}?`,
+        count: 'A wakanyň näçe netijesi bar?',
+        value: 'P(A) näçä deň?',
+      },
+      how: 'Ilki çakla. Suratda her kiçi kub bir netije: jogapdan soň wakanyňkylar ulalyp gyzarar.',
+      equal: 'deň',
+      orders: {
+        '2': 'Iki dürli san 2 tertipde düşýär, deň sanlar diňe 1 tertipde.',
+        '3': 'Üç dürli san 6 tertipde düşýär, ikisi deň bolsa 3 tertipde, üçüsi deň bolsa 1 tertipde.',
+      },
+      sum: (sum) => `Jemi ${sum}`,
+      shownGroup: 'Suratdaky jem',
+      tip: 'Suraty aýla: her kiçi kub bir netije.',
+    },
     experiment: {
       heading: 'Indi okla we deňeşdir',
       about: 'Otnositel ýygylyk W(A): A waka ýüze çykan oklamalaryň paýy.',

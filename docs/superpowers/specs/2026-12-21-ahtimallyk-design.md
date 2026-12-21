@@ -40,7 +40,7 @@ Beýleki gurallaryň tertibi: çepde surat (aýlanýar), sagda panel, telefonda 
 3. **P(A) näçä deň?** Dört wariant. Ýaýran ýalňyşlar: tertibi hasaba almazlyk, 1/6 + 1/6 + 1/6 goşmak.
 4. **Hiç bolmanda bir 6:** garşylykly wakanyň üsti bilen. Iki kubjagaz: 1 − 25/36 = 11/36. Üç: 1 − 125/216 = 91/216.
 
-Ilki çaklama, soň 3D, soň sebäbi, soň tejribe.
+Ilki çaklama, soň 3D, soň sebäbi, soň tejribe. Gural 1-nji soragyň 9/10 görnüşi bilen açylýar; soň her gezek başga görnüş gelýär. Diňe iki we üç kubjagaz ýa-da teňňe soralýar; m sanalýan ýumuşlarda 27-den köp däl.
 
 ## 5. 1-nji wersiýada ýok
 

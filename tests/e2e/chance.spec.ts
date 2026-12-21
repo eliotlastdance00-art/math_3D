@@ -6,8 +6,12 @@ const dice = (page: Page, count: number) => page.getByRole('button', { name: `${
 const inside = (page: Page) => page.locator('.outcome-scene g.inside');
 const outside = (page: Page) => page.locator('.outcome-scene g.outside');
 
+const openFree = (page: Page) => page.getByRole('button', { name: 'Erkin', exact: true }).click();
+
+/** Free mode goes on from the first task: three dice, the sum 10. */
 test.beforeEach(async ({ page }) => {
   await page.goto('/#ahtimallyk');
+  await openFree(page);
 });
 
 test('opens from the menu on three dice with the sum 10', async ({ page }) => {
@@ -15,6 +19,7 @@ test('opens from the menu on three dice with the sum 10', async ({ page }) => {
   await page.getByRole('navigation').getByRole('link', { name: 'Ähtimallyk' }).click();
   await expect(page).toHaveURL(/#ahtimallyk$/);
   await expect(page).toHaveTitle('Ähtimallyk: ähli netijeleri gör we sana — Math 3D');
+  await openFree(page);
   await expect(value(page)).toHaveText('P(A) = m/n = 27/216 = 0,125');
 });
 

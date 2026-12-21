@@ -221,6 +221,22 @@ export interface Messages {
       /** `list` is the outcomes of the event. */
       coin: { sum: (list: string) => string; order: string; any: (n: string, m: string) => string; same: string };
     };
+    task: {
+      /** `things` is "3 kubjagaz". */
+      thrown: (things: string) => string;
+      event: (event: string) => string;
+      /** The sum, or how many coins show the counted side, inside a sentence. */
+      sumIs: Record<Thing, (sum: number) => string>;
+      ask: { likelier: (a: string, b: string) => string; count: string; value: string };
+      how: string;
+      equal: string;
+      /** In how many orders two or three numbers come up. */
+      orders: { '2': string; '3': string };
+      sum: (sum: string) => string;
+      shownGroup: string;
+      /** Under the picture before the guess. */
+      tip: string;
+    };
     experiment: {
       heading: string;
       about: string;

@@ -319,6 +319,25 @@ export const en: Messages = {
         same: 'Two outcomes: all heads or all tails.',
       },
     },
+    task: {
+      thrown: (things) => `${things} are thrown.`,
+      event: (event) => `Event A: ${event}.`,
+      sumIs: { die: (sum) => `the sum is ${sum}`, coin: (sum) => `heads ${sum === 1 ? 'once' : `${sum} times`}` },
+      ask: {
+        likelier: (a, b) => `Which sum comes up more often: ${a} or ${b}?`,
+        count: 'How many outcomes does event A have?',
+        value: 'What is P(A)?',
+      },
+      how: 'Guess first. In the picture each small cube is one outcome: after the answer those of the event turn large and red.',
+      equal: 'the same',
+      orders: {
+        '2': 'Two different numbers come up in 2 orders, equal ones in only 1.',
+        '3': 'Three different numbers come up in 6 orders, with two equal in 3, with three equal in 1.',
+      },
+      sum: (sum) => `Sum ${sum}`,
+      shownGroup: 'Sum in the picture',
+      tip: 'Turn the picture: each small cube is one outcome.',
+    },
     experiment: {
       heading: 'Now throw and compare',
       about: 'The relative frequency W(A) is the share of throws in which event A happened.',

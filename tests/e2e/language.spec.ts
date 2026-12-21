@@ -188,10 +188,19 @@ for (const width of [360, 720, 1280]) {
     for (const code of ['TK', 'RU', 'EN']) {
       await page.getByRole('button', { name: new RegExp(`^${code}`) }).click();
       await expect(page.getByRole('navigation').getByRole('link').nth(4)).toHaveAttribute('aria-current', 'page');
+      const modes = page.locator('main .modes').first().locator('button');
+      await modes.first().click();
+      for (let task = 0; task < 8; task++) {
+        await page.locator('.choices button').first().click();
+        expect(await problemsOnScreen(page), `${code}, answered`).toEqual([]);
+        await page.locator('.panel .actions button').click();
+        expect(await problemsOnScreen(page), `${code}, next task`).toEqual([]);
+      }
+      await modes.nth(1).click();
       for (const thing of [0, 1]) {
-        await page.locator('main .modes').first().locator('button').nth(thing).click();
+        await page.locator('main .modes').nth(1).locator('button').nth(thing).click();
         for (let count = 0; count < 3; count++) {
-          await page.locator('main .modes').nth(1).locator('button').nth(count).click();
+          await page.locator('main .modes').nth(2).locator('button').nth(count).click();
           await page.locator('.throws button').nth(3).click();
           const events = await page.locator('main select option').evaluateAll((all) => all.map((option) => (option as HTMLOptionElement).value));
           for (const event of events) {

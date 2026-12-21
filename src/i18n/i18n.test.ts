@@ -89,6 +89,13 @@ describe('messages', () => {
           typeof text === 'string' ? text : (text as (...values: string[]) => string)('8', '7'),
         ]),
       ),
+      chanceTask: chance.task.thrown('X') + chance.task.event('X') + chance.task.sum('9') + chance.task.ask.likelier('9', '10'),
+      ...Object.fromEntries(
+        [chance.task, chance.task.ask, chance.task.orders].flatMap((group, i) =>
+          Object.entries(group).filter(([, text]) => typeof text === 'string').map(([key, text]) => [`chanceTask.${i}.${key}`, text as string]),
+        ),
+      ),
+      chanceSums: chance.task.sumIs.die(9) + chance.task.sumIs.coin(1),
       chanceCounts: chance.mn('27', '216'),
       entry: matrix.entryLabel(2, 3),
       ...matrix.modes,
