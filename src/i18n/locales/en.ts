@@ -321,8 +321,10 @@ export const en: Messages = {
     },
     task: {
       thrown: (things) => `${things} are thrown.`,
+      oneThrown: { die: 'One die is thrown.', coin: 'One coin is thrown.' },
       event: (event) => `Event A: ${event}.`,
       sumIs: { die: (sum) => `the sum is ${sum}`, coin: (sum) => `heads ${sum === 1 ? 'once' : `${sum} times`}` },
+      numberIs: (value) => `it shows ${value}`,
       ask: {
         likelier: (a, b) => `Which sum comes up more often: ${a} or ${b}?`,
         count: 'How many outcomes does event A have?',
@@ -337,6 +339,22 @@ export const en: Messages = {
       sum: (sum) => `Sum ${sum}`,
       shownGroup: 'Sum in the picture',
       tip: 'Turn the picture: each small cube is one outcome.',
+    },
+    sheet: {
+      about: 'The event on the screen goes onto paper. There the cube is cut into layers: the student colours the outcomes with a pencil and counts them.',
+      cell: { '1': 'Each cell is one outcome.', '2': 'Each cell is one outcome (a; b).', '3': 'Each cell is one outcome (a; b; c).' },
+      layers: 'Each table is a layer of the cube.',
+      mark: 'Colour the outcomes of event A and count: what are m and n?',
+      find: 'Find P(A).',
+      throwIt: 'Throw 100 times as a group. Work out W(A) and compare it with P(A).',
+      markBoth: (coloured, ringed) => `Colour the cells with the sum ${coloured}, ring those with the sum ${ringed}.`,
+      findBoth: 'Find the probabilities of both events.',
+      which: 'Which sum comes up more often? Explain.',
+      marked: (m, n) => `Coloured cells: m = ${m}. All cells: n = ${n}.`,
+      markedBoth: (coloured, ringed) => `The sum ${coloured} is coloured, the sum ${ringed} ringed.`,
+      thrown: 'Every group gets its own W(A), usually near P(A).',
+      likelier: (sum) => `The sum ${sum} comes up more often: it has more outcomes.`,
+      equal: 'Equally often: they have as many outcomes.',
     },
     experiment: {
       heading: 'Now throw and compare',

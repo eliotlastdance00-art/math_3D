@@ -321,8 +321,10 @@ export const tk: Messages = {
     },
     task: {
       thrown: (things) => `${things} oklanýar.`,
+      oneThrown: { die: 'Bir kubjagaz oklanýar.', coin: 'Bir teňňe oklanýar.' },
       event: (event) => `A waka: ${event}.`,
       sumIs: { die: (sum) => `jemi ${sum}`, coin: (sum) => `san ${sum} gezek düşýär` },
+      numberIs: (value) => `düşen san ${value}`,
       ask: {
         likelier: (a, b) => `Haýsy jem köp düşer: ${a} ýa-da ${b}?`,
         count: 'A wakanyň näçe netijesi bar?',
@@ -337,6 +339,22 @@ export const tk: Messages = {
       sum: (sum) => `Jemi ${sum}`,
       shownGroup: 'Suratdaky jem',
       tip: 'Suraty aýla: her kiçi kub bir netije.',
+    },
+    sheet: {
+      about: 'Ekrandaky waka kagyza geçýär. Kagyzda kub gatlara bölünýär: talyp netijeleri galam bilen boýap sanaýar.',
+      cell: { '1': 'Her öýjük bir netije.', '2': 'Her öýjük bir netije (a; b).', '3': 'Her öýjük bir netije (a; b; c).' },
+      layers: 'Her tablisa kubuň bir gaty.',
+      mark: 'A wakanyň netijelerini boýa we sana: m näçe, n näçe?',
+      find: 'P(A) sany tap.',
+      throwIt: 'Toparda 100 gezek okla. W(A) sany hasapla we P(A) bilen deňeşdir.',
+      markBoth: (coloured, ringed) => `Jemi ${coloured} bolan öýjükleri boýa, jemi ${ringed} bolanlary tegelekle.`,
+      findBoth: 'Iki wakanyň ähtimallygyny tap.',
+      which: 'Haýsy jem köp düşer? Düşündir.',
+      marked: (m, n) => `Boýalan öýjükler: m = ${m}. Ähli öýjükler: n = ${n}.`,
+      markedBoth: (coloured, ringed) => `Jemi ${coloured} boýaldy, jemi ${ringed} tegeleklendi.`,
+      thrown: 'Her toparda W(A) başga çykýar, köplenç P(A) sana ýakyn.',
+      likelier: (sum) => `Jemi ${sum} köp düşer: netijesi köp.`,
+      equal: 'Ikisi deň ähtimally: netijeleri deň.',
     },
     experiment: {
       heading: 'Indi okla we deňeşdir',

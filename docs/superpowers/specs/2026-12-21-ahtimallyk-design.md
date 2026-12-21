@@ -42,6 +42,13 @@ Beýleki gurallaryň tertibi: çepde surat (aýlanýar), sagda panel, telefonda 
 
 Ilki çaklama, soň 3D, soň sebäbi, soň tejribe. Gural 1-nji soragyň 9/10 görnüşi bilen açylýar; soň her gezek başga görnüş gelýär. Diňe iki we üç kubjagaz ýa-da teňňe soralýar; m sanalýan ýumuşlarda 27-den köp däl.
 
+## 4a. Ýumuş kagyzy
+
+216 kiçi kuby kagyzda boýap bolmaýar. Şonuň üçin kub gatlara bölünýär: her c üçin bir 6 × 6 tablisa, her öýjük bir netije. Talyp wakany galam bilen boýap m-i sanaýar, P(A)-ny tapýar we toparda 100 gezek oklap W(A) bilen deňeşdirýär. Iki jem deňeşdirilýän ýumuşda biri boýalýar, beýlekisi tegeleklenýär.
+
+*Näme üçin bolýar?* Galam bilen edip bolýar, gatlar ekrandaky kub bilen birmeňzeş belgilenen.
+*Näme üçin bolanok?* Wakanyň giňişlikdäki şekili (meselem, tekiz kesik) gatlarda göni görünmeýär: ony ekranda görkezmeli.
+
 ## 5. 1-nji wersiýada ýok
 
 Geometrik ähtimallyk (tegelege nokat oklamak, kitapda 0,09 mysaly [1, sah. 26]), Bernulliniň formulasy, tötän ululyklar, normal paýlanyş, statistika. Geometrik ähtimallyk 2-nji wersiýanyň ilkinji namzady.

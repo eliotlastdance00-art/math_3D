@@ -95,7 +95,13 @@ describe('messages', () => {
           Object.entries(group).filter(([, text]) => typeof text === 'string').map(([key, text]) => [`chanceTask.${i}.${key}`, text as string]),
         ),
       ),
-      chanceSums: chance.task.sumIs.die(9) + chance.task.sumIs.coin(1),
+      ...Object.fromEntries(
+        Object.entries({ ...chance.sheet, ...chance.sheet.cell, cell: 'x' }).map(([key, text]) => [
+          `chanceSheet.${key}`,
+          typeof text === 'string' ? text : (text as (...values: string[]) => string)('10', '9'),
+        ]),
+      ),
+      chanceSums: chance.task.sumIs.die(9) + chance.task.sumIs.coin(1) + chance.task.numberIs(6) + Object.values(chance.task.oneThrown).join(''),
       chanceCounts: chance.mn('27', '216'),
       entry: matrix.entryLabel(2, 3),
       ...matrix.modes,

@@ -222,11 +222,14 @@ export interface Messages {
       coin: { sum: (list: string) => string; order: string; any: (n: string, m: string) => string; same: string };
     };
     task: {
-      /** `things` is "3 kubjagaz". */
+      /** `things` is "3 kubjagaz"; a single one has a sentence of its own. */
       thrown: (things: string) => string;
+      oneThrown: Record<Thing, string>;
       event: (event: string) => string;
       /** The sum, or how many coins show the counted side, inside a sentence. */
       sumIs: Record<Thing, (sum: number) => string>;
+      /** What one die shows. */
+      numberIs: (value: number) => string;
       ask: { likelier: (a: string, b: string) => string; count: string; value: string };
       how: string;
       equal: string;
@@ -236,6 +239,26 @@ export interface Messages {
       shownGroup: string;
       /** Under the picture before the guess. */
       tip: string;
+    };
+    sheet: {
+      about: string;
+      /** What a cell of the table is, for one, two and three things. */
+      cell: Record<Count, string>;
+      /** Three things: the cube cut into tables. */
+      layers: string;
+      mark: string;
+      find: string;
+      throwIt: string;
+      /** Two sums: the first is coloured, the second ringed. */
+      markBoth: (coloured: string, ringed: string) => string;
+      findBoth: string;
+      which: string;
+      marked: (m: string, n: string) => string;
+      markedBoth: (coloured: string, ringed: string) => string;
+      /** Every group's own throws come out differently. */
+      thrown: string;
+      likelier: (sum: string) => string;
+      equal: string;
     };
     experiment: {
       heading: string;

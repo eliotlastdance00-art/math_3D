@@ -209,6 +209,9 @@ for (const width of [360, 720, 1280]) {
           }
         }
       }
+      await page.locator('.worksheets .turn').click();
+      expect(await problemsOnScreen(page), `${code}, the answer sheet`).toEqual([]);
+      await page.locator('.worksheets .turn').click();
     }
   });
 }

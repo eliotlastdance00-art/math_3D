@@ -1,4 +1,4 @@
-import type { Setup } from '../../application/chanceTask';
+import { ordersOf, type Setup } from '../../application/chanceTask';
 import type { Outcome } from '../../domain/probability';
 import type { Messages } from '../../i18n/messages';
 
@@ -30,9 +30,36 @@ export function whyOf(t: Messages['chance'], setup: Setup, inside: readonly Outc
   return inside.length > 1 ? `${list} ${t.why.coin.order}` : list;
 }
 
+/** "3 kubjagaz oklanýar." */
+export const thrownText = (t: Messages['chance'], { thing, count }: Setup): string =>
+  count === '1' ? t.task.oneThrown[thing] : t.task.thrown(t.counts[thing][count]);
+
 /** The event inside a sentence: "jemi 9", "hiç bolmanda bir 6". */
-export function eventPhrase(t: Messages['chance'], { thing, kind, sum }: Setup): string {
-  if (kind === 'sum') return t.task.sumIs[thing](sum);
-  const name = thing === 'coin' && kind !== 'even' ? t.events.coin[kind] : t.events.die[kind];
+export function eventPhrase(t: Messages['chance'], { thing, count, kind, sum }: Setup): string {
+  const isOneDie = thing === 'die' && count === '1';
+  if (kind === 'sum') return isOneDie ? t.task.numberIs(sum) : t.task.sumIs[thing](sum);
+  const name = isOneDie && kind === 'even' ? t.oneDie.even : thing === 'coin' && kind !== 'even' ? t.events.coin[kind] : t.events.die[kind];
   return name.charAt(0).toLowerCase() + name.slice(1);
+}
+
+/** "Jemi 9: 3 · 6 + 2 · 3 + 1 = 25." */
+function counted(t: Messages['chance'], setup: Setup, sum: number): string {
+  const parts = ordersOf({ ...setup, sum });
+  const total = parts.reduce((all, { choices, orders }) => all + choices * orders, 0);
+  const terms = parts.map(({ choices, orders }) => (orders === 1 || choices === 1 ? String(choices * orders) : `${choices} · ${orders}`));
+  const isPlain = terms.length === 1 && terms[0] === String(total);
+  return `${t.task.sum(String(sum))}: ${isPlain ? '' : `${terms.join(' + ')} = `}${total}.`;
+}
+
+/** Why the event has as many outcomes as it has, line by line: the sums of dice by their orders. */
+export function reasonOf(
+  t: Messages['chance'],
+  setup: Setup,
+  compared: readonly number[] | null,
+  inside: readonly Outcome[],
+  n: number,
+): string[] {
+  const { thing, count, kind, sum } = setup;
+  if (thing === 'coin' || kind !== 'sum' || count === '1') return [whyOf(t, setup, inside, n)];
+  return [t.task.orders[count], ...(compared ?? [sum]).map((value) => counted(t, setup, value))];
 }
