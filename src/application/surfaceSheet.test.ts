@@ -44,4 +44,13 @@ describe('tangentPlane', () => {
   it('is null where the function is not defined', () => {
     expect(tangentPlane(read('sqrt(x)'), -1, 0)).toBeNull();
   });
+
+  it('is null at the tip of the cone', () => {
+    expect(tangentPlane(read('sqrt(x^2 + y^2)'), 0, 0)).toBeNull();
+    expect(tangentPlane(read('sqrt(x^2 + y^2)'), 1, 0)).toMatchObject({ fx: 1, fy: 0 });
+  });
+
+  it('is null where both partial derivatives exist but the surface still has a corner', () => {
+    expect(tangentPlane(read('sqrt(abs(xy))'), 0, 0)).toBeNull();
+  });
 });

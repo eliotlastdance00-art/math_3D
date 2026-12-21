@@ -61,6 +61,7 @@ export const ru: Messages = {
     play: 'Показать переход',
     turnLabel: 'Поворот рисунка: стрелки на клавиатуре',
     tip: 'Вращай рисунок. Ползунком переходи от исходного куба к новому.',
+    tipTask: 'Вращай рисунок. После ответа увидишь, как меняется куб.',
     modeGroup: 'Режим',
     modes: { task: 'Задача', free: 'Свободно' },
     ask: {
@@ -91,6 +92,7 @@ export const ru: Messages = {
     explain: {
       volume: (det, factor) => `det A = ${det}, поэтому объём умножается на |det A| = ${factor}.`,
       volumeFlat: 'det A = 0: куб становится плоским, объёма не остаётся.',
+      volumeSame: (det) => `det A = ${det}, поэтому объём не меняется.`,
       mirrorNote: 'det A отрицательный, поэтому куб выворачивается, как в зеркале.',
       notFlat: (det) => `det A = ${det}, не ноль: куб не становится плоским.`,
       notMirror: (det) => `det A = ${det} положительный: куб не выворачивается.`,
@@ -110,6 +112,7 @@ export const ru: Messages = {
       det: (det) => `1. det A = ${det}.`,
       volume: (factor) => `2. Объём умножается на |det A| = ${factor}.`,
       volumeFlat: '2. Объёма не остаётся: det A = 0.',
+      volumeSame: '2. Объём не меняется: |det A| = 1.',
       shape: {
         flat: '3. Куб становится плоским.',
         mirror: '3. Не плоский. det A < 0, поэтому куб выворачивается, как в зеркале.',
@@ -149,11 +152,11 @@ export const ru: Messages = {
     },
     levelNote: (c) => `Сечение перенесено вниз, на плоскость xy: это линия уровня f(x, y) = ${c}.`,
     levelNone: (c) => `Плоскость z = ${c} не пересекает поверхность: линии уровня f(x, y) = ${c} нет.`,
-    slope: (axis, angle, point, value) => `В точке A${point} f′${axis} = tg ${angle} ≈ ${value}.`,
+    slope: (axis, angle, point, is, value) => `В точке A${point} f′${axis} = tg ${angle} ${is} ${value}.`,
     trend: {
       up: (axis) => `Касательная поднимается: с ростом ${axis} функция растёт.`,
       down: (axis) => `Касательная опускается: с ростом ${axis} функция убывает.`,
-      flat: (axis) => `Касательная параллельна оси O${axis}: в этом направлении функция не меняется.`,
+      flat: (axis) => `Касательная параллельна оси O${axis}.`,
     },
     noSlope: 'В этой точке функция не определена или частной производной нет.',
     ask: {

@@ -100,7 +100,7 @@ test('a ready-made example sets the matrix, plays its change and says what det A
   await expect(page.locator('.cube polygon').first()).toHaveAttribute('fill-opacity', '0.35');
 
   await picker.selectOption({ label: 'xy tekizligine görä aýna şekili' });
-  await expect(page.locator('.readout')).toContainText('det A = -1');
+  await expect(page.locator('.readout')).toContainText('det A = −1, şonuň üçin göwrüm üýtgemeýär.');
   await expect(page.locator('.readout')).toContainText('aýna şekili ýaly öwrülýär');
 });
 
@@ -108,7 +108,7 @@ test('typing your own numbers leaves the examples', async ({ page }) => {
   await entry(page, 3, 3).fill('0,5');
   await expect(page.getByRole('combobox', { name: 'Taýýar mysallar' })).toHaveValue('own');
   await expect(page.getByRole('option', { name: 'Öz matrisam' })).toBeAttached();
-  await expect(page.locator('.readout')).toHaveText('det A = 1, şonuň üçin göwrüm |det A| = 1 esse üýtgeýär.');
+  await expect(page.locator('.readout')).toHaveText('det A = 1, şonuň üçin göwrüm üýtgemeýär.');
   await entry(page, 2, 2).fill('0,5');
   await expect(page.locator('.readout')).toHaveText('det A = 0,5, şonuň üçin göwrüm |det A| = 0,5 esse üýtgeýär.');
   await entry(page, 1, 1).fill('0,5');

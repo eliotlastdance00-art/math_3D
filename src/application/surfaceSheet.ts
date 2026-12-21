@@ -4,7 +4,7 @@
  * (Aşyrow et al., Ýokary matematika II, 2012, §6).
  */
 import type { Formula } from '../domain/formula';
-import { levelSegments, partialX, partialY, sampleGrid, type Square } from '../domain/surface';
+import { hasTangentPlane, levelSegments, partialX, partialY, sampleGrid, type Square } from '../domain/surface';
 
 /** Cells for finding the levels and drawing their curves on paper. */
 export const SHEET_CELLS = 48;
@@ -46,10 +46,10 @@ export interface TangentPlane {
   isExact: boolean;
 }
 
-/** The tangent plane at A, or null where the function or a partial derivative is not defined. */
+/** The tangent plane at A, or null where there is none: at a hole, an edge or a corner of the surface. */
 export function tangentPlane(f: Formula, x0: number, y0: number): TangentPlane | null {
   const raw = [f(x0, y0), partialX(f, x0, y0), partialY(f, x0, y0)];
-  if (!raw.every(Number.isFinite)) return null;
+  if (!raw.every(Number.isFinite) || !hasTangentPlane(f, x0, y0)) return null;
   const [z0 = 0, fx = 0, fy = 0] = raw.map(round3);
   // The central difference of a polynomial of degree 2 is exact up to rounding.
   const isExact = raw.every((value) => Math.abs(value - round3(value)) < 1e-6);

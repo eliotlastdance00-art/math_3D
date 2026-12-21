@@ -94,5 +94,11 @@ export function frameFor(m: Matrix3): Frame {
   return { centre: [0, 0, 0], radius: Math.max(axis, ...corners.map(length)), axis };
 }
 
+/** Between two frames, for stepping back before the cube changes. */
+export function between(a: Frame, b: Frame, t: number): Frame {
+  const mix = (from: number, to: number) => from + (to - from) * t;
+  return { centre: a.centre, radius: mix(a.radius, b.radius), axis: mix(a.axis, b.axis) };
+}
+
 /** The share of the picture's side the frame's radius takes, on the screen and on paper. */
 export const scaleFor = (frame: Frame, { width, height }: Size): number => (Math.min(width, height) * 0.44) / frame.radius;

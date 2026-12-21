@@ -8,6 +8,8 @@ const problemsOnScreen = (page: Page) =>
     );
     const cut = texts.filter((element) => {
       const { left, right } = element.getBoundingClientRect();
+      // The menu is a row that scrolls sideways on a phone.
+      if (element.closest('.tools')) return false;
       const isClipped = element.clientWidth > 0 && element.scrollWidth > element.clientWidth + 1;
       return left < 0 || right > innerWidth || isClipped;
     });

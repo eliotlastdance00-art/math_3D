@@ -49,7 +49,7 @@ export function MatrixAnswerSheet({ ref, matrix, frame, view }: Props) {
   const det = determinant(matrix);
   const sentences = [
     t.det(exact(det)),
-    det === 0 ? t.volumeFlat : t.volume(exact(Math.abs(det))),
+    det === 0 ? t.volumeFlat : Math.abs(det) === 1 ? t.volumeSame : t.volume(exact(Math.abs(det))),
     det === 0 ? t.shape.flat : det < 0 ? t.shape.mirror : t.shape.kept,
     t.columns,
     ...BASES.map((name, j) => `A·${name} = ${m.matrix.vector(column(matrix, j as 0 | 1 | 2).map(exact))}`),

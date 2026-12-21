@@ -34,7 +34,7 @@ export function SurfacePage() {
     const value = Math.round(picture.slope * 1000) / 1000;
     const where = m.matrix.vector([n(point[0]), n(point[1]), exact(point[2])]);
     const trend = value > 0 ? t.trend.up(axis) : value < 0 ? t.trend.down(axis) : t.trend.flat(axis);
-    return `${t.slope(axis, angle, where, exact(value))} ${trend}`;
+    return `${t.slope(axis, angle, where, Math.abs(picture.slope - value) < 1e-6 ? '=' : '≈', exact(value))} ${trend}`;
   }
 
   const sheet = { formula: model.formula, f: model.f, point: { x0: model.place.x0, y0: model.place.y0 } };
@@ -67,7 +67,6 @@ export function SurfacePage() {
         </div>
         <main>
           <h1>{t.heading}</h1>
-          <p>{t.intro}</p>
           <ModeSwitch label={m.matrix.modeGroup} options={MODES} names={m.matrix.modes} value={model.mode} onChange={model.choose} />
           {model.mode === 'task' ? (
             <SurfaceTaskPanel
@@ -79,6 +78,7 @@ export function SurfacePage() {
             />
           ) : (
             <>
+              <p>{t.intro}</p>
               <PresetPicker
                 label={t.presets.label}
                 own={t.presets.own}

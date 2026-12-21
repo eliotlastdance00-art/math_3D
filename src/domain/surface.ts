@@ -11,10 +11,46 @@ export const SQUARE: Square = { from: -2, to: 2 };
 /** Step of the central difference: small, but far above the rounding of doubles. */
 const H = 1e-4;
 
-/** ∂f/∂x by the central difference. */
-export const partialX = (f: Formula, x: number, y: number): number => (f(x + H, y) - f(x - H, y)) / (2 * H);
-/** ∂f/∂y by the central difference. */
-export const partialY = (f: Formula, x: number, y: number): number => (f(x, y + H) - f(x, y - H)) / (2 * H);
+/** Slopes from the two sides closer than this are the same: only rounding parts them. */
+const SAME_SLOPE = 1e-6;
+
+/**
+ * g′(0) by the central difference, or NaN where there is none. The central difference alone gives
+ * |t| the slope 0 at its corner, so the slopes from the two sides are compared: on a smooth curve
+ * the gap between them shrinks with the step, at a corner it stays. A slope that grows as the step
+ * shrinks is a vertical tangent.
+ */
+function slopeAtZero(g: (t: number) => number): number {
+  const middle = g(0);
+  const measure = (h: number) => {
+    const [left, right] = [(middle - g(-h)) / h, (g(h) - middle) / h];
+    return { slope: (left + right) / 2, gap: Math.abs(right - left) };
+  };
+  const [wide, narrow] = [measure(H), measure(H / 10)];
+  if (!Number.isFinite(wide.gap) || !Number.isFinite(narrow.gap)) return NaN;
+  const size = 1 + Math.abs(wide.slope);
+  const isCorner = narrow.gap > SAME_SLOPE * size && narrow.gap > wide.gap / 2;
+  const isVertical = Math.abs(narrow.slope) > 1.5 * size;
+  return isCorner || isVertical ? NaN : wide.slope;
+}
+
+/** ∂f/∂x, or NaN where it does not exist. */
+export const partialX = (f: Formula, x: number, y: number): number => slopeAtZero((t) => f(x + t, y));
+/** ∂f/∂y, or NaN where it does not exist. */
+export const partialY = (f: Formula, x: number, y: number): number => slopeAtZero((t) => f(x, y + t));
+
+/**
+ * Whether the surface has a tangent plane at a point. Both partial derivatives are not enough:
+ * √|xy| has them at 0, and a corner there. On a plane the slope along each diagonal follows
+ * from the two partial derivatives, f′x ± f′y.
+ */
+export function hasTangentPlane(f: Formula, x: number, y: number): boolean {
+  const [fx, fy] = [partialX(f, x, y), partialY(f, x, y)];
+  return [1, -1].every((way) => {
+    const slope = slopeAtZero((t) => f(x + t, y + way * t));
+    return Math.abs(slope - (fx + way * fy)) < 1e-3 * (1 + Math.abs(fx) + Math.abs(fy));
+  });
+}
 
 export interface Grid {
   /** The same steps serve x and y. */

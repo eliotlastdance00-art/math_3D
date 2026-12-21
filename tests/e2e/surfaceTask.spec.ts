@@ -14,9 +14,10 @@ async function givenTerms(page: Page): Promise<Terms> {
 
 /** A(x₀; y₀) from the question, decimal commas and all. */
 const pointIn = (question: string) => {
-  const found = /A\((-?[\d,]+); (-?[\d,]+)\)/.exec(question);
+  const found = /A\((−?[\d,]+); (−?[\d,]+)\)/.exec(question);
   if (!found) throw new Error(`no point in: ${question}`);
-  return [Number(found[1]?.replace(',', '.')), Number(found[2]?.replace(',', '.'))] as const;
+  const read = (text = '') => Number(text.replace('−', '-').replace(',', '.'));
+  return [read(found[1]), read(found[2])] as const;
 };
 
 const sign = (value: number) => (value > 0 ? 'položitel' : value < 0 ? 'otrisatel' : 'nola deň');
@@ -36,7 +37,7 @@ async function rightAnswer(page: Page): Promise<string> {
   const fy = 2 * t['y^2'] * y + t.xy * x + t.y;
   if (question.includes('f′x hususy önümiň alamaty')) return sign(fx);
   if (question.includes('f′y hususy önümiň alamaty')) return sign(fy);
-  if (question.includes('f′x hususy önüm näçä deň')) return String(fx);
+  if (question.includes('f′x hususy önüm näçä deň')) return String(fx).replace('-', '−');
   throw new Error(`unknown question: ${question}`);
 }
 

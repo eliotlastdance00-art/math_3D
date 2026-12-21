@@ -102,13 +102,26 @@ test('y = y₀ shows f′x as the slope of the tangent at A', async ({ page }) =
   await cut(page, 'y = y₀').click();
   // x² + y² at A(1; 0,5): f′x = 2x = 2.
   await expect(readout(page)).toHaveText(
-    'A(1; 0,5; 1,25) nokatda f′x = tg α ≈ 2. Galtaşýan ýokary galýar: x ulaldygyça funksiýa artýar.',
+    'A(1; 0,5; 1,25) nokatda f′x = tg α = 2. Galtaşýan ýokary galýar: x ulaldygyça funksiýa artýar.',
   );
   await expect(page.locator('.tangent')).toHaveCount(1);
   await page.getByRole('slider', { name: 'x₀' }).fill('-1.5');
-  await expect(readout(page)).toContainText('f′x = tg α ≈ -3. Galtaşýan aşak düşýär');
+  await expect(readout(page)).toContainText('f′x = tg α = −3. Galtaşýan aşak düşýär');
   await page.getByRole('slider', { name: 'x₀' }).fill('0');
-  await expect(readout(page)).toContainText('f′x = tg α ≈ 0. Galtaşýan Ox okuna paralel');
+  await expect(readout(page)).toContainText('f′x = tg α = 0. Galtaşýan Ox okuna paralel');
+});
+
+test('at the tip of a cone there is no derivative and no tangent plane', async ({ page }) => {
+  await page.getByRole('combobox', { name: 'Taýýar mysallar' }).selectOption({ label: 'Konus: √(x² + y²)' });
+  await cut(page, 'y = y₀').click();
+  await page.getByRole('slider', { name: 'y₀' }).fill('0');
+  await expect(readout(page)).toContainText('f′x = tg α = 1.');
+  await expect(page.locator('.tangent')).toHaveCount(1);
+  await page.getByRole('slider', { name: 'x₀' }).fill('0');
+  await expect(readout(page)).toHaveText('Bu nokatda funksiýa kesgitlenmedik ýa-da hususy önüm ýok.');
+  await expect(page.locator('.tangent')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Jogaby görkez' }).click();
+  await expect(page.getByRole('img', { name: /^Jogap / })).not.toHaveAccessibleName(/f′x|z = 0/);
 });
 
 test('x = x₀ shows f′y, and says so where there is none', async ({ page }) => {

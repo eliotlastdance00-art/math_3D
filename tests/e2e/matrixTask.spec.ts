@@ -3,7 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 /** The given matrix, read off the page. */
 async function givenMatrix(page: Page): Promise<number[][]> {
   const values = await page.locator('.entry').evaluateAll((inputs) =>
-    inputs.map((input) => Number((input as HTMLInputElement).value.replace(',', '.'))),
+    inputs.map((input) => Number((input as HTMLInputElement).value.replace('−', '-').replace(',', '.'))),
   );
   return [values.slice(0, 3), values.slice(3, 6), values.slice(6, 9)];
 }
@@ -28,7 +28,7 @@ async function rightAnswer(page: Page): Promise<string> {
   const basis = /^([ijk]) nirä geçer\?$/.exec(question)?.[1];
   if (!basis) throw new Error(`unknown question: ${question}`);
   const j = 'ijk'.indexOf(basis);
-  return `(${m.map((row) => row[j]).join('; ')})`;
+  return `(${m.map((row) => String(row[j]).replace('-', '−')).join('; ')})`;
 }
 
 const choices = (page: Page) => page.getByRole('group', { name: 'Meniň çaklamam:' }).getByRole('button');
@@ -36,6 +36,15 @@ const choices = (page: Page) => page.getByRole('group', { name: 'Meniň çaklama
 test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/#matrisa');
+});
+
+test('the first cube is large until the guess; then the picture steps back, and the paper keeps its room', async ({ page }) => {
+  const size = async () => (await page.locator('.matrix-stage .cube, .matrix-scene .cube').first().boundingBox())?.width ?? 0;
+  expect(await size()).toBeGreaterThan(120);
+  await expect(page.locator('.tip')).toContainText('Jogap bereniňden soň');
+  await choices(page).first().click();
+  await expect(page.getByRole('slider')).toHaveValue('100');
+  await expect(page.locator('.tip')).toContainText('Süýşüriji');
 });
 
 test('opens with a task: the matrix is given and the slider waits for the guess', async ({ page }) => {

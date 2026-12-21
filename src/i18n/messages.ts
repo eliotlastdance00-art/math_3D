@@ -66,6 +66,8 @@ export interface Messages {
     play: string;
     turnLabel: string;
     tip: string;
+    /** Before the guess the slider is locked, so the hint does not send anyone to it. */
+    tipTask: string;
     modeGroup: string;
     modes: { task: string; free: string };
     ask: { volume: string; flat: string; mirror: string; arrow: (basis: string) => string };
@@ -81,6 +83,8 @@ export interface Messages {
     explain: {
       volume: (det: string, factor: string) => string;
       volumeFlat: string;
+      /** |det A| = 1. */
+      volumeSame: (det: string) => string;
       mirrorNote: string;
       notFlat: (det: string) => string;
       notMirror: (det: string) => string;
@@ -98,6 +102,7 @@ export interface Messages {
       det: (det: string) => string;
       volume: (factor: string) => string;
       volumeFlat: string;
+      volumeSame: string;
       shape: { flat: string; mirror: string; kept: string };
       columns: string;
     };
@@ -118,7 +123,7 @@ export interface Messages {
     levelNote: (c: string) => string;
     levelNone: (c: string) => string;
     /** `axis` is x or y; `angle` is α for x and β for y, as in the book. */
-    slope: (axis: string, angle: string, point: string, value: string) => string;
+    slope: (axis: string, angle: string, point: string, is: string, value: string) => string;
     trend: { up: (axis: string) => string; down: (axis: string) => string; flat: (axis: string) => string };
     noSlope: string;
     /** Task mode: `point` is written as (x₀; y₀). */

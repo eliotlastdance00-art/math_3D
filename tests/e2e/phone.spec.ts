@@ -205,3 +205,19 @@ for (const size of [{ width: 844, height: 390 }, { width: 640, height: 400 }, { 
     }
   });
 }
+
+for (const code of ['TK', 'RU', 'EN']) {
+  test(`on a phone the menu is one row and the open tool is in sight, ${code}`, async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto('/#ahtimallyk');
+    await page.getByRole('button', { name: new RegExp(`^${code}`) }).click();
+    await page.goto('/#kesik');
+    await page.goto('/#ahtimallyk');
+    const links = page.getByRole('navigation').getByRole('link');
+    const tops = await links.evaluateAll((all) => new Set(all.map((a) => a.getBoundingClientRect().top)).size);
+    expect(tops).toBe(1);
+    await expect(page.locator('.tools [aria-current]')).toBeInViewport({ ratio: 1 });
+    await links.first().focus();
+    await expect(links.first()).toBeInViewport({ ratio: 1 });
+  });
+}

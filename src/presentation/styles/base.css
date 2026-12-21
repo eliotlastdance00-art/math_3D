@@ -215,6 +215,8 @@ button {
   margin-top: 8px;
 }
 .matrix-name {
+  /* As tall as the letters under the columns, so "A =" stands level with the middle row. */
+  margin-bottom: 32px;
   font-size: 26px;
   font-weight: 700;
 }
@@ -740,6 +742,22 @@ figcaption strong {
   }
   .site-header {
     padding: 8px 16px;
+  }
+  /* One row, so the picture stays high on the screen: what does not fit is a swipe away. */
+  .site-header .tools {
+    position: relative;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 0 -16px;
+    padding: 0 10px;
+  }
+  .site-header .tools a {
+    padding: 0 6px;
+    font-size: 15px;
+  }
+  .site-header .tools a:focus-visible {
+    outline-offset: -3px;
   }
   .canvas {
     flex: none;

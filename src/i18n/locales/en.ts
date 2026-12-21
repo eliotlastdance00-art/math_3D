@@ -61,6 +61,7 @@ export const en: Messages = {
     play: 'Show the change',
     turnLabel: 'Turn the picture: use the arrow keys',
     tip: 'Turn the picture. Use the slider to go from the first cube to the new one.',
+    tipTask: 'Turn the picture. After your guess you will see the cube change.',
     modeGroup: 'Mode',
     modes: { task: 'Task', free: 'Free' },
     ask: {
@@ -91,6 +92,7 @@ export const en: Messages = {
     explain: {
       volume: (det, factor) => `det A = ${det}, so the volume is multiplied by |det A| = ${factor}.`,
       volumeFlat: 'det A = 0: the cube goes flat and has no volume left.',
+      volumeSame: (det) => `det A = ${det}, so the volume stays the same.`,
       mirrorNote: 'det A is negative, so the cube turns inside out, like a mirror image.',
       notFlat: (det) => `det A = ${det}, not zero: the cube does not go flat.`,
       notMirror: (det) => `det A = ${det} is positive: the cube is not mirrored.`,
@@ -110,6 +112,7 @@ export const en: Messages = {
       det: (det) => `1. det A = ${det}.`,
       volume: (factor) => `2. The volume is multiplied by |det A| = ${factor}.`,
       volumeFlat: '2. No volume is left: det A = 0.',
+      volumeSame: '2. The volume stays the same: |det A| = 1.',
       shape: {
         flat: '3. The cube becomes flat.',
         mirror: '3. Not flat. det A < 0, so the cube is turned inside out, as in a mirror.',
@@ -149,11 +152,11 @@ export const en: Messages = {
     },
     levelNote: (c) => `The cut is carried down to the xy plane: it is the level curve f(x, y) = ${c}.`,
     levelNone: (c) => `The plane z = ${c} does not meet the surface: there is no level curve f(x, y) = ${c}.`,
-    slope: (axis, angle, point, value) => `At A${point}, f′${axis} = tan ${angle} ≈ ${value}.`,
+    slope: (axis, angle, point, is, value) => `At A${point}, f′${axis} = tan ${angle} ${is} ${value}.`,
     trend: {
       up: (axis) => `The tangent rises: as ${axis} grows, the function grows.`,
       down: (axis) => `The tangent falls: as ${axis} grows, the function decreases.`,
-      flat: (axis) => `The tangent is parallel to the ${axis}-axis: the function does not change this way.`,
+      flat: (axis) => `The tangent is parallel to the ${axis}-axis.`,
     },
     noSlope: 'Here the function is not defined, or the partial derivative does not exist.',
     ask: {

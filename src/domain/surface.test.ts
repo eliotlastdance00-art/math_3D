@@ -16,6 +16,30 @@ describe('partial derivatives', () => {
   it('are NaN where the function is not defined nearby', () => {
     expect(partialX((x) => Math.sqrt(x), 0, 0)).toBeNaN();
   });
+
+  it('are NaN at a corner, where the slopes from the two sides differ', () => {
+    const cone = (x: number, y: number) => Math.sqrt(x * x + y * y);
+    expect(partialX(cone, 0, 0)).toBeNaN();
+    expect(partialY(cone, 0, 0)).toBeNaN();
+    expect(partialX((x) => Math.abs(x), 0, 1)).toBeNaN();
+    expect(partialX((x) => Math.abs(x), 0.1, 1)).toBeCloseTo(1, 6);
+    // One step of the slider away from the tip the cone is smooth.
+    expect(partialX(cone, 0.1, 0)).toBeCloseTo(1, 6);
+    expect(partialY(cone, 0.1, 0)).toBeCloseTo(0, 6);
+  });
+
+  it('are NaN where the tangent is vertical, and at a hole', () => {
+    expect(partialX((x) => Math.cbrt(x), 0, 0)).toBeNaN();
+    expect(partialX((x) => Math.sqrt(Math.abs(x)), 0, 0)).toBeNaN();
+    expect(partialX((x) => (x * x) / x, 0, 0)).toBeNaN();
+  });
+
+  it('are kept for smooth functions, however steep or wavy', () => {
+    expect(partialX((x) => Math.sin(100 * x), 0, 0)).toBeCloseTo(100, 1);
+    expect(partialX((x) => Math.exp(5 * x), 2, 0) / (5 * Math.exp(10))).toBeCloseTo(1, 5);
+    expect(partialX((x) => x ** 3, 0, 0)).toBeCloseTo(0, 6);
+    expect(partialX(() => 3, 0, 0)).toBe(0);
+  });
 });
 
 describe('sampleGrid', () => {

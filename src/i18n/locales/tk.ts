@@ -61,6 +61,7 @@ export const tk: Messages = {
     play: 'Geçişi görkez',
     turnLabel: 'Suraty aýlamak: ok düwmelerini ulan',
     tip: 'Suraty aýla. Süýşüriji bilen başky kubdan täze kuba geç.',
+    tipTask: 'Suraty aýla. Jogap bereniňden soň kubuň üýtgeýşini görersiň.',
     modeGroup: 'Tertip',
     modes: { task: 'Ýumuş', free: 'Erkin' },
     ask: {
@@ -91,6 +92,7 @@ export const tk: Messages = {
     explain: {
       volume: (det, factor) => `det A = ${det}, şonuň üçin göwrüm |det A| = ${factor} esse üýtgeýär.`,
       volumeFlat: 'det A = 0: kub ýasy bolýar, göwrümi galmaýar.',
+      volumeSame: (det) => `det A = ${det}, şonuň üçin göwrüm üýtgemeýär.`,
       mirrorNote: 'det A otrisatel bolany üçin kub aýna şekili ýaly öwrülýär: içi daşyna çykýar.',
       notFlat: (det) => `det A = ${det}, nola deň däl: kub ýasy bolmaýar.`,
       notMirror: (det) => `det A = ${det} položitel: kub aýna şekili ýaly öwrülmeýär.`,
@@ -110,6 +112,7 @@ export const tk: Messages = {
       det: (det) => `1. det A = ${det}.`,
       volume: (factor) => `2. Göwrüm |det A| = ${factor} esse üýtgeýär.`,
       volumeFlat: '2. Göwrüm galmaýar: det A = 0.',
+      volumeSame: '2. Göwrüm üýtgemeýär: |det A| = 1.',
       shape: {
         flat: '3. Kub ýasy bolýar.',
         mirror: '3. Ýasy bolmaýar. det A < 0, şonuň üçin aýna şekili ýaly öwrülýär.',
@@ -149,11 +152,11 @@ export const tk: Messages = {
     },
     levelNote: (c) => `Kesik aşakdaky xy tekizlige geçirildi: bu f(x, y) = ${c} dereje çyzygy.`,
     levelNone: (c) => `z = ${c} tekizlik üsti kesmeýär: f(x, y) = ${c} dereje çyzygy ýok.`,
-    slope: (axis, angle, point, value) => `A${point} nokatda f′${axis} = tg ${angle} ≈ ${value}.`,
+    slope: (axis, angle, point, is, value) => `A${point} nokatda f′${axis} = tg ${angle} ${is} ${value}.`,
     trend: {
       up: (axis) => `Galtaşýan ýokary galýar: ${axis} ulaldygyça funksiýa artýar.`,
       down: (axis) => `Galtaşýan aşak düşýär: ${axis} ulaldygyça funksiýa kemelýär.`,
-      flat: (axis) => `Galtaşýan O${axis} okuna paralel: bu ugurda funksiýa üýtgemeýär.`,
+      flat: (axis) => `Galtaşýan O${axis} okuna paralel.`,
     },
     noSlope: 'Bu nokatda funksiýa kesgitlenmedik ýa-da hususy önüm ýok.',
     ask: {

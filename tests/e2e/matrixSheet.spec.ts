@@ -24,7 +24,7 @@ test.beforeEach(async ({ page }) => {
 test('the task sheet carries the matrix on the screen and the four questions', async ({ page }) => {
   await freeWith(page, MIRRORED);
   const sheet = page.getByRole('img', { name: /^Ýumuş / });
-  await expect(sheet).toHaveAccessibleName(/A-nyň setirleri: \(1; 0; 1\), \(0; 2; 0\), \(0; 0; -1\)\./);
+  await expect(sheet).toHaveAccessibleName(/A-nyň setirleri: \(1; 0; 1\), \(0; 2; 0\), \(0; 0; −1\)\./);
   await expect(sheet).toHaveAccessibleName(/1\. det A-ny hasapla\. .*4\. A·i, A·j, A·k-ny tap/);
   // The questions do not give the answer away.
   await expect(sheet).not.toHaveAccessibleName(/det A = /);
@@ -49,7 +49,7 @@ test('the answer answers each question, for each kind of matrix', async ({ page 
   // The answer draws the arrows where the matrix takes them, the task where they start.
   expect(await tips(answer(page))).not.toEqual(unit);
   await expect(answer(page)).toHaveAccessibleName(
-    /1\. det A = -2\. 2\. Göwrüm \|det A\| = 2 esse üýtgeýär\. 3\. Ýasy bolmaýar\. det A < 0.* A·i = \(1; 0; 0\) A·j = \(0; 2; 0\) A·k = \(1; 0; -1\)$/,
+    /1\. det A = −2\. 2\. Göwrüm \|det A\| = 2 esse üýtgeýär\. 3\. Ýasy bolmaýar\. det A < 0.* A·i = \(1; 0; 0\) A·j = \(0; 2; 0\) A·k = \(1; 0; −1\)$/,
   );
   const picker = page.getByRole('combobox', { name: 'Taýýar mysallar' });
   await picker.selectOption({ label: 'xy tekizligine proýeksiýa' });
@@ -133,7 +133,7 @@ test('in every language the longest texts and numbers stay on the paper', async 
     await page.getByRole('button', { name: new RegExp(`^${code}`) }).click();
     expect(await outside(task(page)), `${code}, task`).toEqual([]);
     await button(page, showAnswer).click();
-    await expect(answer(page)).toHaveAccessibleName(/-9,5|-9\.5/);
+    await expect(answer(page)).toHaveAccessibleName(/−9,5|−9\.5/);
     expect(await outside(answer(page)), `${code}, answer`).toEqual([]);
     await button(page, showTask).click();
   }

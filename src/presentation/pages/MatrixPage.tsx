@@ -48,7 +48,7 @@ export function MatrixPage() {
             onPlay={model.replay}
             disabled={!model.canScrub}
           />
-          <p className="tip">{m.matrix.tip}</p>
+          <p className="tip">{model.canScrub ? m.matrix.tip : m.matrix.tipTask}</p>
         </div>
         <main>
           <h1>{m.matrix.heading}</h1>
@@ -80,8 +80,8 @@ export function MatrixPage() {
       <Worksheets
         about={m.matrix.sheet.about}
         files={{ task: 'matrisa-yumus.png', answer: 'matrisa-jogap.png' }}
-        task={(ref) => <MatrixTaskSheet ref={ref} matrix={model.matrix} frame={model.frame} view={model.view} />}
-        answer={(ref) => <MatrixAnswerSheet ref={ref} matrix={model.matrix} frame={model.frame} view={model.view} />}
+        task={(ref) => <MatrixTaskSheet ref={ref} matrix={model.matrix} frame={model.fullFrame} view={model.view} />}
+        answer={(ref) => <MatrixAnswerSheet ref={ref} matrix={model.matrix} frame={model.fullFrame} view={model.view} />}
       />
     </>
   );

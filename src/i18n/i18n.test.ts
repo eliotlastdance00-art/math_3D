@@ -23,7 +23,7 @@ describe('formatNumber', () => {
 describe('formatExact', () => {
   it.each([
     [0.125, 'tk', '0,125'],
-    [-2, 'en', '-2'],
+    [-2, 'en', '−2'],
     [-0, 'ru', '0'],
     [13.5, 'en', '13.5'],
   ] as const)('%d in %s is %s', (value, language, expected) => {
@@ -60,7 +60,7 @@ describe('messages', () => {
       surfacePresets: surface.presets.label + surface.presets.own,
       ...Object.fromEntries(Object.entries(surface.cutAbout).map(([key, text]) => [`cutAbout.${key}`, text])),
       cutNames: Object.values(surface.cuts).join(''),
-      cutTexts: surface.levelNote('1') + surface.levelNone('9') + surface.slope('x', 'α', '(1; 2; 3)', '2') + surface.trend.up('x') + surface.trend.down('x') + surface.trend.flat('x'),
+      cutTexts: surface.levelNote('1') + surface.levelNone('9') + surface.slope('x', 'α', '(1; 2; 3)', '=', '2') + surface.trend.up('x') + surface.trend.down('x') + surface.trend.flat('x'),
       ...Object.fromEntries(Object.entries(surface.presets.names).map(([key, text]) => [`surface.${key}`, text])),
       ...Object.fromEntries(Object.entries(sequence).filter(([, text]) => typeof text === 'string').map(([key, text]) => [`sequence.${key}`, text])),
       sequenceTexts:
@@ -111,7 +111,7 @@ describe('messages', () => {
       presetLabel: matrix.presets.label + matrix.presets.own,
       ...matrix.presets.names,
       verdicts: matrix.right('X') + matrix.wrong('X') + matrix.yourGuess('X'),
-      explained: matrix.explain.volume('-2', '2') + matrix.explain.notFlat('2') + matrix.explain.notMirror('2') + matrix.explain.arrow('k', 3, '(1; 2; 3)'),
+      explained: matrix.explain.volume('−2', '2') + matrix.explain.volumeSame('1') + matrix.explain.notFlat('2') + matrix.explain.notMirror('2') + matrix.explain.arrow('k', 3, '(1; 2; 3)'),
       ...Object.fromEntries(Object.entries(matrix.sheet).filter(([, text]) => typeof text === 'string').map(([key, text]) => [`matrixSheet.${key}`, text])),
       ...Object.fromEntries(matrix.sheet.questions.map((text, i) => [`question${i}`, text])),
       ...Object.fromEntries(Object.entries(matrix.sheet.shape).map(([key, text]) => [`shape.${key}`, text])),
