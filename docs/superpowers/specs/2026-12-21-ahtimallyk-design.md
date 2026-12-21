@@ -20,7 +20,7 @@ Senesi: 2026-12-21. Ýagdaýy: **tassyklandy** (2026-12-21), nusga görkezilende
 ## 2. Iki kesgitleme bir ekranda
 
 1. **Klassyky:** P(A) = m/n [1, sah. 24]. 3D kub.
-2. **Statistiki:** otnositel ýygylyk W(A) = m/n, m wakanyň ýüze çykan synaglarynyň sany, n ähli synaglar [1, sah. 24]. Synag köpeldigiçe W bir sana ymtylýar, şol sana ähtimallyk diýilýär [2, sah. 12]. "Okla" düwmesi 10, 100, 1000 gezek oklaýar, W çyzygy P çyzygyna ýakynlaşýar.
+2. **Statistiki:** otnositel ýygylyk W(A) = m/n, m wakanyň ýüze çykan synaglarynyň sany, n ähli synaglar [1, sah. 24]. Synag köpeldigiçe W bir sana ymtylýar, şol sana ähtimallyk diýilýär [2, sah. 12]. "Okla" düwmesi 1, 10, 100, 1000 gezek (iň köp 10 000) oklaýar, W çyzygy P çyzygyna ýakynlaşýar.
 
 Bu suratda W-niň çyzygy Yzygiderlikdäki ýaly görünýär. Tapawudy: ýakynlaşmak hökman däl-de, örän ähtimal. Şonuň üçin gural "n₀" görkezmeýär we "hökman girýär" diýmeýär.
 
@@ -29,7 +29,7 @@ Bu suratda W-niň çyzygy Yzygiderlikdäki ýaly görünýär. Tapawudy: ýakynl
 Beýleki gurallaryň tertibi: çepde surat (aýlanýar), sagda panel, telefonda surat ýokarda.
 
 - **Surat:** netijeleriň kuby. Wakanyň netijeleri uly we reňkli, galanlary kiçijik, içi görünýär.
-- **Erkin tertip:** zat (kubjagaz ýa-da teňňe), sany (1, 2, 3), waka (jemi = s; hiç bolmanda bir 6; hemmesi deň; hemmesi jübüt). Teňňede: k gezek san düşmegi; hiç bolmanda bir gezek san.
+- **Erkin tertip:** zat (kubjagaz ýa-da teňňe), sany (1, 2, 3), waka (jemi = s; hiç bolmanda bir 6; hemmesi deň; hemmesi jübüt). Teňňede (taraplary san we şekil [2, sah. 10]): k gezek san düşmegi; hiç bolmanda bir san; hemmesinde deň tarap.
 - **Netije:** m, n, P(A) = m/n, onluk görnüşi.
 - **Tejribe:** oklamak düwmeleri, W(A) we grafigi.
 

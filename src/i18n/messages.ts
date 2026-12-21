@@ -1,5 +1,5 @@
 import type { SurfacePresetName } from '../application/surfacePresets';
-import type { Dice, EventKind } from '../application/diceEvents';
+import type { CoinEventKind, Count, EventKind, Thing } from '../application/chanceEvents';
 import type { SequencePresetName } from '../application/sequencePresets';
 import type { Verdict } from '../application/sequenceTask';
 import type { Monotony } from '../domain/sequence';
@@ -199,18 +199,41 @@ export interface Messages {
   chance: {
     pageTitle: string;
     heading: string;
-    /** What a small cube is, for one, two and three dice. */
-    intro: Record<Dice, string>;
+    /** What a small cube is, for one, two and three dice or coins. */
+    intro: Record<Thing, Record<Count, string>>;
     tip: string;
-    diceGroup: string;
-    dice: Record<Dice, string>;
+    thingGroup: string;
+    things: Record<Thing, string>;
+    countGroup: string;
+    counts: Record<Thing, Record<Count, string>>;
+    /** One letter for each side of the coin: the other side, then the one that is counted. */
+    coinSides: readonly [string, string];
     eventLabel: string;
-    events: Record<EventKind, string>;
+    events: { die: Record<EventKind, string>; coin: Record<CoinEventKind, string> };
     /** With one die there is no sum and no "all". */
     oneDie: { sum: string; even: string };
-    counts: (m: string, n: string) => string;
+    /** Beside the slider: how many coins show the counted side. */
+    times: string;
+    mn: (m: string, n: string) => string;
     /** Where the event's cubes stand, and so how to count them. */
-    why: Record<Dice, Record<EventKind, string>>;
+    why: {
+      die: Record<Count, Record<EventKind, string>>;
+      /** `list` is the outcomes of the event. */
+      coin: { sum: (list: string) => string; order: string; any: (n: string, m: string) => string; same: string };
+    };
+    experiment: {
+      heading: string;
+      about: string;
+      group: string;
+      throws: (times: string) => string;
+      clear: string;
+      result: (thrown: string, hits: string) => string;
+      last: (outcome: string) => string;
+      /** What the frequency does, and that it is not bound to. */
+      note: string;
+      most: (most: string) => string;
+      graphLabel: string;
+    };
   };
   sheet: {
     link: string;

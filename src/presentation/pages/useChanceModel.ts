@@ -1,34 +1,60 @@
 import { useCallback, useMemo, useState } from 'react';
-import { eventsFor, FIRST_SUM, type Dice, type EventKind } from '../../application/diceEvents';
-import { happens, outcomes, probability, type DiceEvent, type Outcome } from '../../domain/probability';
+import {
+  eventOf,
+  eventsFor,
+  FIRST_SUM,
+  throwMore,
+  VALUES,
+  type Count,
+  type EventKind,
+  type Thing,
+} from '../../application/chanceEvents';
+import { frequencies, happens, outcomes, probability, type Outcome } from '../../domain/probability';
 import type { View } from '../scene/view';
 
 const START_VIEW: View = { yaw: -0.6, pitch: 0.42 };
 
-/** The dice, the event and how the picture is turned. */
+/** What is thrown, the event, the throws so far and how the picture is turned. */
 export function useChanceModel() {
   const [view, turnTo] = useState(START_VIEW);
-  const [dice, setDice] = useState<Dice>('3');
+  const [thing, setThing] = useState<Thing>('die');
+  const [count, setCount] = useState<Count>('3');
   const [kind, chooseEvent] = useState<EventKind>('sum');
-  const [sum, chooseSum] = useState(FIRST_SUM['3']);
-  const count = Number(dice);
-  const event = useMemo<DiceEvent>(() => (kind === 'sum' ? { kind, sum } : { kind }), [kind, sum]);
+  const [sum, chooseSum] = useState(FIRST_SUM.die['3']);
+  const [thrown, setThrown] = useState<readonly Outcome[]>([]);
+  const event = useMemo(() => eventOf(thing, kind, sum), [thing, kind, sum]);
+  const box = useMemo(() => ({ count: Number(count), values: VALUES[thing] }), [thing, count]);
+  const all = useMemo(() => outcomes(box.values, box.count), [box]);
+
+  /** Other things are another experiment. The event stays when it still makes sense. */
+  function take(nextThing: Thing, nextCount: Count) {
+    if (nextThing === thing && nextCount === count) return;
+    setThing(nextThing);
+    setCount(nextCount);
+    chooseSum(FIRST_SUM[nextThing][nextCount]);
+    if (!eventsFor(nextThing, nextCount).includes(kind)) chooseEvent('sum');
+    setThrown([]);
+  }
+
   return {
     view,
     turnTo,
-    dice,
+    thing,
+    count,
     kind,
     sum,
-    all: useMemo(() => outcomes(count), [count]),
+    box,
+    all,
     isInside: useCallback((outcome: Outcome) => happens(event, outcome), [event]),
-    chance: useMemo(() => probability(event, count), [event, count]),
+    chance: useMemo(() => probability(event, all), [event, all]),
     chooseEvent,
     chooseSum,
-    /** The event stays when it still makes sense; a sum starts again from the middle. */
-    chooseDice: (next: Dice) => {
-      setDice(next);
-      chooseSum(FIRST_SUM[next]);
-      if (!eventsFor(next).includes(kind)) chooseEvent('sum');
-    },
+    chooseThing: (next: Thing) => take(next, count),
+    chooseCount: (next: Count) => take(thing, next),
+    /** The same throws are counted anew for another event: nothing has to be thrown again. */
+    path: useMemo(() => frequencies(thrown, event), [thrown, event]),
+    last: thrown.at(-1) ?? null,
+    throwTimes: (times: number) => setThrown([...thrown, ...throwMore(thing, count, times, thrown.length, Math.random)]),
+    clear: () => setThrown([]),
   };
 }

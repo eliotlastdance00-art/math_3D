@@ -79,11 +79,17 @@ describe('messages', () => {
       ...Object.fromEntries(Object.entries(sequence.presets.names).map(([key, text]) => [`sequence.${key}`, text])),
       ...Object.fromEntries(Object.entries(chance).filter(([, text]) => typeof text === 'string').map(([key, text]) => [`chance.${key}`, text as string])),
       ...Object.fromEntries(
-        [chance.intro, chance.dice, chance.events, chance.oneDie, ...Object.values(chance.why)].flatMap((group, i) =>
-          Object.entries(group).map(([key, text]) => [`chance.${i}.${key}`, text]),
+        [chance.intro.die, chance.intro.coin, chance.things, chance.counts.die, chance.counts.coin, chance.events.die, chance.events.coin, chance.oneDie, ...Object.values(chance.why.die)].flatMap(
+          (group, i) => Object.entries(group).map(([key, text]) => [`chance.${i}.${key}`, text]),
         ),
       ),
-      chanceCounts: chance.counts('27', '216'),
+      ...Object.fromEntries(
+        Object.entries({ ...chance.why.coin, ...chance.experiment }).map(([key, text]) => [
+          `chanceText.${key}`,
+          typeof text === 'string' ? text : (text as (...values: string[]) => string)('8', '7'),
+        ]),
+      ),
+      chanceCounts: chance.mn('27', '216'),
       entry: matrix.entryLabel(2, 3),
       ...matrix.modes,
       ...Object.fromEntries(Object.entries(matrix.ask).map(([key, ask]) => [`ask.${key}`, typeof ask === 'string' ? ask : ask('k')])),

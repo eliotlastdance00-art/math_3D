@@ -933,3 +933,82 @@ textarea.formula-text {
   font-size: 22px;
   font-weight: 700;
 }
+.outcome-scene .last-throw {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3px;
+}
+/* The panel is longer than the screen: the cube stays in sight while one throws. */
+@media (min-width: 761px) and (min-height: 560px) {
+  .chance-page .stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    align-self: start;
+  }
+}
+.experiment {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+.experiment h2 {
+  font-size: 22px;
+  line-height: 1.2;
+}
+.throws {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.throws button {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  background: none;
+  font-weight: 600;
+}
+.throws button:active {
+  background: var(--ink);
+  color: var(--ground);
+}
+.throws [aria-disabled='true'] {
+  border-color: var(--line);
+  color: var(--ink-soft);
+  cursor: default;
+}
+.throws .clear {
+  border-color: transparent;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.frequency {
+  height: 180px;
+}
+.frequency-graph text {
+  fill: var(--ink-soft);
+  font-size: 13px;
+  dominant-baseline: central;
+}
+.frequency-graph .grid line {
+  stroke: var(--line);
+}
+.frequency-graph .probability {
+  stroke: var(--ink);
+  stroke-width: 2px;
+  stroke-dasharray: 7 5;
+}
+.frequency-graph .probability-name {
+  fill: var(--ink);
+  font-weight: 600;
+}
+.frequency-graph polyline {
+  fill: none;
+  stroke: var(--cut);
+  stroke-width: 2.5px;
+  stroke-linejoin: round;
+}
+.frequency-graph .first {
+  fill: var(--cut);
+}
