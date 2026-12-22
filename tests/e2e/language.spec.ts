@@ -26,13 +26,13 @@ const heading = {
 };
 
 test('opens in Turkmen', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/#kesik');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(heading.tk);
   await expect(page.locator('html')).toHaveAttribute('lang', 'tk');
 });
 
 test('switches to Russian and remembers it', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/#kesik');
   await page.getByRole('button', { name: /^RU/ }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(heading.ru);
   await expect(page).toHaveTitle(/рассеки тело/);
@@ -42,7 +42,7 @@ test('switches to Russian and remembers it', async ({ page }) => {
 });
 
 test('works from the keyboard', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/#kesik');
   await page.getByRole('button', { name: /^EN/ }).focus();
   await page.keyboard.press('Enter');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(heading.en);
@@ -57,7 +57,7 @@ test('works when the browser blocks storage', async ({ page }) => {
       },
     });
   });
-  await page.goto('/');
+  await page.goto('/#kesik');
   await page.getByRole('button', { name: /^EN/ }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(heading.en);
 });
@@ -65,7 +65,7 @@ test('works when the browser blocks storage', async ({ page }) => {
 for (const width of [360, 720, 1280]) {
   test(`fits a ${width} px screen in every language, before and after the cut`, async ({ page }) => {
     await page.setViewportSize({ width, height: 740 });
-    await page.goto('/');
+    await page.goto('/#kesik');
     await expect(page.getByRole('link', { name: 'Kesik' })).toHaveAttribute('aria-current', 'page');
     for (const code of ['TK', 'RU', 'EN']) {
       await page.getByRole('button', { name: new RegExp(`^${code}`) }).click();
@@ -113,7 +113,7 @@ test('asks no other host for anything, and the font loads', async ({ page, baseU
   page.on('request', (request) => {
     if (!request.url().startsWith(baseURL ?? '')) foreign.push(request.url());
   });
-  await page.goto('/');
+  await page.goto('/#kesik');
   await page.getByRole('button', { name: /^RU/ }).click();
   await page.evaluate(() => document.fonts.ready);
   for (const sample of ['a', 'ň', 'Ж']) {

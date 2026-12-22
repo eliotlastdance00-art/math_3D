@@ -285,6 +285,18 @@ export interface Messages {
     title: string;
     steps: Record<StepName, string>;
   };
+  /** The start page: what the site is and what each tool is for. */
+  home: {
+    heading: string;
+    intro: string;
+    about: Record<keyof Messages['tools'], string>;
+    /** Marks the tool the visitor had open last time. */
+    last: string;
+    /** Under the cube with a hexagonal cut. */
+    heroCaption: string;
+    /** The link under the picture, to the tool where it can be tried. */
+    tryIt: (tool: string) => string;
+  };
   /** Definitions and theorems, as the books give them, below each tool. */
   theory: {
     heading: string;

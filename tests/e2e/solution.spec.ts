@@ -25,7 +25,7 @@ for (const tool of TOOLS) {
 }
 
 test('Kesik: the open solution draws the diagonals and names the corners', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/#kesik');
   await page.locator('.guesses button').first().click();
   await expect(page.locator('.split')).toHaveCount(0);
   await solution(page).getByText('Çözülişi', { exact: true }).click();

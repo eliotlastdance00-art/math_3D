@@ -577,6 +577,193 @@ button {
   font-weight: 400;
 }
 
+/* The start page: one cut of a cube to begin with, then the five tools. */
+a.brand {
+  color: inherit;
+  text-decoration: none;
+}
+.start-page .hero {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 16px 24px 32px;
+}
+.start-page .hero svg {
+  width: min(100%, 440px);
+  height: auto;
+}
+.start-page figcaption {
+  max-width: 40ch;
+  text-align: center;
+  font-size: 15px;
+}
+.start-page figcaption a {
+  display: block;
+  width: fit-content;
+  margin: 2px auto 0;
+  padding: 10px 0;
+  font-weight: 600;
+  color: inherit;
+  text-underline-offset: 4px;
+}
+.cube-cut .face {
+  fill: var(--solid-high);
+  fill-opacity: 0.4;
+}
+.cube-cut .cut {
+  fill: var(--cut);
+  fill-opacity: 0.9;
+  stroke: var(--cut);
+  stroke-linejoin: round;
+}
+.cube-cut line {
+  stroke: var(--ink);
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.cube-cut .edges line {
+  stroke-width: 2.5;
+}
+.cube-cut .hidden-edges line {
+  stroke-width: 1.5;
+  stroke-dasharray: 5 5;
+  opacity: 0.55;
+}
+.start-page h1 {
+  color: var(--ink);
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 700;
+  line-height: 1.1;
+}
+.start-page .intro {
+  color: var(--ink-soft);
+}
+.tool-list {
+  display: grid;
+  gap: 4px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+/* The whole row is the tool's link (Heydon Pickering, Inclusive Components, "Cards"): the name
+   stays the link's only text, so a screen reader reads a short link. */
+.tool-entry {
+  position: relative;
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 16px;
+  align-items: start;
+  margin: 0 -12px;
+  padding: 12px;
+  border-radius: 14px;
+}
+.tool-entry:hover {
+  background: color-mix(in srgb, var(--field) 50%, transparent);
+}
+.tool-entry:has(a:focus-visible) {
+  outline: 3px solid var(--cut);
+  outline-offset: 0;
+}
+.tool-entry h2 {
+  font-size: 20px;
+  line-height: 1.2;
+}
+.tool-entry h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+.tool-entry h2 a:focus-visible {
+  outline: none;
+}
+.tool-entry h2 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.tool-entry:hover h2 a {
+  text-decoration: underline;
+}
+.tool-entry .question {
+  margin: 2px 0 4px;
+  font-weight: 600;
+}
+.tool-entry .last {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--ground);
+  font-size: 13px;
+  font-weight: 600;
+}
+.tool-picture {
+  width: 72px;
+  height: 72px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--field);
+}
+.tool-picture .before {
+  fill: none;
+  stroke: var(--ink-soft);
+  stroke-dasharray: 3 3;
+}
+.tool-picture .after {
+  fill: var(--solid-high);
+  fill-opacity: 0.5;
+  stroke: var(--solid-low);
+  stroke-width: 1.5;
+}
+.tool-picture .axis-i,
+.tool-picture .axis-j {
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.tool-picture .axis-i {
+  stroke: var(--axis-i);
+}
+.tool-picture .axis-j {
+  stroke: var(--axis-j);
+}
+.tool-picture .level {
+  fill: none;
+  stroke: var(--solid-low);
+  stroke-width: 2;
+}
+.tool-picture .point,
+.tool-picture .pip {
+  fill: var(--cut);
+}
+.tool-picture .pip {
+  fill: var(--ink);
+}
+.tool-picture .band {
+  fill: var(--solid-high);
+  opacity: 0.3;
+}
+.tool-picture .limit {
+  stroke: var(--ink);
+  stroke-dasharray: 4 3;
+}
+.tool-picture .die {
+  fill: var(--ground);
+  stroke: var(--edge);
+  stroke-width: 2;
+}
+@media (max-width: 760px) {
+  .start-page .hero {
+    padding: 8px 16px 24px;
+  }
+  .start-page .hero svg {
+    width: min(64%, 240px);
+  }
+}
+
 /* The worked solution: words, then the working on lines of its own */
 .solution summary {
   width: fit-content;

@@ -426,6 +426,20 @@ export const en: Messages = {
       compare: 'The sum with more outcomes comes up more often; if they are equal, so are the probabilities.',
     },
   },
+  home: {
+    heading: 'See the maths: predict first, then check',
+    intro: 'Five tools, each with a picture you can change yourself. You predict the answer first, then see it in the picture and read the solution. For teachers, every tool has a task sheet to print.',
+    about: {
+      kesik: 'Cut a cube, prism or pyramid with the plane through three points. Predict the shape of the cut, then see its true shape and area.',
+      matrisa: 'Type a 3×3 matrix and watch the cube stretch, turn or go flat. The determinant says how many times the volume changes.',
+      funksiya: 'Turn the surface z = f(x, y) and see its level curves, partial derivatives and tangent plane.',
+      yzygiderlik: 'See the terms on a graph and check the limit with an ε band: after index n₀ every term is inside it.',
+      ahtimallyk: 'Throw dice and coins and count every outcome. Predict the probability, then check it with many throws.',
+    },
+    last: 'Opened last',
+    heroCaption: 'A cut of a cube can be a hexagon: this plane goes through the midpoints of six edges.',
+    tryIt: (tool) => `Try it yourself: ${tool}`,
+  },
   theory: {
     heading: "Definitions and theorems",
     kinds: { definition: "Definition", theorem: "Theorem", axiom: "Axiom", consequence: "Consequence" },

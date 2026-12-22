@@ -10,7 +10,7 @@ export async function centreOf(page: Page, name: string) {
 }
 
 export async function open(page: Page) {
-  await page.goto('/');
+  await page.goto('/#kesik');
   await expect(point(page, 'P')).toBeVisible();
   await expect(page.locator('canvas')).toBeVisible();
 }

@@ -426,6 +426,20 @@ export const tk: Messages = {
       compare: 'Netijesi köp bolan jem köp düşer; deň bolsa, ähtimallyklary hem deň.',
     },
   },
+  home: {
+    heading: 'Matematikany gör: ilki çakla, soň barla',
+    intro: 'Bäş gural, her birinde özüň üýtgedip bolýan surat. Ilki jogaby çaklaýarsyň, soň suratda görýärsiň we çözülişini okaýarsyň. Mugallym üçin her guralda çap edip bolýan ýumuş kagyzy bar.',
+    about: {
+      kesik: 'Kuby, prizmany ýa-da piramidany üç nokadyň üstünden geçýän tekizlik bilen kes. Kesigiň şeklini çakla, soň hakyky şekilini we meýdanyny gör.',
+      matrisa: '3×3 matrisany ýaz we kubuň nähili süýnýändigini, aýlanýandygyny ýa-da tekiz bolýandygyny gör. Kesgitleýji göwrümiň näçe esse üýtgeýändigini aýdýar.',
+      funksiya: 'z = f(x, y) üstüni aýla, onuň derejeli çyzyklaryny, hususy önümlerini we galtaşýan tekizligini gör.',
+      yzygiderlik: 'Agzalary grafikde gör we predeli ε zolagy bilen barla: n₀ belgiden soňky ähli agzalar zolagyň içinde.',
+      ahtimallyk: 'Oýun kublaryny we teňňeleri oklap, ähli netijeleri sana. Ähtimallygy çakla, soň köp oklamak bilen barla.',
+    },
+    last: 'Soňky açylan',
+    heroCaption: 'Kubuň kesigi altyburçluk hem bolup biler: bu tekizlik alty gapyrganyň ortasyndan geçýär.',
+    tryIt: (tool) => `${tool} guralynda özüň barla`,
+  },
   theory: {
     heading: "Kesgitlemeler we teoremalar",
     kinds: { definition: "Kesgitleme", theorem: "Teorema", axiom: "Aksioma", consequence: "Netije" },

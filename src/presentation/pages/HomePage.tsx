@@ -1,70 +1,54 @@
-import { useRef } from 'react';
+import { useState } from 'react';
 import { useI18n } from '../../i18n/I18nProvider';
-import { SolidPicker } from '../molecules/SolidPicker';
-import { SizeFields } from '../molecules/SizeFields';
-import { CutPanel } from '../organisms/CutPanel';
-import { CutStage } from '../organisms/CutStage';
+import { CubeCut } from '../atoms/CubeCut';
+import { ToolPicture } from '../atoms/ToolPicture';
+import { loadTool, TOOLS, type Tool } from '../navigation/tools';
 import { SiteHeader } from '../organisms/SiteHeader';
-import { Theory } from '../organisms/Theory';
-import { Worksheets } from '../organisms/Worksheets';
-import { AnswerSheet } from '../worksheet/AnswerSheet';
-import { TaskSheet } from '../worksheet/TaskSheet';
-import { useCutModel } from './useCutModel';
+import { HEXAGON } from '../scene/cubePicture';
 
+/** The start page: one surprising cut to begin with, and the five tools, each with what it does. */
 export function HomePage() {
   const { m } = useI18n();
-  const { solid, points, view, gap, result, ...model } = useCutModel();
-  const { kind } = solid.spec;
-  const stage = useRef<HTMLDivElement>(null);
-
-  // On a phone the buttons are below the drawing: bring it into sight when it changes.
-  const showStage = () => stage.current?.scrollIntoView({ block: 'nearest' });
-  const guess = (sides: number) => {
-    showStage();
-    model.guess(sides);
-  };
-  const nextTask = () => {
-    showStage();
-    model.nextTask();
+  const h = m.home;
+  const [last] = useState(() => loadTool(() => window.localStorage));
+  const questions: Record<Tool, string> = {
+    kesik: m.heading,
+    matrisa: m.matrix.heading,
+    funksiya: m.surface.heading,
+    yzygiderlik: m.sequence.heading,
+    ahtimallyk: m.chance.heading,
   };
 
   return (
-    <>
-      <div className="home">
-        <div className="stage">
-          <SiteHeader tool="kesik" />
-          <SolidPicker label={m.solidGroup} names={m.solids} value={kind} onChange={model.start} />
-          <CutStage
-            ref={stage}
-            solid={solid}
-            points={points}
-            pieces={result}
-            gap={gap}
-            view={view}
-            onPoints={model.movePoints}
-            onView={model.turnTo}
-          />
-          <SizeFields key={kind} spec={solid.spec} onChange={model.resize} />
-          <p className="tip">{m.tip}</p>
-        </div>
-        <main>
-          <h1>{m.heading}</h1>
-          <CutPanel
-            kind={kind}
-            result={result}
-            onGuess={guess}
-            onApart={model.setApart}
-            onNewTask={nextTask}
-          />
-          <Theory tool="kesik" />
-        </main>
+    <div className="home start-page">
+      <div className="stage">
+        <SiteHeader tool={null} />
+        <figure className="hero">
+          <CubeCut cut={HEXAGON} size={320} />
+          <figcaption>
+            {h.heroCaption} <a href="#kesik">{h.tryIt(m.tools.kesik)}</a>
+          </figcaption>
+        </figure>
       </div>
-      <Worksheets
-        about={m.sheet.about}
-        files={{ task: 'kesik-yumus.png', answer: 'kesik-jogap.png' }}
-        task={(ref) => <TaskSheet ref={ref} solid={solid} points={points} view={view} />}
-        answer={(ref) => <AnswerSheet ref={ref} solid={solid} points={points} view={view} />}
-      />
-    </>
+      <main>
+        <h1>{h.heading}</h1>
+        <p className="intro">{h.intro}</p>
+        <ul className="tool-list">
+          {TOOLS.map((tool) => (
+            <li key={tool} className="tool-entry">
+              <ToolPicture tool={tool} />
+              <div>
+                <h2>
+                  <a href={`#${tool}`}>{m.tools[tool]}</a>
+                </h2>
+                <p className="question">{questions[tool]}</p>
+                <p>{h.about[tool]}</p>
+                {tool === last && <p className="last">{h.last}</p>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </main>
+    </div>
   );
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { loadTool, saveTool, toolFromHash } from './tools';
+import { loadTool, pageFromHash, saveTool, toolFromHash } from './tools';
 
 function memoryStorage(): Storage {
   const items = new Map<string, string>();
@@ -24,20 +24,27 @@ describe('tools', () => {
     }
   });
 
-  it('remembers the last tool and falls back to Kesik 3D', () => {
+  it('reads the start page from an address without a tool', () => {
+    expect(pageFromHash('')).toBe('home');
+    expect(pageFromHash('#')).toBe('home');
+    expect(pageFromHash('#funksiya')).toBe('funksiya');
+    expect(pageFromHash('#worksheet')).toBeNull();
+  });
+
+  it('remembers the last tool, and none before the first', () => {
     const storage = memoryStorage();
-    expect(loadTool(() => storage)).toBe('kesik');
+    expect(loadTool(() => storage)).toBeNull();
     saveTool(() => storage, 'matrisa');
     expect(loadTool(() => storage)).toBe('matrisa');
     storage.setItem('math3d.tool', 'other');
-    expect(loadTool(() => storage)).toBe('kesik');
+    expect(loadTool(() => storage)).toBeNull();
   });
 
   it('works when storage is blocked', () => {
     const blocked = (): Storage => {
       throw new DOMException('blocked', 'SecurityError');
     };
-    expect(loadTool(blocked)).toBe('kesik');
+    expect(loadTool(blocked)).toBeNull();
     expect(() => saveTool(blocked, 'matrisa')).not.toThrow();
   });
 });

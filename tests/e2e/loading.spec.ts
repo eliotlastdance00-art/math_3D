@@ -29,7 +29,7 @@ test('can be used while the 3D scene is still on its way', async ({ page }) => {
     await arrived;
     await route.continue();
   });
-  await page.goto('/');
+  await page.goto('/#kesik');
   await useFlat(page);
   arrive();
   await expect(page.locator('canvas')).toBeVisible();
@@ -39,7 +39,7 @@ test('can be used while the 3D scene is still on its way', async ({ page }) => {
 
 test('works without the 3D scene when its file does not arrive', async ({ page }) => {
   await page.route(SCENE, (route) => route.abort());
-  await page.goto('/');
+  await page.goto('/#kesik');
   await useFlat(page);
 });
 
@@ -47,7 +47,7 @@ test('works on a computer without WebGL', async ({ page }) => {
   await page.addInitScript(() => {
     HTMLCanvasElement.prototype.getContext = () => null;
   });
-  await page.goto('/');
+  await page.goto('/#kesik');
   await useFlat(page);
 });
 
@@ -57,7 +57,9 @@ test('the change from the flat drawing to the 3D scene is not seen', async ({ pa
     for (const isFlat of [true, false]) {
       await page.unrouteAll();
       if (isFlat) await page.route(SCENE, (route) => route.abort());
-      await page.goto('/');
+      // The same address with a hash would not load the page again.
+      await page.goto('about:blank');
+      await page.goto('/#kesik');
       await expect(point(page, 'P')).toBeVisible();
       await expect(flat(page)).toHaveCount(isFlat ? 1 : 0);
       if (step !== 'whole') await page.getByRole('button', { name: 'altyburçluk' }).click();

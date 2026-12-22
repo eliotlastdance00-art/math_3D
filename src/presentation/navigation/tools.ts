@@ -1,6 +1,7 @@
 export const TOOLS = ['kesik', 'matrisa', 'funksiya', 'yzygiderlik', 'ahtimallyk'] as const;
 export type Tool = (typeof TOOLS)[number];
-export const DEFAULT_TOOL: Tool = 'kesik';
+/** A tool, or the start page that leads to them. */
+export type Page = Tool | 'home';
 
 const KEY = 'math3d.tool';
 
@@ -12,13 +13,18 @@ export function toolFromHash(hash: string): Tool | null {
   return isTool(name) ? name : null;
 }
 
-/** Takes a getter because reading `window.localStorage` itself throws when cookies are blocked. */
-export function loadTool(storage: () => Storage): Tool {
+/** No hash is the start page; any other hash that is not a tool is a place on the page. */
+export function pageFromHash(hash: string): Page | null {
+  return hash === '' || hash === '#' ? 'home' : toolFromHash(hash);
+}
+
+/** The tool open last time, if any. Takes a getter: reading `window.localStorage` throws when cookies are blocked. */
+export function loadTool(storage: () => Storage): Tool | null {
   try {
     const saved = storage().getItem(KEY);
-    return isTool(saved) ? saved : DEFAULT_TOOL;
+    return isTool(saved) ? saved : null;
   } catch {
-    return DEFAULT_TOOL;
+    return null;
   }
 }
 

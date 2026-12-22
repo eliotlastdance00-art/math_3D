@@ -4,7 +4,8 @@ import { TOOLS, type Tool } from '../navigation/tools';
 interface Props {
   label: string;
   names: Record<Tool, string>;
-  current: Tool;
+  /** Null on the start page. */
+  current: Tool | null;
 }
 
 /** Plain links: the address carries the tool, so Back, new tabs and bookmarks work. */

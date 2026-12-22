@@ -4,24 +4,39 @@ import { point } from './stage';
 const h1 = (page: import('@playwright/test').Page) =>
   page.getByRole('heading', { level: 1 });
 
-test('opens Kesik 3D first, and Matrisa 3D from the menu', async ({ page }) => {
+const menu = (page: import('@playwright/test').Page) => page.getByRole('navigation');
+
+test('opens the start page first, a tool from its list, and Back returns', async ({ page }) => {
   await page.goto('/');
-  await expect(point(page, 'P')).toBeVisible();
-  await page.getByRole('link', { name: 'Matrisa' }).click();
+  await expect(h1(page)).toHaveText('Matematikany gör: ilki çakla, soň barla');
+  await expect(page).toHaveTitle('Math 3D: Matematikany gör: ilki çakla, soň barla');
+  await expect(page.locator('.tool-entry')).toHaveCount(5);
+  await page.locator('main').getByRole('link', { name: 'Matrisa' }).click();
   await expect(page).toHaveURL(/#matrisa$/);
   await expect(h1(page)).toHaveText('Matrisa giňişligi nähili üýtgedýär');
   await expect(page).toHaveTitle('Matrisa: matrisa giňişligi nähili üýtgedýär — Math 3D');
+  expect(await page.evaluate(() => scrollY)).toBe(0);
   await page.goBack();
-  await expect(point(page, 'P')).toBeVisible();
+  await expect(h1(page)).toHaveText('Matematikany gör: ilki çakla, soň barla');
 });
 
-test('opens the address it is given and remembers the last tool', async ({ page }) => {
-  await page.goto('/#matrisa');
-  await expect(h1(page)).toHaveText('Matrisa giňişligi nähili üýtgedýär');
+test('the site name leads back to the start page, which has no hash in its address', async ({ page }) => {
+  await page.goto('/#kesik');
+  await expect(point(page, 'P')).toBeVisible();
+  await page.getByRole('link', { name: 'Math 3D' }).click();
+  await expect(h1(page)).toHaveText('Matematikany gör: ilki çakla, soň barla');
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.getByRole('link', { name: 'Math 3D' })).toHaveAttribute('aria-current', 'page');
+});
+
+test('opens the address it is given; the start page marks the tool opened last', async ({ page }) => {
+  await page.goto('/#yzygiderlik');
+  await expect(h1(page)).toHaveText('Yzygiderligiň predeli');
   await page.goto('/');
-  await expect(h1(page)).toHaveText('Matrisa giňişligi nähili üýtgedýär');
+  await expect(page.locator('.tool-entry').filter({ hasText: 'Yzygiderlik' }).getByText('Soňky açylan')).toBeVisible();
+  await expect(page.getByText('Soňky açylan')).toHaveCount(1);
   await page.goto('/#abc');
-  await expect(h1(page)).toHaveText('Matrisa giňişligi nähili üýtgedýär');
+  await expect(h1(page)).toHaveText('Matematikany gör: ilki çakla, soň barla');
 });
 
 test('the menu works when storage is blocked', async ({ page }) => {
@@ -33,7 +48,8 @@ test('the menu works when storage is blocked', async ({ page }) => {
     });
   });
   await page.goto('/');
-  await page.getByRole('link', { name: 'Matrisa' }).click();
+  await expect(page.getByText('Soňky açylan')).toHaveCount(0);
+  await menu(page).getByRole('link', { name: 'Matrisa' }).click();
   await expect(h1(page)).toHaveText('Matrisa giňişligi nähili üýtgedýär');
 });
 
@@ -47,13 +63,29 @@ test('the menu is reachable by keyboard and says where you are', async ({ page }
   await expect(page.getByRole('link', { name: 'Kesik' })).toHaveAttribute('aria-current', 'page');
   // The page is rebuilt, but the keyboard stays where it was.
   await expect(page.getByRole('link', { name: 'Kesik' })).toBeFocused();
+  await page.getByRole('link', { name: 'Math 3D' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('link', { name: 'Math 3D' })).toBeFocused();
 });
 
-test('both tools carry the same header', async ({ page }) => {
-  for (const address of ['/#kesik', '/#matrisa']) {
+test('every row of the start page opens its tool, also from the keyboard', async ({ page }) => {
+  await page.goto('/');
+  const row = page.locator('.tool-entry').filter({ hasText: 'Ähtimallyk' });
+  // The whole row is the link: a click on its text, away from the name, still opens the tool.
+  await row.click({ position: { x: 200, y: 70 } });
+  await expect(page).toHaveURL(/#ahtimallyk$/);
+  await page.goBack();
+  await page.locator('main').getByRole('link', { name: 'Funksiýa' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/#funksiya$/);
+  await expect(menu(page).getByRole('link', { name: 'Funksiýa' })).toBeFocused();
+});
+
+test('the start page and the tools carry the same header', async ({ page }) => {
+  for (const address of ['/', '/#kesik', '/#matrisa']) {
     await page.goto(address);
     const header = page.locator('header').first();
-    await expect(header.getByText('Math 3D', { exact: true })).toBeVisible();
+    await expect(header.getByRole('link', { name: 'Math 3D' })).toBeVisible();
     await expect(header.getByRole('navigation')).toBeVisible();
     await expect(header.getByRole('group')).toBeVisible();
   }
