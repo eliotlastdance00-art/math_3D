@@ -49,11 +49,14 @@ describe('saved language', () => {
 describe('messages', () => {
   it.each(LANGUAGES)('%s has no empty text', (language) => {
     const m = messages[language];
-    const { solids, polygons, pointLabel, pointPlace, yes, no, now, why, shapeLabel, area, wrongGuess, sizeNames, sheet, matrix, surface, sequence, chance, tools, solution, ...texts } = m;
+    const { solids, polygons, pointLabel, pointPlace, yes, no, now, why, shapeLabel, area, wrongGuess, sizeNames, sheet, matrix, surface, sequence, chance, tools, solution, theory, ...texts } = m;
     const all = {
       ...texts,
       ...solids,
       solutionTitle: solution.title,
+      theoryHeading: theory.heading + theory.page + theory.source,
+      ...theory.kinds,
+      ...Object.fromEntries(Object.entries(theory.cards).flatMap(([tool, cards]) => cards.flatMap((card, i) => [[`${tool}${i}.term`, card.term], [`${tool}${i}.text`, card.text]]))),
       ...Object.fromEntries(Object.entries(solution.steps).map(([key, text]) => [`step.${key}`, text])),
       ...sizeNames,
       ...Object.fromEntries(Object.entries(tools).map(([key, text]) => [`tools.${key}`, text])),

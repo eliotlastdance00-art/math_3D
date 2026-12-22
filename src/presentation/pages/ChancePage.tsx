@@ -6,6 +6,7 @@ import { ChanceControls } from '../organisms/ChanceControls';
 import { ChanceTaskPanel } from '../organisms/ChanceTaskPanel';
 import { Experiment } from '../organisms/Experiment';
 import { SiteHeader } from '../organisms/SiteHeader';
+import { Theory } from '../organisms/Theory';
 import { Worksheets } from '../organisms/Worksheets';
 import { TurningStage } from '../organisms/TurningStage';
 import { OutcomeScene } from '../scene/OutcomeScene';
@@ -97,6 +98,7 @@ export function ChancePage() {
           <a className="sheet-link" href="#worksheet">
             {m.sheet.link}
           </a>
+          <Theory tool="ahtimallyk" />
         </main>
       </div>
       <Worksheets

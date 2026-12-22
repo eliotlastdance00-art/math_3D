@@ -46,6 +46,15 @@ button {
   flex-direction: column;
   background: var(--field);
 }
+/* Beside a long column of text the picture keeps the height of the screen and stays in sight. */
+@media (min-width: 761px) {
+  .home > .stage {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    min-height: 100svh;
+  }
+}
 /* One row when it fits; else brand and languages above, the menu below. */
 .site-header {
   container-type: inline-size;
@@ -521,6 +530,51 @@ button {
 }
 .true-shape .split text {
   font-weight: 700;
+}
+
+/* Definitions and theorems under each tool: quiet cards, the kind named small above the term */
+.theory {
+  display: grid;
+  gap: 14px;
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 2px solid var(--line);
+}
+.theory h2 {
+  font-size: 22px;
+}
+.theory .card {
+  display: grid;
+  gap: 6px;
+  padding: 14px 16px;
+  border-left: 4px solid var(--line);
+}
+.theory .card.definition {
+  border-left-color: var(--axis-i);
+}
+.theory .card.theorem,
+.theory .card.axiom {
+  border-left-color: var(--cut);
+}
+.theory .kind {
+  color: var(--ink-soft);
+  font-size: 14px;
+  font-weight: 600;
+}
+.theory h3 {
+  font-size: 18px;
+}
+.theory .formula-line {
+  font-size: 18px;
+  font-weight: 600;
+}
+.theory .source {
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+.theory .source a {
+  padding: 0;
+  font-weight: 400;
 }
 
 /* The worked solution: words, then the working on lines of its own */

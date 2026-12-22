@@ -59,7 +59,7 @@ test('the book’s second example tends to 5/6, and e is reached from below', as
   await expect(readout(page)).toContainText('n > n₀ =');
   await examples(page).selectOption('e');
   await expect(limit(page)).toHaveValue('e');
-  await expect(page.getByText(/yzygiderlik artýan/)).toBeVisible();
+  await expect(page.getByText(/agzalarda yzygiderlik artýan/)).toBeVisible();
 });
 
 test('a typed sequence and limit are read; what cannot be read is marked and changes nothing', async ({ page }) => {

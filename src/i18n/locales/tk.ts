@@ -426,6 +426,39 @@ export const tk: Messages = {
       compare: 'Netijesi köp bolan jem köp düşer; deň bolsa, ähtimallyklary hem deň.',
     },
   },
+  theory: {
+    heading: "Kesgitlemeler we teoremalar",
+    kinds: { definition: "Kesgitleme", theorem: "Teorema", axiom: "Aksioma", consequence: "Netije" },
+    page: "sah.",
+    source: "Çeşme",
+    cards: {
+      kesik: [
+        { term: "Köpgranlygyň kesigi", text: "Köpgranlygy tekizlik bilen keseňde ikisiniň umumy bölegi köpburçluk bolýar: şoňa kesik diýilýär. Onuň taraplary köpgranlygyň granlarynda, depeleri gapyrgalarynda ýatýar.", formula: "" },
+        { term: "Tekizlik üç nokat boýunça", text: "Bir göni çyzykda ýatmaýan islendik üç nokatdan tekizlik geçýär, özi hem diňe bir tekizlik.", formula: "P, Q, R → bir tekizlik" },
+        { term: "Kesigiň taraplarynyň sany", text: "Her gran güberçek köpburçluk, tekizlik ony iň köp bir kesimde kesýär. Şonuň üçin n granly köpgranlygyň kesiginde iň köp n tarap bolýar.", formula: "kub: 6 gran → iň köp 6 tarap" },
+      ],
+      matrisa: [
+        { term: "Matrisa we ortlar", text: "3 × 3 matrisa üç setirli we üç sütünli sanlar tablisasy. i, j, k ortlar oklar boýunça birlik wektorlar: i = (1; 0; 0), j = (0; 1; 0), k = (0; 0; 1).", formula: "" },
+        { term: "Sütünler ortlaryň täze ýeri", text: "A·i köpeltmek hasabynda her setirden diňe birinji san galýar. Diýmek, A·i matrisanyň birinji sütüni, A·j ikinji, A·k üçünji sütüni.", formula: "A·i = (a₁₁; a₂₁; a₃₁)" },
+        { term: "Kesgitleýji we göwrüm", text: "Üç wektoryň üstünde gurlan parallelepipediň göwrümi olaryň koordinatalaryndan düzülen kesgitleýjiniň moduluna deň. Kesgitleýji položitel bolsa, wektorlar sagky üçlük, otrisatel bolsa, çepki üçlük düzýär.", formula: "V = |det A|" },
+      ],
+      funksiya: [
+        { term: "Dereje çyzygy", text: "z = f(x, y) funksiýanyň dereje çyzygy f(x, y) = C deňligi kanagatlandyrýan nokatlar. Bu üsti z = C tekizlik bilen kesmekdir.", formula: "f(x, y) = C" },
+        { term: "Hususy önüm", text: "f′x(x₀; y₀) = tg α, bu ýerde α burç Ox oky bilen galtaşýanyň arasyndaky burç. Galtaşýan y = y₀ tekizligiň üsti kesip emele getirýän çyzygyna A nokatda geçirilýär. f′y üçin x = x₀ tekizlik alynýar.", formula: "f′x = tg α" },
+        { term: "Galtaşýan tekizlik", text: "A(x₀; y₀; z₀) nokatda üste geçirilen galtaşýan tekizligiň deňlemesi hususy önümlerden düzülýär.", formula: "z − z₀ = f′x(x − x₀) + f′y(y − y₀)" },
+      ],
+      yzygiderlik: [
+        { term: "Yzygiderligiň predeli", text: "a san {xₙ} yzygiderligiň predeli, eger her bir ε > 0 üçin şeýle n₀ belgi tapylyp, n > n₀ bolanda |xₙ − a| < ε bolsa.", formula: "lim xₙ = a" },
+        { term: "Predeliň geometrik manysy", text: "a predel bolsa, a sanyň islendik ε etrabynyň daşynda yzygiderligiň diňe tükenikli sany agzasy galýar.", formula: "(a − ε; a + ε)" },
+        { term: "Monoton yzygiderlik", text: "Her n üçin xₙ₊₁ > xₙ bolsa, yzygiderlik artýan; xₙ₊₁ < xₙ bolsa, kemelýän. Ikisiniň hem biri bolmasa, monoton däl.", formula: "xₙ₊₁ − xₙ" },
+      ],
+      ahtimallyk: [
+        { term: "Elementar wakalaryň giňişligi", text: "Synagyň ähli mümkin netijeleriniň köplügi Ω. Üç kubjagazda Ω-nyň 6 · 6 · 6 = 216 elementi bar: suratdaky kiçi kublar.", formula: "Ω" },
+        { term: "Klassyky ähtimallyk", text: "Netijeler deňmümkinçilikli bolsa, A wakanyň ähtimallygy oňa amatly netijeleriň sanynyň ähli netijeleriň sanyna gatnaşygy.", formula: "P(A) = m/n" },
+        { term: "Otnositel ýygylyk", text: "n synagda A waka m gezek ýüze çyksa, W(A) = m/n. Synaglar köpeldigiçe otnositel ýygylyk bir sanyň töwereginde durnuklaşýar.", formula: "W(A) = m/n" },
+      ],
+    },
+  },
   sheet: {
     link: 'Mugallym üçin: ýumuş kagyzy',
     heading: 'Ýumuş kagyzy',

@@ -285,6 +285,16 @@ export interface Messages {
     title: string;
     steps: Record<StepName, string>;
   };
+  /** Definitions and theorems, as the books give them, below each tool. */
+  theory: {
+    heading: string;
+    kinds: Record<'definition' | 'theorem' | 'axiom' | 'consequence', string>;
+    /** Before a page number. */
+    page: string;
+    source: string;
+    /** Each tool's cards in the order of CARDS. */
+    cards: Record<keyof Messages['tools'], readonly { term: string; text: string; formula: string }[]>;
+  };
   sheet: {
     link: string;
     heading: string;

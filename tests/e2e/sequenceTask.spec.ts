@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 
 const formula = (page: Page) => page.locator('main .formula-text');
-const heading = (page: Page) => page.locator('main').getByRole('heading', { level: 2 });
+const heading = (page: Page) => page.locator('main .panel').getByRole('heading', { level: 2 });
 const choices = (page: Page) => page.getByRole('group', { name: 'Meniň çaklamam:' }).getByRole('button');
 const drawn = (page: Page) => page.locator('.sequence-graph circle');
 

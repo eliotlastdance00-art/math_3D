@@ -426,6 +426,39 @@ export const en: Messages = {
       compare: 'The sum with more outcomes comes up more often; if they are equal, so are the probabilities.',
     },
   },
+  theory: {
+    heading: "Definitions and theorems",
+    kinds: { definition: "Definition", theorem: "Theorem", axiom: "Axiom", consequence: "Consequence" },
+    page: "p.",
+    source: "Source",
+    cards: {
+      kesik: [
+        { term: "Cross-section of a polyhedron", text: "Where a plane cuts a polyhedron, what they have in common is a polygon: the cross-section. Its sides lie on the faces of the polyhedron, its corners on the edges.", formula: "" },
+        { term: "A plane through three points", text: "Through any three points not on one line there passes a plane, and only one.", formula: "P, Q, R → one plane" },
+        { term: "How many sides a section has", text: "Each face is a convex polygon, and a plane cuts it in at most one segment. So a polyhedron with n faces has sections with at most n sides.", formula: "cube: 6 faces → at most 6 sides" },
+      ],
+      matrisa: [
+        { term: "Matrix and unit vectors", text: "A 3 × 3 matrix is a table of numbers in three rows and three columns. The unit vectors i, j, k point along the axes: i = (1; 0; 0), j = (0; 1; 0), k = (0; 0; 1).", formula: "" },
+        { term: "Columns are where the unit vectors go", text: "In the product A·i only the first number of each row is left. So A·i is the first column of the matrix, A·j the second, A·k the third.", formula: "A·i = (a₁₁; a₂₁; a₃₁)" },
+        { term: "Determinant and volume", text: "The volume of the parallelepiped on three vectors equals the absolute value of the determinant of their coordinates. A positive determinant means a right-handed triple, a negative one a left-handed triple.", formula: "V = |det A|" },
+      ],
+      funksiya: [
+        { term: "Level curve", text: "A level curve of z = f(x, y) is the set of points where f(x, y) = C. It is where the plane z = C cuts the surface.", formula: "f(x, y) = C" },
+        { term: "Partial derivative", text: "f′x(x₀; y₀) = tan α, where α is the angle between the x-axis and the tangent at A to the curve in which the plane y = y₀ cuts the surface. For f′y the plane x = x₀ is used.", formula: "f′x = tan α" },
+        { term: "Tangent plane", text: "The tangent plane to the surface at A(x₀; y₀; z₀) is built from the partial derivatives.", formula: "z − z₀ = f′x(x − x₀) + f′y(y − y₀)" },
+      ],
+      yzygiderlik: [
+        { term: "Limit of a sequence", text: "The number a is the limit of {xₙ} if for every ε > 0 there is an index n₀ such that |xₙ − a| < ε whenever n > n₀.", formula: "lim xₙ = a" },
+        { term: "What the limit means in a picture", text: "If a is the limit, only finitely many terms lie outside any ε-neighbourhood of a.", formula: "(a − ε; a + ε)" },
+        { term: "Monotonic sequence", text: "If xₙ₊₁ > xₙ for every n, the sequence is increasing; if xₙ₊₁ < xₙ, decreasing. If neither, it is not monotonic.", formula: "xₙ₊₁ − xₙ" },
+      ],
+      ahtimallyk: [
+        { term: "Sample space", text: "The set Ω of all possible outcomes of a trial. For three dice Ω has 6 · 6 · 6 = 216 elements: the small cubes in the picture.", formula: "Ω" },
+        { term: "Classical probability", text: "When the outcomes are equally likely, the probability of A is the number of outcomes in A over the number of all outcomes.", formula: "P(A) = m/n" },
+        { term: "Relative frequency", text: "If A happens m times in n trials, W(A) = m/n. As the trials grow in number, the relative frequency settles around one number.", formula: "W(A) = m/n" },
+      ],
+    },
+  },
   sheet: {
     link: 'For teachers: worksheet',
     heading: 'Worksheet',

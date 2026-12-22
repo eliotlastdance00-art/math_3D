@@ -87,7 +87,7 @@ test('Funksiýa tasks can be solved from the keyboard alone', async ({ page }) =
   const choice = page.locator('.choices button').first();
   await choice.focus();
   await page.keyboard.press('Enter');
-  const heading = page.locator('main').getByRole('heading', { level: 2 });
+  const heading = page.locator('main .panel').getByRole('heading', { level: 2 });
   await expect(heading).toBeFocused();
   await expect(heading).toHaveText(/^(Dogry|Nädogry)/);
   // The formula, the solution, then the next task.
@@ -118,7 +118,7 @@ test('Yzygiderlik tasks can be solved from the keyboard alone', async ({ page })
   await page.goto('/#yzygiderlik');
   await page.locator('.choices button').first().focus();
   await page.keyboard.press('Enter');
-  const heading = page.locator('main').getByRole('heading', { level: 2 });
+  const heading = page.locator('main .panel').getByRole('heading', { level: 2 });
   await expect(heading).toBeFocused();
   await expect(heading).toHaveText(/^(Dogry|Nädogry)/);
   // The formula, the solution, then the next task.
@@ -155,15 +155,19 @@ test('Ähtimallyk on a phone: every control is reached and not covered by the pi
   await expect(stage(page)).toHaveAttribute('data-pinned');
   await page.locator('.throws button').first().click();
   const controls = await page.locator('main button, main select, main input, main a').all();
-  // Two modes, two things, three counts, the event, the sum, four throws, clear, the sheet's link.
-  expect(controls).toHaveLength(15);
+  // Two modes, two things, three counts, the event, the sum, four throws, clear, the sheet's link,
+  // and the three books the definitions come from.
+  expect(controls).toHaveLength(18);
   for (const control of controls) {
     await control.focus();
     const isUncovered = await control.evaluate((element) => {
-      const { left, top, width, height } = element.getBoundingClientRect();
+      // A link in a sentence may wrap: its first line is where a finger would tap.
+      const { left, top, width, height } = element.getClientRects()[0];
       return element.contains(document.elementFromPoint(left + width / 2, top + height / 2));
     });
     expect(isUncovered, (await control.textContent()) ?? '').toBe(true);
+    // A link inside a sentence is exempt from the target size (WCAG 2.2, 2.5.8 Inline).
+    if (await control.evaluate((element) => element.closest('.source') !== null)) continue;
     const box = (await control.boundingBox())!;
     expect(box.height, 'tall enough for a finger').toBeGreaterThanOrEqual(44);
   }
@@ -204,7 +208,8 @@ for (const size of [{ width: 844, height: 390 }, { width: 640, height: 400 }, { 
     for (const control of await page.locator('main button, main select, main input, main a').all()) {
       await control.focus();
       const isUncovered = await control.evaluate((element) => {
-        const { left, top, width, height } = element.getBoundingClientRect();
+        // A link in a sentence may wrap: its first line is where a finger would tap.
+        const { left, top, width, height } = element.getClientRects()[0];
         return element.contains(document.elementFromPoint(left + width / 2, top + height / 2));
       });
       expect(isUncovered, (await control.textContent()) ?? '').toBe(true);

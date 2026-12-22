@@ -13,6 +13,7 @@ import { TurningStage } from '../organisms/TurningStage';
 import { SurfaceScene } from '../scene/SurfaceScene';
 import { usePinnedStage } from './usePinnedStage';
 import { useSurfaceModel } from './useSurfaceModel';
+import { Theory } from '../organisms/Theory';
 import { Worksheets } from '../organisms/Worksheets';
 import { SurfaceAnswerSheet, SurfaceTaskSheet } from '../worksheet/SurfaceSheets';
 
@@ -114,6 +115,7 @@ export function SurfacePage() {
           <a className="sheet-link" href="#worksheet">
             {m.sheet.link}
           </a>
+          <Theory tool="funksiya" />
         </main>
       </div>
       <Worksheets

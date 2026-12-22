@@ -19,7 +19,7 @@ const det = ([a, b, c]: number[][]) => {
 
 /** The right answer worked out here, independently of the app. */
 async function rightAnswer(page: Page): Promise<string> {
-  const question = (await page.locator('main').getByRole('heading', { level: 2 }).textContent()) ?? '';
+  const question = (await page.locator('main .panel').getByRole('heading', { level: 2 }).textContent()) ?? '';
   const m = await givenMatrix(page);
   const d = det(m);
   if (question === 'Kubuň göwrümi näçe esse üýtgär?') return `×${Math.abs(d)}`;
@@ -59,7 +59,7 @@ test('the right guess is confirmed and explained, many tasks in a row', async ({
   for (let round = 0; round < 12; round++) {
     const answer = await rightAnswer(page);
     await page.getByRole('group', { name: 'Meniň çaklamam:' }).getByRole('button', { name: answer, exact: true }).click();
-    const verdict = page.locator('main').getByRole('heading', { level: 2 });
+    const verdict = page.locator('main .panel').getByRole('heading', { level: 2 });
     await expect(verdict).toHaveText(`Dogry, ${answer.replace(/^(Hawa|Ýok)$/, (word) => word.toLowerCase())}!`);
     await expect(verdict).toBeFocused();
     await expect(page.locator('.panel > p').filter({ hasText: /det A = |sütünine geçýär/ })).toBeVisible();
@@ -75,7 +75,7 @@ test('a wrong guess shows the answer and what was guessed', async ({ page }) => 
   const wrong = choices(page).filter({ hasNotText: new RegExp(`^${answer.replace(/[()]/g, '\\$&')}$`) }).first();
   const guessed = (await wrong.textContent()) ?? '';
   await wrong.click();
-  await expect(page.locator('main').getByRole('heading', { level: 2 })).toHaveText(/^Nädogry\. Dogry jogap: /);
+  await expect(page.locator('main .panel').getByRole('heading', { level: 2 })).toHaveText(/^Nädogry\. Dogry jogap: /);
   await expect(page.getByText(`Seniň çaklamaň: ${guessed.replace(/^(Hawa|Ýok)$/, (word) => word.toLowerCase())}.`)).toBeVisible();
 });
 

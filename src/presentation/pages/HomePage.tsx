@@ -5,6 +5,7 @@ import { SizeFields } from '../molecules/SizeFields';
 import { CutPanel } from '../organisms/CutPanel';
 import { CutStage } from '../organisms/CutStage';
 import { SiteHeader } from '../organisms/SiteHeader';
+import { Theory } from '../organisms/Theory';
 import { Worksheets } from '../organisms/Worksheets';
 import { AnswerSheet } from '../worksheet/AnswerSheet';
 import { TaskSheet } from '../worksheet/TaskSheet';
@@ -55,6 +56,7 @@ export function HomePage() {
             onApart={model.setApart}
             onNewTask={nextTask}
           />
+          <Theory tool="kesik" />
         </main>
       </div>
       <Worksheets

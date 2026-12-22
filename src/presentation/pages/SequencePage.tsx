@@ -5,6 +5,7 @@ import { FormulaField } from '../molecules/FormulaField';
 import { MODES, ModeSwitch } from '../molecules/ModeSwitch';
 import { PresetPicker } from '../molecules/PresetPicker';
 import { SiteHeader } from '../organisms/SiteHeader';
+import { Theory } from '../organisms/Theory';
 import { Worksheets } from '../organisms/Worksheets';
 import { SequenceTaskPanel } from '../organisms/SequenceTaskPanel';
 import { SequenceGraph } from '../scene/SequenceGraph';
@@ -93,6 +94,7 @@ export function SequencePage() {
           <a className="sheet-link" href="#worksheet">
             {m.sheet.link}
           </a>
+          <Theory tool="yzygiderlik" />
         </main>
       </div>
       <Worksheets

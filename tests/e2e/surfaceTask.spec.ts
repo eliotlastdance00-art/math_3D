@@ -24,7 +24,7 @@ const sign = (value: number) => (value > 0 ? 'položitel' : value < 0 ? 'otrisat
 
 /** The right answer worked out here, independently of the app. */
 async function rightAnswer(page: Page): Promise<string> {
-  const question = (await page.locator('main').getByRole('heading', { level: 2 }).textContent()) ?? '';
+  const question = (await page.locator('main .panel').getByRole('heading', { level: 2 }).textContent()) ?? '';
   const t = await givenTerms(page);
   if (question === 'Bu funksiýanyň dereje çyzyklary nähili çyzyklar?') {
     if (t['x^2'] === 0 && t['y^2'] === 0 && t.xy === 0) return 'göni çyzyklar';
@@ -42,7 +42,7 @@ async function rightAnswer(page: Page): Promise<string> {
 }
 
 const choices = (page: Page) => page.getByRole('group', { name: 'Meniň çaklamam:' }).getByRole('button');
-const heading = (page: Page) => page.locator('main').getByRole('heading', { level: 2 });
+const heading = (page: Page) => page.locator('main .panel').getByRole('heading', { level: 2 });
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/#funksiya');

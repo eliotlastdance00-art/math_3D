@@ -10,6 +10,7 @@ import { TransitionControl } from '../molecules/TransitionControl';
 import { MatrixStage } from '../organisms/MatrixStage';
 import { MatrixTaskPanel } from '../organisms/MatrixTaskPanel';
 import { SiteHeader } from '../organisms/SiteHeader';
+import { Theory } from '../organisms/Theory';
 import { Worksheets } from '../organisms/Worksheets';
 import { MatrixAnswerSheet, MatrixTaskSheet } from '../worksheet/MatrixSheets';
 import { useMatrixModel } from './useMatrixModel';
@@ -75,6 +76,7 @@ export function MatrixPage() {
           <a className="sheet-link" href="#worksheet">
             {m.sheet.link}
           </a>
+          <Theory tool="matrisa" />
         </main>
       </div>
       <Worksheets
