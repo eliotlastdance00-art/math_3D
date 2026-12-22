@@ -25,3 +25,25 @@ npx wrangler deploy    # prints the address, https://math-3d-tutor.<account>.wor
 
 Then open `https://math-3d-tutor.<account>.workers.dev/tutor` in a browser: a `{"error":"origin"}`
 page means the server is up and reachable from where you are.
+
+## Comparing models
+
+`worker/eval` asks models the requests the site itself sends (`requests.json`: one task per tool,
+before and after the guess) with the tutor's own rules, and writes a report to
+`worker/eval/results/` to grade by reading: Turkmen, correctness and how much each reply helps,
+1 to 5. The machine only flags replies that are not Latin Turkmen, carry LaTeX or Markdown, or name
+the answer before the guess.
+
+It calls the Workers AI REST API, so it needs the account ID and an API token with the
+"Workers AI - Read" and "Workers AI - Edit" permissions. Keep them in the environment, never in a file
+in the repo:
+
+```sh
+export CF_ACCOUNT_ID=...   # Cloudflare dashboard, Workers AI, "Use REST API"
+export CF_API_TOKEN=...
+MODELS="@cf/first/model,@cf/second/model" npm run eval:tutor
+```
+
+Without `MODELS` it asks the model in `wrangler.jsonc`. Each model gets 25 questions; they count
+against the same daily free allocation as the tutor itself. To collect `requests.json` again after the
+site changes: `npm run build:e2e && npm run preview`, then `node worker/eval/capture.mjs`.
