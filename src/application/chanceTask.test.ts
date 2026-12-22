@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { CHANCE_QUESTIONS, compareTask, FIRST_TASK, newChanceTask, nextChanceTask, ordersOf, reduced, type ChanceTask } from './chanceTask';
+import { CHANCE_QUESTIONS, compareTask, FIRST_TASK, newChanceTask, ordersOf, reduced, type ChanceTask } from './chanceTask';
+import { nextSeeded } from './seed';
 
 /** Small seeded generator, so a failure can be repeated. */
 function random(seed: number) {
@@ -80,7 +81,7 @@ it('never asks the same kind of question twice running', () => {
   const next = random(3);
   let task = FIRST_TASK;
   for (let i = 0; i < 100; i++) {
-    const following = nextChanceTask(next, task);
+    const following = nextSeeded((r) => newChanceTask(r), task, next).task;
     expect(following.question).not.toBe(task.question);
     task = following;
   }

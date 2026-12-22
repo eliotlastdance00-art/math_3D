@@ -1,6 +1,8 @@
 import { useRef } from 'react';
 import { VALUES } from '../../application/chanceEvents';
 import { useI18n } from '../../i18n/I18nProvider';
+import { ShareTask } from '../molecules/ShareTask';
+import { taskAddress } from '../navigation/taskLink';
 import { MODES, ModeSwitch } from '../molecules/ModeSwitch';
 import { ChanceControls } from '../organisms/ChanceControls';
 import { ChanceTaskPanel } from '../organisms/ChanceTaskPanel';
@@ -95,6 +97,7 @@ export function ChancePage() {
               />
             </>
           )}
+          {model.mode === 'task' && <ShareTask key={model.seed} address={model.seed === null ? location.origin + location.pathname + '#ahtimallyk' : taskAddress({ tool: 'ahtimallyk', seed: model.seed })} />}
           <a className="sheet-link" href="#worksheet">
             {m.sheet.link}
           </a>

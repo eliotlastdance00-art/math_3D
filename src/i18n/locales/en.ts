@@ -426,6 +426,12 @@ export const en: Messages = {
       compare: 'The sum with more outcomes comes up more often; if they are equal, so are the probabilities.',
     },
   },
+  share: {
+    copy: 'Copy a link to this task',
+    copied: 'Link copied: whoever opens it gets this same task.',
+    failed: 'Could not copy. Copy the link from here:',
+    label: 'Link to this task',
+  },
   home: {
     heading: 'See the maths: predict first, then check',
     intro: 'Five tools, each with a picture you can change yourself. You predict the answer first, then see it in the picture and read the solution. For teachers, every tool has a task sheet to print.',

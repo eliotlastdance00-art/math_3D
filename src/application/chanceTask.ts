@@ -157,8 +157,3 @@ export function newChanceTask(random: Random, question: ChanceQuestion = pick(ra
   ] as const;
   return { ...setup, question, compared: null, ...fractionOptions([m, n], slips) };
 }
-
-/** A different kind of question each time, so the four kinds come round. */
-export function nextChanceTask(random: Random, previous: ChanceTask): ChanceTask {
-  return newChanceTask(random, pick(random, CHANCE_QUESTIONS.filter((question) => question !== previous.question)));
-}

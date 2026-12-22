@@ -5,6 +5,7 @@ import { at } from '../../domain/at';
 import type { SolidKind } from '../../domain/solids';
 import { useI18n } from '../../i18n/I18nProvider';
 import { GuessOptions } from '../molecules/GuessOptions';
+import { ShareTask } from '../molecules/ShareTask';
 import { Solution } from '../molecules/Solution';
 import { TrueShape } from '../molecules/TrueShape';
 import { trueShape } from '../scene/trueShape';
@@ -23,10 +24,12 @@ interface Props {
   onGuess: (sides: number) => void;
   onApart: (apart: boolean) => void;
   onNewTask: () => void;
+  /** The link to the task on show; null when the points are not a task's. */
+  taskAddress: string | null;
 }
 
 /** The question before the cut, the answer after it. */
-export function CutPanel({ kind, result, onGuess, onApart, onNewTask }: Props) {
+export function CutPanel({ kind, result, onGuess, onApart, onNewTask, taskAddress }: Props) {
   const { m } = useI18n();
   const heading = useRef<HTMLHeadingElement>(null);
   const isPressed = useRef(false);
@@ -73,6 +76,7 @@ export function CutPanel({ kind, result, onGuess, onApart, onNewTask }: Props) {
           onGuess={(sides) => press(() => onGuess(sides))}
         />
       )}
+      {taskAddress && <ShareTask key={taskAddress} address={taskAddress} />}
       <a href="#worksheet">{m.sheet.link}</a>
     </section>
   );

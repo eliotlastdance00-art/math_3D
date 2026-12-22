@@ -1,6 +1,8 @@
 import { useRef } from 'react';
 import { SURFACE_PRESET_NAMES } from '../../application/surfacePresets';
 import { useI18n } from '../../i18n/I18nProvider';
+import { ShareTask } from '../molecules/ShareTask';
+import { taskAddress } from '../navigation/taskLink';
 import { FormulaField } from '../molecules/FormulaField';
 import { MODES, ModeSwitch } from '../molecules/ModeSwitch';
 import { SliderField } from '../molecules/SliderField';
@@ -112,6 +114,7 @@ export function SurfacePage() {
               </p>
             </>
           )}
+          {model.mode === 'task' && <ShareTask key={model.seed} address={taskAddress({ tool: 'funksiya', seed: model.seed })} />}
           <a className="sheet-link" href="#worksheet">
             {m.sheet.link}
           </a>

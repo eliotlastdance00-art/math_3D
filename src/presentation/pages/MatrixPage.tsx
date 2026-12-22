@@ -1,6 +1,8 @@
 import { useRef } from 'react';
 import { PRESETS } from '../../application/presets';
 import { useI18n } from '../../i18n/I18nProvider';
+import { ShareTask } from '../molecules/ShareTask';
+import { taskAddress } from '../navigation/taskLink';
 import { determinant } from '../../domain/matrix';
 import { effectSentence } from '../text/effectSentence';
 import { MatrixFields } from '../molecules/MatrixFields';
@@ -73,6 +75,7 @@ export function MatrixPage() {
               </p>
             </>
           )}
+          {model.mode === 'task' && <ShareTask key={model.seed} address={taskAddress({ tool: 'matrisa', seed: model.seed })} />}
           <a className="sheet-link" href="#worksheet">
             {m.sheet.link}
           </a>

@@ -1,8 +1,10 @@
 import { useCallback, useMemo, useState } from 'react';
 import { eventOf, eventsFor, FIRST_SUM, throwMore, VALUES, type Count, type EventKind, type Thing } from '../../application/chanceEvents';
-import { FIRST_TASK, nextChanceTask, type ChanceTask, type Setup } from '../../application/chanceTask';
+import { FIRST_TASK, newChanceTask, type ChanceTask, type Setup } from '../../application/chanceTask';
+import { nextSeeded, seeded, type Random } from '../../application/seed';
 import { frequencies, happens, outcomes, probability, type Outcome } from '../../domain/probability';
 import type { Mode } from '../molecules/ModeSwitch';
+import { forgetSharedTask, sharedSeed } from '../navigation/taskLink';
 import type { View } from '../scene/view';
 
 const START_VIEW: View = { yaw: -0.6, pitch: 0.42 };
@@ -15,6 +17,14 @@ const setupOf = ({ thing, count, kind, sum }: ChanceTask): Setup => ({
   sum: kind === 'sum' ? sum : FIRST_SUM[thing][count],
 });
 
+const make = (random: Random) => newChanceTask(random);
+
+/** The task a link brings, or the first one, which needs no seed: the tool's own address opens it. */
+function firstTask(): { seed: number | null; task: ChanceTask } {
+  const seed = sharedSeed('ahtimallyk');
+  return seed === null ? { seed: null, task: FIRST_TASK } : { seed, task: make(seeded(seed)) };
+}
+
 /**
  * Task mode (design §4): all the outcomes are drawn alike; after the guess those of the event
  * stand out, and it can be tried by throwing. Free mode: any event, starting from the task's.
@@ -22,10 +32,10 @@ const setupOf = ({ thing, count, kind, sum }: ChanceTask): Setup => ({
 export function useChanceModel() {
   const [view, turnTo] = useState(START_VIEW);
   const [mode, setMode] = useState<Mode>('task');
-  const [task, setTask] = useState(FIRST_TASK);
+  const [{ seed, task }, setTask] = useState(firstTask);
   const [guess, setGuess] = useState<number | null>(null);
   /** What is on show: the task's own until it is changed in free mode or by comparing. */
-  const [setup, setSetup] = useState(() => setupOf(FIRST_TASK));
+  const [setup, setSetup] = useState(() => setupOf(task));
   const [thrown, setThrown] = useState<readonly Outcome[]>([]);
   const { thing, count, kind, sum } = setup;
   const isHidden = mode === 'task' && guess === null;
@@ -45,11 +55,14 @@ export function useChanceModel() {
     });
     setThrown([]);
   }
-  function start(next: ChanceTask) {
+  /** A different kind of question each time, so the four kinds come round; its seed is its link. */
+  function start() {
+    const next = nextSeeded(make, task, Math.random);
     setTask(next);
     setGuess(null);
-    setSetup(setupOf(next));
+    setSetup(setupOf(next.task));
     setThrown([]);
+    forgetSharedTask();
   }
 
   return {
@@ -59,12 +72,14 @@ export function useChanceModel() {
     choose: (next: Mode) => {
       if (next === mode) return;
       setMode(next);
-      if (next === 'task') start(nextChanceTask(Math.random, task));
+      if (next === 'task') start();
     },
     task,
+    /** What the task's link carries; null for the first task. */
+    seed,
     guess,
     answer: setGuess,
-    newTask: () => start(nextChanceTask(Math.random, task)),
+    newTask: start,
     isHidden,
     setup,
     box,

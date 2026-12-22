@@ -1,8 +1,10 @@
 import { useMemo, useState } from 'react';
-import { newMatrixTask, QUESTIONS, type MatrixTask } from '../../application/matrixTask';
+import { nextSeeded, seeded, type Random, type Seeded } from '../../application/seed';
+import { newMatrixTask, type MatrixTask } from '../../application/matrixTask';
 import { PRESETS, presetOf, type PresetName } from '../../application/presets';
 import { IDENTITY, transition, type Matrix3 } from '../../domain/matrix';
 import type { Mode } from '../molecules/ModeSwitch';
+import { forgetSharedTask, sharedSeed } from '../navigation/taskLink';
 import { between, frameFor } from '../scene/matrixPicture';
 import type { View } from '../scene/view';
 import { useTween } from './useTween';
@@ -13,10 +15,13 @@ const PLAY_MS = 1800;
 /** Stepping back from the first cube, so that the new one will fit. */
 const STEP_BACK_MS = 600;
 
-/** A different kind of question each time, so the four kinds come round. */
-function nextTask(previous: MatrixTask | null): MatrixTask {
-  const kinds = QUESTIONS.filter((question) => question !== previous?.question);
-  return newMatrixTask(Math.random, kinds[Math.floor(Math.random() * kinds.length)]);
+const make = (random: Random) => newMatrixTask(random);
+/** A different kind of question each time, so the four kinds come round; its seed is its link. */
+const nextTask = (previous: MatrixTask | null) => nextSeeded(make, previous, Math.random);
+/** The task a link brings, or a new one. */
+function firstTask(): Seeded<MatrixTask> {
+  const seed = sharedSeed('matrisa');
+  return seed === null ? nextTask(null) : { seed, task: make(seeded(seed)) };
 }
 
 /**
@@ -25,7 +30,7 @@ function nextTask(previous: MatrixTask | null): MatrixTask {
  */
 export function useMatrixModel() {
   const [mode, setMode] = useState<Mode>('task');
-  const [task, setTask] = useState(() => nextTask(null));
+  const [{ seed, task }, setTask] = useState(firstTask);
   const [guess, setGuess] = useState<number | null>(null);
   /** Free mode starts from the task's matrix, so the student can play with it. */
   const [free, setFree] = useState<Matrix3>(IDENTITY);
@@ -51,6 +56,8 @@ export function useMatrixModel() {
   return {
     mode,
     task,
+    /** What the task's link carries. */
+    seed,
     guess,
     matrix,
     shown,
@@ -71,6 +78,7 @@ export function useMatrixModel() {
         setDistance(1);
       } else {
         setTask(nextTask(task));
+        forgetSharedTask();
         setGuess(null);
         setProgress(0);
         setDistance(0);
@@ -83,6 +91,7 @@ export function useMatrixModel() {
     newTask: () => {
       stop();
       setTask(nextTask(task));
+      forgetSharedTask();
       setGuess(null);
       setProgress(0);
       setDistance(0);

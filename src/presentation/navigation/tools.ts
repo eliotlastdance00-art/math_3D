@@ -13,9 +13,9 @@ export function toolFromHash(hash: string): Tool | null {
   return isTool(name) ? name : null;
 }
 
-/** No hash is the start page; any other hash that is not a tool is a place on the page. */
+/** No hash is the start page; any other hash that is not a tool is a place on the page. What follows `?` is for the tool. */
 export function pageFromHash(hash: string): Page | null {
-  return hash === '' || hash === '#' ? 'home' : toolFromHash(hash);
+  return hash === '' || hash === '#' ? 'home' : toolFromHash(hash.split('?')[0] ?? '');
 }
 
 /** The tool open last time, if any. Takes a getter: reading `window.localStorage` throws when cookies are blocked. */

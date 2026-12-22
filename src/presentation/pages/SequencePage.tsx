@@ -1,6 +1,8 @@
 import { useRef } from 'react';
 import { SEQUENCE_PRESET_NAMES } from '../../application/sequencePresets';
 import { useI18n } from '../../i18n/I18nProvider';
+import { ShareTask } from '../molecules/ShareTask';
+import { taskAddress } from '../navigation/taskLink';
 import { FormulaField } from '../molecules/FormulaField';
 import { MODES, ModeSwitch } from '../molecules/ModeSwitch';
 import { PresetPicker } from '../molecules/PresetPicker';
@@ -91,6 +93,7 @@ export function SequencePage() {
               </p>
             </>
           )}
+          {model.mode === 'task' && <ShareTask key={model.seed} address={taskAddress({ tool: 'yzygiderlik', seed: model.seed })} />}
           <a className="sheet-link" href="#worksheet">
             {m.sheet.link}
           </a>

@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import { useI18n } from '../../i18n/I18nProvider';
+import { taskAddress } from '../navigation/taskLink';
 import { SolidPicker } from '../molecules/SolidPicker';
 import { SizeFields } from '../molecules/SizeFields';
 import { CutPanel } from '../organisms/CutPanel';
@@ -13,7 +14,7 @@ import { useCutModel } from './useCutModel';
 
 export function CutPage() {
   const { m } = useI18n();
-  const { solid, points, view, gap, result, ...model } = useCutModel();
+  const { solid, points, view, gap, result, seed, ...model } = useCutModel();
   const { kind } = solid.spec;
   const stage = useRef<HTMLDivElement>(null);
 
@@ -55,6 +56,7 @@ export function CutPage() {
             onGuess={guess}
             onApart={model.setApart}
             onNewTask={nextTask}
+            taskAddress={seed === null ? null : taskAddress({ tool: 'kesik', spec: solid.spec, seed })}
           />
           <Theory tool="kesik" />
         </main>

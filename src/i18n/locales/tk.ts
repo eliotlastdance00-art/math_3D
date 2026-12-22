@@ -426,6 +426,12 @@ export const tk: Messages = {
       compare: 'Netijesi köp bolan jem köp düşer; deň bolsa, ähtimallyklary hem deň.',
     },
   },
+  share: {
+    copy: 'Ýumşuň salgysyny göçür',
+    copied: 'Salgy göçürildi: ony açan her kim edil şu ýumşy görer.',
+    failed: 'Göçürip bolmady. Salgyny şu ýerden göçür:',
+    label: 'Ýumşuň salgysy',
+  },
   home: {
     heading: 'Matematikany gör: ilki çakla, soň barla',
     intro: 'Bäş gural, her birinde özüň üýtgedip bolýan surat. Ilki jogaby çaklaýarsyň, soň suratda görýärsiň we çözülişini okaýarsyň. Mugallym üçin her guralda çap edip bolýan ýumuş kagyzy bar.',

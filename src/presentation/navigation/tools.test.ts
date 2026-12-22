@@ -29,6 +29,7 @@ describe('tools', () => {
     expect(pageFromHash('#')).toBe('home');
     expect(pageFromHash('#funksiya')).toBe('funksiya');
     expect(pageFromHash('#worksheet')).toBeNull();
+    expect(pageFromHash('#matrisa?task=k3x9')).toBe('matrisa');
   });
 
   it('remembers the last tool, and none before the first', () => {

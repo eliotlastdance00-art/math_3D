@@ -1,10 +1,12 @@
 import { useMemo, useState } from 'react';
+import { nextSeeded, seeded, type Random, type Seeded } from '../../application/seed';
 import { sequencePreset, sequencePresetOf, type SequencePresetName } from '../../application/sequencePresets';
 import { sequenceSheet } from '../../application/sequenceSheet';
-import { newSequenceTask, SEQUENCE_QUESTIONS, type SequenceTask } from '../../application/sequenceTask';
+import { newSequenceTask, type SequenceTask } from '../../application/sequenceTask';
 import { parseFormula } from '../../domain/formula';
 import { monotony, neighbourhood, range, terms } from '../../domain/sequence';
 import type { Mode } from '../molecules/ModeSwitch';
+import { forgetSharedTask, sharedSeed } from '../navigation/taskLink';
 import { FEWEST_SHOWN, shownCount } from '../scene/sequencePicture';
 
 /** Terms checked: enough for n₀ of ε = 0,01 in the book's example (100), and quick. */
@@ -18,10 +20,13 @@ export const GIVEN = 5;
 /** The neighbourhood that shows a task's limit, where the task names none. */
 const TASK_EPSILON = 0.1;
 
-/** A different kind of question each time, so the four kinds come round. */
-function nextTask(previous: SequenceTask | null): SequenceTask {
-  const kinds = SEQUENCE_QUESTIONS.filter((question) => question !== previous?.question);
-  return newSequenceTask(Math.random, kinds[Math.floor(Math.random() * kinds.length)]);
+const make = (random: Random) => newSequenceTask(random);
+/** A different kind of question each time, so the four kinds come round; its seed is its link. */
+const nextTask = (previous: SequenceTask | null) => nextSeeded(make, previous, Math.random);
+/** The task a link brings, or a new one. */
+function firstTask(): Seeded<SequenceTask> {
+  const seed = sharedSeed('yzygiderlik');
+  return seed === null ? nextTask(null) : { seed, task: make(seeded(seed)) };
 }
 
 const number = (text: string): number | null => {
@@ -38,7 +43,7 @@ const number = (text: string): number | null => {
 export function useSequenceModel() {
   const start = sequencePreset('book');
   const [mode, setMode] = useState<Mode>('task');
-  const [task, setTask] = useState(() => nextTask(null));
+  const [{ seed, task }, setTask] = useState(firstTask);
   const [guess, setGuess] = useState<number | null>(null);
   const [free, setFormula] = useState<string>(start.formula);
   const isTask = mode === 'task';
@@ -71,10 +76,13 @@ export function useSequenceModel() {
   return {
     mode,
     task,
+    /** What the task's link carries. */
+    seed,
     guess,
     answer: setGuess,
     newTask: () => {
       setTask(nextTask(task));
+      forgetSharedTask();
       setGuess(null);
     },
     choose: (next: Mode) => {
@@ -86,6 +94,7 @@ export function useSequenceModel() {
         if (task.limit !== null) setLimit(task.limit);
       } else {
         setTask(nextTask(task));
+        forgetSharedTask();
         setGuess(null);
       }
     },

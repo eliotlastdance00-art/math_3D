@@ -20,7 +20,7 @@ const PAGES: Record<PageName, ComponentType> = {
 
 export function App() {
   const { m } = useI18n();
-  const page = usePage();
+  const { page, version } = usePage();
   const titles: Record<PageName, string> = {
     home: m.home.heading,
     kesik: m.pageTitle,
@@ -36,5 +36,5 @@ export function App() {
   }, [title]);
 
   const Page = PAGES[page];
-  return <Page />;
+  return <Page key={version} />;
 }

@@ -2,9 +2,11 @@ import { useMemo, useRef, useState } from 'react';
 import { cutPieces } from '../../application/cutting';
 import { carryPoints, startPoints, type Points } from '../../application/points';
 import { DEFAULT_SPECS } from '../../application/solids';
+import { newSeed, seeded } from '../../application/seed';
 import { newTask } from '../../application/task';
 import { buildSolid, type Solid, type SolidKind, type SolidSpec } from '../../domain/solids';
 import type { Vec3 } from '../../domain/vector';
+import { forgetSharedTask, sharedCut } from '../navigation/taskLink';
 import type { Outcome } from '../organisms/CutPanel';
 import { startView, viewOfCut, type View } from '../scene/view';
 import { useTween } from './useTween';
@@ -31,15 +33,27 @@ interface Model {
   cutting: Cutting | null;
   /** How far the pieces are apart, from 0 to 1. */
   gap: number;
+  /** The seed of the task on show, with the solid's sizes its link; null for points set by hand. */
+  seed: number | null;
 }
 
-const uncut = (solid: Solid, points: Points): Model => ({
+const uncut = (solid: Solid, points: Points, seed: number | null = null): Model => ({
   solid,
   points,
   view: startView(solid.spec.kind),
   cutting: null,
   gap: 0,
+  seed,
 });
+
+/** The points of a task follow from its seed and the solid. */
+const task = (solid: Solid, seed: number): Model => uncut(solid, newTask(solid, seeded(seed)), seed);
+
+/** The task a link brings, or the cube with its first points. */
+function first(): Model {
+  const shared = sharedCut();
+  return shared ? task(buildSolid(shared.spec), shared.seed) : fresh('cube');
+}
 
 function fresh(kind: SolidKind): Model {
   const solid = buildSolid(DEFAULT_SPECS[kind]);
@@ -60,7 +74,8 @@ function withPoints(old: Model, points: Points): Model {
 
 function withSpec(old: Model, spec: SolidSpec): Model {
   const solid = buildSolid(spec);
-  return recut({ ...old, solid, points: carryPoints(old.solid, solid, old.points) });
+  // Other sizes make another task: the link would no longer bring these points.
+  return recut({ ...old, solid, points: carryPoints(old.solid, solid, old.points), seed: null });
 }
 
 /** After a change the plane lies elsewhere, so the old guess is no longer judged. */
@@ -72,10 +87,10 @@ function recut(model: Model): Model {
 }
 
 export function useCutModel() {
-  const [model, setModel] = useState(() => fresh('cube'));
+  const [model, setModel] = useState(first);
   const { play, stop } = useTween();
   const isTurnedByHand = useRef(false);
-  const { solid, points, view, cutting, gap } = model;
+  const { solid, points, view, cutting, gap, seed } = model;
 
   const facing = cutting?.facing;
   const pieces = useMemo(
@@ -87,6 +102,7 @@ export function useCutModel() {
   const start = (kind: SolidKind) => {
     stop();
     setModel(fresh(kind));
+    forgetSharedTask();
   };
 
   const guess = (sides: number) => {
@@ -122,7 +138,8 @@ export function useCutModel() {
 
   const nextTask = () => {
     stop();
-    setModel(uncut(solid, newTask(solid, Math.random)));
+    setModel(task(solid, newSeed(Math.random)));
+    forgetSharedTask();
   };
 
   return {
@@ -135,7 +152,11 @@ export function useCutModel() {
     guess,
     setApart,
     nextTask,
-    resize: (spec: SolidSpec) => setModel((old) => withSpec(old, spec)),
+    resize: (spec: SolidSpec) => {
+      setModel((old) => withSpec(old, spec));
+      forgetSharedTask();
+    },
+    seed,
     movePoints: (next: Points) => setModel((old) => withPoints(old, next)),
     turnTo: (next: View) => {
       isTurnedByHand.current = true;

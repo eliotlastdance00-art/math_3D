@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
-import { newSurfaceTask, SURFACE_QUESTIONS, type SurfaceQuestion, type SurfaceTask } from '../../application/surfaceTask';
+import { nextSeeded, seeded, type Random, type Seeded } from '../../application/seed';
+import { newSurfaceTask, type SurfaceQuestion, type SurfaceTask } from '../../application/surfaceTask';
 import { formulaOf, surfacePresetOf, type SurfacePresetName } from '../../application/surfacePresets';
 import { parseFormula, type Formula } from '../../domain/formula';
 import { sampleGrid, SQUARE } from '../../domain/surface';
@@ -7,6 +8,7 @@ import { cutPicture, type Cut, type CutPicture, type CutPlace } from '../scene/s
 import { surfaceFrame } from '../scene/surfacePicture';
 import type { View } from '../scene/view';
 import type { Mode } from '../molecules/ModeSwitch';
+import { forgetSharedTask, sharedSeed } from '../navigation/taskLink';
 
 const START_VIEW: View = { yaw: -0.6, pitch: 0.5 };
 /** Cells along each side: smooth enough, and 576 faces keep turning quick on a phone. */
@@ -21,10 +23,13 @@ const FACING: Partial<Record<Cut, View>> = {
   alongY: { yaw: -0.45, pitch: 0.3 },
 };
 
-/** A different kind of question each time, so the four kinds come round. */
-function nextTask(previous: SurfaceTask | null): SurfaceTask {
-  const kinds = SURFACE_QUESTIONS.filter((question) => question !== previous?.question);
-  return newSurfaceTask(Math.random, kinds[Math.floor(Math.random() * kinds.length)]);
+const make = (random: Random) => newSurfaceTask(random);
+/** A different kind of question each time, so the four kinds come round; its seed is its link. */
+const nextTask = (previous: SurfaceTask | null) => nextSeeded(make, previous, Math.random);
+/** The task a link brings, or a new one. */
+function firstTask(): Seeded<SurfaceTask> {
+  const seed = sharedSeed('funksiya');
+  return seed === null ? nextTask(null) : { seed, task: make(seeded(seed)) };
 }
 
 /** The cut that shows the answer: the plane of the derivative asked about, or z = C. */
@@ -45,7 +50,7 @@ function levelSpot(f: Formula) {
  */
 export function useSurfaceModel() {
   const [mode, setMode] = useState<Mode>('task');
-  const [task, setTask] = useState(() => nextTask(null));
+  const [{ seed, task }, setTask] = useState(firstTask);
   const [guess, setGuess] = useState<number | null>(null);
   const [free, setFree] = useState(formulaOf('bowl'));
   const [view, setView] = useState(START_VIEW);
@@ -80,6 +85,8 @@ export function useSurfaceModel() {
   return {
     mode,
     task,
+    /** What the task's link carries. */
+    seed,
     guess,
     isHidden,
     choose: (next: Mode) => {
@@ -93,6 +100,7 @@ export function useSurfaceModel() {
         setLevel(Math.round(c * 10) / 10);
       } else {
         setTask(nextTask(task));
+        forgetSharedTask();
         setGuess(null);
         setView(START_VIEW);
       }
@@ -103,6 +111,7 @@ export function useSurfaceModel() {
     },
     newTask: () => {
       setTask(nextTask(task));
+      forgetSharedTask();
       setGuess(null);
       setView(START_VIEW);
     },

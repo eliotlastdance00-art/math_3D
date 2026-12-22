@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { sharedTaskOf } from './taskLink';
 import { pageFromHash, saveTool, type Page } from './tools';
 
 const browserStorage = () => window.localStorage;
@@ -12,8 +13,10 @@ const showInAddress = (page: Page) =>
  * A new page starts at its top; if a link took us there, the keyboard focus goes to the same
  * place in the new page's header: the current tool in the menu, or the site's name.
  */
-export function usePage(): Page {
+export function usePage(): { page: Page; version: number } {
   const [page, setPage] = useState<Page>(() => pageFromHash(location.hash) ?? 'home');
+  /** Grows when the address brings another task for the open tool: the tool starts anew with it. */
+  const [version, setVersion] = useState(0);
   const current = useRef(page);
   const refocus = useRef(false);
   const first = useRef(true);
@@ -21,8 +24,8 @@ export function usePage(): Page {
   useEffect(() => {
     current.current = page;
     if (page !== 'home') saveTool(browserStorage, page);
-    // Also tidies an address such as `#worksheet` or a bare `#` into the page's own.
-    showInAddress(page);
+    // Tidies an address such as `#worksheet` or a bare `#` into the page's own; a task in it stays.
+    if (pageFromHash(location.hash) !== page || location.href.endsWith('#')) showInAddress(page);
     if (first.current) {
       first.current = false;
       return;
@@ -37,6 +40,8 @@ export function usePage(): Page {
   useEffect(() => {
     const follow = () => {
       const next = pageFromHash(location.hash);
+      // Another task for the tool that is open: it starts anew with it.
+      if (next === current.current && sharedTaskOf(location.hash)) return setVersion((v) => v + 1);
       // A place on the page, such as the sheet, or the page that is open already.
       if (!next || next === current.current) return showInAddress(current.current);
       // Read before setPage: React may rebuild the page during this event.
@@ -48,5 +53,5 @@ export function usePage(): Page {
     return () => removeEventListener('hashchange', follow);
   }, []);
 
-  return page;
+  return { page, version };
 }

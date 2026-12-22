@@ -285,6 +285,14 @@ export interface Messages {
     title: string;
     steps: Record<StepName, string>;
   };
+  /** A link to the task on show, for a teacher to send. */
+  share: {
+    copy: string;
+    copied: string;
+    failed: string;
+    /** Names the field with the link, when it has to be copied by hand. */
+    label: string;
+  };
   /** The start page: what the site is and what each tool is for. */
   home: {
     heading: string;

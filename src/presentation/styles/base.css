@@ -577,6 +577,40 @@ button {
   font-weight: 400;
 }
 
+/* A link to the task on show: a quiet text button, like the sheet's link below it. */
+.share-task {
+  display: grid;
+  gap: 4px;
+}
+.share-task .text-button,
+.panel .share-task .text-button:hover {
+  width: fit-content;
+  min-height: 44px;
+  padding: 10px 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-weight: 500;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+/* Empty until a copy: the live region stays in place, so the news is read out. */
+.share-task [role='status'] {
+  color: var(--ink-soft);
+  font-size: 15px;
+}
+.share-task input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+}
+
 /* The start page: one cut of a cube to begin with, then the five tools. */
 a.brand {
   color: inherit;
