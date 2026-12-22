@@ -65,7 +65,7 @@ test('opens with 9 or 10, and nothing gives the answer away', async ({ page }) =
 
 test('after a wrong guess both sums can be seen and tried', async ({ page }) => {
   await choices(page).getByText('deň').click();
-  await expect(heading(page)).toHaveText('Ýok, jogaby: 10');
+  await expect(heading(page)).toHaveText('Nädogry. Dogry jogap: 10');
   await expect(page.getByText('Seniň çaklamaň: deň.')).toBeVisible();
   await expect(page.locator('.panel')).toContainText(/Jemi 9: 3\s·\s6 \+ 2\s·\s3 \+ 1\s=\s25\.\sJemi 10: 3\s·\s6 \+ 3\s·\s3\s=\s27\./);
   await expect(inside(page)).toHaveCount(27);

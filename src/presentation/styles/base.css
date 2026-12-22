@@ -514,6 +514,47 @@ button {
   text-anchor: middle;
   dominant-baseline: central;
 }
+.true-shape .split line {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+.true-shape .split text {
+  font-weight: 700;
+}
+
+/* The worked solution: words, then the working on lines of its own */
+.solution summary {
+  width: fit-content;
+  padding: 10px 0;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.solution ol {
+  display: grid;
+  gap: 14px;
+  margin: 8px 0 0;
+  padding-left: 24px;
+}
+.solution li::marker {
+  font-weight: 700;
+}
+.solution .working {
+  display: block;
+  margin-top: 4px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+/* "3·6 = 18" goes to the next line whole */
+.solution .working span {
+  display: inline-block;
+  max-width: 100%;
+  margin-right: 10px;
+}
 figcaption {
   margin-top: 10px;
   display: flex;

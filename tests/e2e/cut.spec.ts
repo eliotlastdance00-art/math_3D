@@ -63,6 +63,8 @@ test('a new task asks the question again; focus follows both ways', async ({ pag
   await expect(result(page)).toHaveText(/^Dogry/);
   await expect(result(page)).toBeFocused();
   await page.keyboard.press('Tab');
+  await expect(page.locator('.solution summary')).toBeFocused();
+  await page.keyboard.press('Tab');
   await expect(button(page, 'Täze ýumuş')).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(result(page)).toHaveText('Kesik näçeburçluk bolar?');

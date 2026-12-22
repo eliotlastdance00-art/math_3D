@@ -27,8 +27,10 @@ export function trueShape({ polygon }: Section, facing: Vec3): ScreenPoint[] {
 /** Room around the shape for the lengths. */
 const MARGIN = { x: 44, y: 28 };
 const LABEL_GAP = 17;
+/** From a corner out to its name. */
+const NAME_GAP = 15;
 
-/** Fits the shape into a box; `labels[i]` is the place for the length of side `i`. */
+/** Fits the shape into a box; `labels[i]` is the place for the length of side `i`, `names[i]` for the name of corner `i`. */
 export function layoutShape(shape: readonly ScreenPoint[], box: Size) {
   const xs = shape.map((p) => p.x);
   const ys = shape.map((p) => p.y);
@@ -46,7 +48,11 @@ export function layoutShape(shape: readonly ScreenPoint[], box: Size) {
     y: corners.reduce((sum, p) => sum + p.y, 0) / corners.length,
   };
   const labels = corners.map((p, i) => outside(p, at(corners, (i + 1) % corners.length), centre));
-  return { corners, labels };
+  const names = corners.map(({ x, y }) => {
+    const away = Math.hypot(x - centre.x, y - centre.y) || 1;
+    return { x: x + ((x - centre.x) / away) * NAME_GAP, y: y + ((y - centre.y) / away) * NAME_GAP };
+  });
+  return { corners, labels, names };
 }
 
 /** A little way out from the middle of the side `a b`. */

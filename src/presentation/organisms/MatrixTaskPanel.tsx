@@ -1,9 +1,11 @@
 import { useEffect, useRef } from 'react';
 import { checkGuess, type Choice, type MatrixTask } from '../../application/matrixTask';
+import { matrixSolution } from '../../application/solution/matrixSolution';
 import { at } from '../../domain/at';
 import { determinant } from '../../domain/matrix';
 import { useI18n } from '../../i18n/I18nProvider';
 import { ChoiceButtons } from '../molecules/ChoiceButtons';
+import { Solution } from '../molecules/Solution';
 import { effectSentence } from '../text/effectSentence';
 import { MatrixFields } from '../molecules/MatrixFields';
 
@@ -72,6 +74,7 @@ export function MatrixTaskPanel({ task, guess, onGuess, onNewTask }: Props) {
             <p className="soft">{t.yourGuess(inSentence(at(task.options, guess)))}</p>
           )}
           <p>{explain()}</p>
+          <Solution steps={matrixSolution(task)} />
           <div className="actions">
             <button type="button" className="main" onClick={() => press(onNewTask)}>
               {m.newTask}

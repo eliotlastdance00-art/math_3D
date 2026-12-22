@@ -17,12 +17,18 @@ export type SequenceChoice =
   /** Exact, as typed: "5/6", "-2". */
   | { kind: 'number'; value: string };
 
+/** A ratio of polynomials: coefficients from the highest power of n down. */
+export interface Ratio {
+  top: readonly number[];
+  bottom: readonly number[];
+}
+
 /** Why the answer is so; formulas as typed. */
 export type Reason =
   /** Equal degrees: the ratio of the leading coefficients. */
-  | { kind: 'leading'; limit: string }
-  | { kind: 'lowerDegree' }
-  | { kind: 'higherDegree' }
+  | ({ kind: 'leading'; limit: string } & Ratio)
+  | ({ kind: 'lowerDegree' } & Ratio)
+  | ({ kind: 'higherDegree' } & Ratio)
   /** qⁿ with |q| < 1, or |q| > 1. */
   | { kind: 'powerShrinks'; q: string }
   | { kind: 'powerGrows'; q: string }
@@ -34,10 +40,13 @@ export type Reason =
   | { kind: 'tail'; tail: string; limit: string }
   | { kind: 'distance'; k: number; epsilon: number; n0: number }
   /** The sign of xₙ₊₁ − xₙ is the same for every n. */
-  | { kind: 'difference'; difference: string; direction: 'increasing' | 'decreasing' }
+  | { kind: 'difference'; difference: string; direction: 'increasing' | 'decreasing'; of: DifferenceOf }
   /** The difference is negative up to n = `until` and positive after it. */
-  | { kind: 'turns'; difference: string; until: number }
+  | { kind: 'turns'; difference: string; until: number; k: number }
   | { kind: 'alternates' };
+
+/** What the difference is worked out from: (an + b)/(cn + d), or a + k/n. */
+export type DifferenceOf = { kind: 'ratio'; a: number; b: number; c: number; d: number } | { kind: 'tail'; k: number };
 
 interface Family {
   /** As typed in the formula field. */
@@ -100,7 +109,7 @@ function equalDegrees(random: Random): Family & { top: number[]; bottom: number[
   // The whole sequence would be one number: draw again.
   if (top.every((k, i) => k * (bottom[0] as number) === (top[0] as number) * (bottom[i] as number))) return equalDegrees(random);
   const limit = fraction(top[0] as number, bottom[0] as number);
-  return { formula: ratio(top, bottom), limit, reason: { kind: 'leading', limit }, top, bottom };
+  return { formula: ratio(top, bottom), limit, reason: { kind: 'leading', limit, top, bottom }, top, bottom };
 }
 
 function tail(random: Random, k: number): Family {
@@ -115,7 +124,7 @@ const CONVERGENT: readonly ((random: Random) => Family)[] = [
   (random) => {
     const top = random() < 0.5 ? [between(random, 1, 5)] : [between(random, 1, 5), between(random, 0, 5)];
     const bottom = top.length === 1 ? [between(random, 1, 3), between(random, 0, 5)] : [between(random, 1, 3), 0, between(random, 0, 5)];
-    return { formula: ratio(top, bottom), limit: '0', reason: { kind: 'lowerDegree' } };
+    return { formula: ratio(top, bottom), limit: '0', reason: { kind: 'lowerDegree', top, bottom } };
   },
   (random) => {
     const q = pick(random, ['1/2', '2/3', '3/4', '-1/2', '-2/3', '-3/4']);
@@ -132,7 +141,7 @@ const DIVERGENT: readonly ((random: Random) => Family)[] = [
   (random) => {
     const top = [nonZero(random, 3), between(random, -4, 4), between(random, 0, 5)];
     const bottom = [between(random, 1, 5), between(random, 1, 5)];
-    return { formula: ratio(top, bottom), limit: null, reason: { kind: 'higherDegree' } };
+    return { formula: ratio(top, bottom), limit: null, reason: { kind: 'higherDegree', top, bottom } };
   },
   (random) => {
     const q = pick(random, ['3/2', '4/3', '2', '-3/2', '-2']);
@@ -161,7 +170,7 @@ const MONOTONIC: Record<Direction, readonly ((random: Random) => Family)[]> = {
       return {
         formula: polynomial([1, -k, 0]),
         limit: null,
-        reason: { kind: 'turns', difference: polynomial([2, 1 - k]), until: k / 2 - 1 },
+        reason: { kind: 'turns', difference: polynomial([2, 1 - k]), until: k / 2 - 1, k },
       };
     },
   ],
@@ -174,14 +183,14 @@ function moebius(random: Random, sign: 1 | -1): Family {
   if (Math.sign(decides) !== sign) return moebius(random, sign);
   const difference = `${decides}/((${polynomial([c, d])})(${polynomial([c, c + d])}))`;
   const direction = sign > 0 ? 'increasing' : 'decreasing';
-  return { formula: ratio([a, b], [c, d]), limit: fraction(a, c), reason: { kind: 'difference', difference, direction } };
+  return { formula: ratio([a, b], [c, d]), limit: fraction(a, c), reason: { kind: 'difference', difference, direction, of: { kind: 'ratio', a, b, c, d } } };
 }
 
 /** a + k/n falls for k > 0 and rises for k < 0. */
 function shiftedTail(random: Random, sign: 1 | -1): Family {
   const k = -sign * between(random, 1, 5);
   const direction = sign > 0 ? 'increasing' : 'decreasing';
-  return { ...tail(random, k), reason: { kind: 'difference', difference: `${-k}/(n(n + 1))`, direction } };
+  return { ...tail(random, k), reason: { kind: 'difference', difference: `${-k}/(n(n + 1))`, direction, of: { kind: 'tail', k } } };
 }
 
 const valueOf = (text: string): number => {

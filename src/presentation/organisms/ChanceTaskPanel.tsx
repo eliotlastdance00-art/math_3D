@@ -1,4 +1,5 @@
 import { reduced, type ChanceChoice, type ChanceTask } from '../../application/chanceTask';
+import { chanceSolution } from '../../application/solution/chanceSolution';
 import { useI18n } from '../../i18n/I18nProvider';
 import { eventPhrase, thrownText, whole } from '../text/chanceText';
 import { GuessPanel } from './GuessPanel';
@@ -44,6 +45,7 @@ export function ChanceTaskPanel({ task, chance, reason, ...rest }: Props) {
       how={t.task.how}
       options={task.options.map(say)}
       correct={task.correct}
+      solution={chanceSolution(task)}
       explanation={whole(reason.join('\n') + lowest())}
     >
       <p className="given">{compared ? thrown : `${thrown} ${t.task.event(eventPhrase(t, task))}`}</p>

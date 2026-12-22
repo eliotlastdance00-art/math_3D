@@ -89,7 +89,9 @@ test('Funksiýa tasks can be solved from the keyboard alone', async ({ page }) =
   await page.keyboard.press('Enter');
   const heading = page.locator('main').getByRole('heading', { level: 2 });
   await expect(heading).toBeFocused();
-  await expect(heading).toHaveText(/^(Dogry|Ýok)/);
+  await expect(heading).toHaveText(/^(Dogry|Nädogry)/);
+  // The formula, the solution, then the next task.
+  await page.keyboard.press('Tab');
   await page.keyboard.press('Tab');
   await page.keyboard.press('Tab');
   await expect(page.getByRole('button', { name: 'Täze ýumuş' })).toBeFocused();
@@ -118,7 +120,9 @@ test('Yzygiderlik tasks can be solved from the keyboard alone', async ({ page })
   await page.keyboard.press('Enter');
   const heading = page.locator('main').getByRole('heading', { level: 2 });
   await expect(heading).toBeFocused();
-  await expect(heading).toHaveText(/^(Dogry|Ýok)/);
+  await expect(heading).toHaveText(/^(Dogry|Nädogry)/);
+  // The formula, the solution, then the next task.
+  await page.keyboard.press('Tab');
   await page.keyboard.press('Tab');
   await page.keyboard.press('Tab');
   await expect(page.getByRole('button', { name: 'Täze ýumuş' })).toBeFocused();
@@ -171,7 +175,9 @@ test('Ähtimallyk tasks can be solved and tried from the keyboard alone', async 
   await page.keyboard.press('Enter');
   const heading = page.locator('main .panel').getByRole('heading', { level: 2 });
   await expect(heading).toBeFocused();
-  await expect(heading).toHaveText('Ýok, jogaby: 10');
+  await expect(heading).toHaveText('Nädogry. Dogry jogap: 10');
+  await page.keyboard.press('Tab');
+  await expect(page.locator('.solution summary')).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(page.getByRole('button', { name: 'Täze ýumuş' })).toBeFocused();
   await page.keyboard.press('Tab');

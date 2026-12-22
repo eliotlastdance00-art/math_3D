@@ -77,7 +77,7 @@ test('a wrong guess shows the answer and what was guessed', async ({ page }) => 
   const wrong = choices(page).filter({ hasNotText: new RegExp(`^${answer}$`) }).first();
   const guessed = (await wrong.textContent()) ?? '';
   await wrong.click();
-  await expect(heading(page)).toHaveText(`Ýok, jogaby: ${answer}`);
+  await expect(heading(page)).toHaveText(`Nädogry. Dogry jogap: ${answer}`);
   await expect(page.getByText(`Seniň çaklamaň: ${guessed}.`)).toBeVisible();
 });
 

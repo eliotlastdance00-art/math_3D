@@ -1,9 +1,11 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { MOST_SIDES, sideOptions, type Pieces } from '../../application/cutting';
+import { CORNERS, sectionSolution } from '../../application/solution/sectionSolution';
 import { at } from '../../domain/at';
 import type { SolidKind } from '../../domain/solids';
 import { useI18n } from '../../i18n/I18nProvider';
 import { GuessOptions } from '../molecules/GuessOptions';
+import { Solution } from '../molecules/Solution';
 import { TrueShape } from '../molecules/TrueShape';
 import { trueShape } from '../scene/trueShape';
 
@@ -87,6 +89,7 @@ const isWrong = ({ guess, moved, section }: Outcome) => !moved && guess !== sect
 function Answer({ kind, result, name }: { kind: SolidKind; result: Outcome; name: string }) {
   const { m, n, area } = useI18n();
   const { section, facing } = result;
+  const [isSolved, setSolved] = useState(false);
   const lengths = section.sides.map(n);
   return (
     <>
@@ -96,12 +99,14 @@ function Answer({ kind, result, name }: { kind: SolidKind; result: Outcome; name
           label={m.shapeLabel(name, lengths.join('; '))}
           shape={trueShape(section, facing)}
           lengths={lengths}
+          corners={isSolved ? CORNERS : undefined}
         />
         <figcaption>
           <span>{m.shapeCaption}</span>
           <strong>{area(section.area)}</strong>
         </figcaption>
       </figure>
+      <Solution steps={sectionSolution(section)} onToggle={setSolved} />
     </>
   );
 }

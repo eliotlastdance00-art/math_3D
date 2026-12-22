@@ -1,4 +1,5 @@
 import type { Reason, SequenceChoice, SequenceTask } from '../../application/sequenceTask';
+import { sequenceSolution } from '../../application/solution/sequenceSolution';
 import { useI18n } from '../../i18n/I18nProvider';
 import { FormulaField } from '../molecules/FormulaField';
 import { prettyFormula } from '../text/surfaceText';
@@ -62,6 +63,7 @@ export function SequenceTaskPanel({ task, given, ...rest }: Props) {
       how={t.how(String(given))}
       options={task.options.map(say)}
       correct={task.correct}
+      solution={sequenceSolution(task)}
       explanation={why(task.reason)}
     >
       <FormulaField label={t.formulaLabel} hint={t.formulaHint} value={task.formula} name="xₙ =" variables={['n']} readOnly />

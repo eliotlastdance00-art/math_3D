@@ -62,7 +62,7 @@ test('the right guess is confirmed and explained, many tasks in a row', async ({
     const verdict = page.locator('main').getByRole('heading', { level: 2 });
     await expect(verdict).toHaveText(`Dogry, ${answer.replace(/^(Hawa|Ýok)$/, (word) => word.toLowerCase())}!`);
     await expect(verdict).toBeFocused();
-    await expect(page.getByText(/det A = |sütünine geçýär/)).toBeVisible();
+    await expect(page.locator('.panel > p').filter({ hasText: /det A = |sütünine geçýär/ })).toBeVisible();
     await expect(page.getByRole('slider')).toBeEnabled();
     await expect(page.getByRole('slider')).toHaveValue('100');
     await page.getByRole('button', { name: 'Täze ýumuş' }).click();
@@ -75,7 +75,7 @@ test('a wrong guess shows the answer and what was guessed', async ({ page }) => 
   const wrong = choices(page).filter({ hasNotText: new RegExp(`^${answer.replace(/[()]/g, '\\$&')}$`) }).first();
   const guessed = (await wrong.textContent()) ?? '';
   await wrong.click();
-  await expect(page.locator('main').getByRole('heading', { level: 2 })).toHaveText(/^Ýok, jogaby: /);
+  await expect(page.locator('main').getByRole('heading', { level: 2 })).toHaveText(/^Nädogry\. Dogry jogap: /);
   await expect(page.getByText(`Seniň çaklamaň: ${guessed.replace(/^(Hawa|Ýok)$/, (word) => word.toLowerCase())}.`)).toBeVisible();
 });
 

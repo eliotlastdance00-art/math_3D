@@ -1,6 +1,8 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { at } from '../../domain/at';
 import { useI18n } from '../../i18n/I18nProvider';
+import type { Step } from '../../application/solution/step';
+import { Solution } from '../molecules/Solution';
 import { ChoiceButtons } from '../molecules/ChoiceButtons';
 
 interface Props {
@@ -14,6 +16,8 @@ interface Props {
   guess: number | null;
   /** Why the answer is so. */
   explanation: string;
+  /** How to work it out by hand. */
+  solution: readonly Step[];
   onGuess: (option: number) => void;
   onNewTask: () => void;
   /** What is given: the formula. */
@@ -21,7 +25,7 @@ interface Props {
 }
 
 /** Predict, observe, explain: the question and the choices, then the verdict and why. */
-export function GuessPanel({ task, question, how, options, correct, guess, explanation, onGuess, onNewTask, children }: Props) {
+export function GuessPanel({ task, question, how, options, correct, guess, explanation, solution, onGuess, onNewTask, children }: Props) {
   const { m } = useI18n();
   const heading = useRef<HTMLHeadingElement>(null);
   const isPressed = useRef(false);
@@ -57,6 +61,7 @@ export function GuessPanel({ task, question, how, options, correct, guess, expla
         <>
           {guess !== correct && <p className="soft">{m.matrix.yourGuess(at(options, guess))}</p>}
           <p>{explanation}</p>
+          <Solution steps={solution} />
           <div className="actions">
             <button type="button" className="main" onClick={() => press(onNewTask)}>
               {m.newTask}

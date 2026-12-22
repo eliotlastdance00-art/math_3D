@@ -1,3 +1,4 @@
+import type { StepName } from '../application/solution/step';
 import type { SurfacePresetName } from '../application/surfacePresets';
 import type { CoinEventKind, Count, EventKind, Thing } from '../application/chanceEvents';
 import type { SequencePresetName } from '../application/sequencePresets';
@@ -278,6 +279,11 @@ export interface Messages {
       most: (most: string) => string;
       graphLabel: string;
     };
+  };
+  /** The worked solution shown after the guess. */
+  solution: {
+    title: string;
+    steps: Record<StepName, string>;
   };
   sheet: {
     link: string;

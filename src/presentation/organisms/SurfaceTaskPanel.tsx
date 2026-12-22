@@ -1,4 +1,5 @@
 import type { SurfaceChoice, SurfaceTask } from '../../application/surfaceTask';
+import { surfaceSolution } from '../../application/solution/surfaceSolution';
 import { useI18n } from '../../i18n/I18nProvider';
 import { FormulaField } from '../molecules/FormulaField';
 import { GuessPanel } from './GuessPanel';
@@ -30,7 +31,7 @@ export function SurfaceTaskPanel({ task, ...rest }: Props) {
   const point = m.matrix.vector([n(task.point.x0), n(task.point.y0)]);
   const question = task.question === 'level' ? t.ask.level : t.ask[task.question](point);
   return (
-    <GuessPanel {...rest} task={task} question={question} how={t.how} options={task.options.map(say)} correct={task.correct}>
+    <GuessPanel {...rest} task={task} question={question} how={t.how} options={task.options.map(say)} correct={task.correct} solution={surfaceSolution(task)}>
       <FormulaField label={t.formulaLabel} hint={t.formulaHint} value={task.formula} readOnly />
     </GuessPanel>
   );
