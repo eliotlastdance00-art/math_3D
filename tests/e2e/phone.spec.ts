@@ -162,7 +162,7 @@ test('Ähtimallyk on a phone: every control is reached and not covered by the pi
     await control.focus();
     const isUncovered = await control.evaluate((element) => {
       // A link in a sentence may wrap: its first line is where a finger would tap.
-      const { left, top, width, height } = element.getClientRects()[0];
+      const { left, top, width, height } = element.getClientRects()[0]!;
       return element.contains(document.elementFromPoint(left + width / 2, top + height / 2));
     });
     expect(isUncovered, (await control.textContent()) ?? '').toBe(true);
@@ -209,7 +209,7 @@ for (const size of [{ width: 844, height: 390 }, { width: 640, height: 400 }, { 
       await control.focus();
       const isUncovered = await control.evaluate((element) => {
         // A link in a sentence may wrap: its first line is where a finger would tap.
-        const { left, top, width, height } = element.getClientRects()[0];
+        const { left, top, width, height } = element.getClientRects()[0]!;
         return element.contains(document.elementFromPoint(left + width / 2, top + height / 2));
       });
       expect(isUncovered, (await control.textContent()) ?? '').toBe(true);
