@@ -185,6 +185,8 @@ test('Ähtimallyk tasks can be solved and tried from the keyboard alone', async 
   await page.keyboard.press('Tab');
   await expect(page.getByRole('button', { name: 'Täze ýumuş' })).toBeFocused();
   await page.keyboard.press('Tab');
+  await expect(page.locator('.tutor summary')).toBeFocused();
+  await page.keyboard.press('Tab');
   await expect(page.getByRole('button', { name: 'Jemi 9', exact: true })).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page.locator('.chance-value')).toContainText('25/216');

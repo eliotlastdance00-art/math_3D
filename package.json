@@ -10,6 +10,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:e2e": "VITE_TUTOR_URL=http://localhost:4180/tutor-test vite build",
     "preview": "vite preview --port 4180 --strictPort",
     "typecheck": "tsc",
     "test": "vitest run",

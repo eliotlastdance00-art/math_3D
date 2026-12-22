@@ -37,9 +37,12 @@ export function ChanceTaskPanel({ task, chance, reason, ...rest }: Props) {
   };
 
   const thrown = thrownText(t, task);
+  const given = compared ? thrown : `${thrown} ${t.task.event(eventPhrase(t, task))}`;
   return (
     <GuessPanel
       {...rest}
+      tool="ahtimallyk"
+      given={given}
       task={task}
       question={compared ? t.task.ask.likelier(...(compared.map(String) as [string, string])) : t.task.ask[question === 'count' ? 'count' : 'value']}
       how={t.task.how}
@@ -48,7 +51,7 @@ export function ChanceTaskPanel({ task, chance, reason, ...rest }: Props) {
       solution={chanceSolution(task)}
       explanation={whole(reason.join('\n') + lowest())}
     >
-      <p className="given">{compared ? thrown : `${thrown} ${t.task.event(eventPhrase(t, task))}`}</p>
+      <p className="given">{given}</p>
     </GuessPanel>
   );
 }

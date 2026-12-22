@@ -426,6 +426,21 @@ export const en: Messages = {
       compare: 'The sum with more outcomes comes up more often; if they are equal, so are the probabilities.',
     },
   },
+  tutor: {
+    title: 'Ask the AI tutor',
+    disclosure: 'An artificial intelligence (AI) answers here, not a person. It can be wrong: check the solution yourself.',
+    label: 'Your question',
+    send: 'Ask',
+    startBefore: 'Where do I start?',
+    startAfter: 'Why is that?',
+    thinking: 'The AI tutor is thinking…',
+    problems: {
+      failed: 'The AI tutor could not answer just now. Ask again a little later.',
+      offline: 'No internet, it seems: the AI tutor cannot be reached.',
+    },
+    you: 'You',
+    ai: 'AI tutor',
+  },
   share: {
     copy: 'Copy a link to this task',
     copied: 'Link copied: whoever opens it gets this same task.',

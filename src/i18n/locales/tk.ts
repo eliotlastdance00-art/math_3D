@@ -426,6 +426,21 @@ export const tk: Messages = {
       compare: 'Netijesi köp bolan jem köp düşer; deň bolsa, ähtimallyklary hem deň.',
     },
   },
+  tutor: {
+    title: 'AI mugallymdan sora',
+    disclosure: 'Bu ýerde saňa adam däl-de, emeli aň (AI) jogap berýär. Ol ýalňyşyp biler: çözülişi özüň hem barla.',
+    label: 'Soragyň',
+    send: 'Sora',
+    startBefore: 'Nireden başlamaly?',
+    startAfter: 'Näme üçin beýle?',
+    thinking: 'AI mugallym pikirlenýär…',
+    problems: {
+      failed: 'AI mugallym häzir jogap berip bilmedi. Biraz soňra ýene sora.',
+      offline: 'Internet ýok ýaly: AI mugallyma ýetip bolmady.',
+    },
+    you: 'Sen',
+    ai: 'AI mugallym',
+  },
   share: {
     copy: 'Ýumşuň salgysyny göçür',
     copied: 'Salgy göçürildi: ony açan her kim edil şu ýumşy görer.',

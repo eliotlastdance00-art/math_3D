@@ -8,6 +8,7 @@ import { ChoiceButtons } from '../molecules/ChoiceButtons';
 import { Solution } from '../molecules/Solution';
 import { effectSentence } from '../text/effectSentence';
 import { MatrixFields } from '../molecules/MatrixFields';
+import { Tutor } from './Tutor';
 
 const BASES = ['i', 'j', 'k'] as const;
 
@@ -82,6 +83,13 @@ export function MatrixTaskPanel({ task, guess, onGuess, onNewTask }: Props) {
           </div>
         </>
       )}
+      <Tutor
+        tool="matrisa"
+        task={`${question}\nA = [${task.matrix.map((row) => row.map(n).join(', ')).join('; ')}] (rows; the columns are where i, j, k go)\nChoices: ${task.options.map(say).join('; ')}`}
+        answer={answer}
+        steps={matrixSolution(task)}
+        guess={guess === null ? null : inSentence(at(task.options, guess))}
+      />
     </section>
   );
 

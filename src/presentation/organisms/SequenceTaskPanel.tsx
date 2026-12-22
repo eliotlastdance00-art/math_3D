@@ -58,6 +58,8 @@ export function SequenceTaskPanel({ task, given, ...rest }: Props) {
   return (
     <GuessPanel
       {...rest}
+      tool="yzygiderlik"
+      given={`xₙ = ${task.formula}`}
       task={task}
       question={question}
       how={t.how(String(given))}

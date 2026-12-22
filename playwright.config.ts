@@ -19,5 +19,6 @@ export default defineConfig({
       },
     },
   ],
-  webServer: { command: 'npm run preview', url, reuseExistingServer: !process.env.CI },
+  // The tests build with a tutor address of their own, which they answer themselves.
+  webServer: { command: 'npm run build:e2e && npm run preview', url, reuseExistingServer: !process.env.CI },
 });

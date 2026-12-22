@@ -285,6 +285,21 @@ export interface Messages {
     title: string;
     steps: Record<StepName, string>;
   };
+  /** The AI tutor under each task. */
+  tutor: {
+    title: string;
+    /** Says that an AI answers, not a person, and that it can be wrong. */
+    disclosure: string;
+    label: string;
+    send: string;
+    /** A first question to ask with one tap, before the guess and after it. */
+    startBefore: string;
+    startAfter: string;
+    thinking: string;
+    problems: { failed: string; offline: string };
+    you: string;
+    ai: string;
+  };
   /** A link to the task on show, for a teacher to send. */
   share: {
     copy: string;

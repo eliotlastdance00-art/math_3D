@@ -31,7 +31,7 @@ export function SurfaceTaskPanel({ task, ...rest }: Props) {
   const point = m.matrix.vector([n(task.point.x0), n(task.point.y0)]);
   const question = task.question === 'level' ? t.ask.level : t.ask[task.question](point);
   return (
-    <GuessPanel {...rest} task={task} question={question} how={t.how} options={task.options.map(say)} correct={task.correct} solution={surfaceSolution(task)}>
+    <GuessPanel {...rest} tool="funksiya" given={`z = ${task.formula}`} task={task} question={question} how={t.how} options={task.options.map(say)} correct={task.correct} solution={surfaceSolution(task)}>
       <FormulaField label={t.formulaLabel} hint={t.formulaHint} value={task.formula} readOnly />
     </GuessPanel>
   );

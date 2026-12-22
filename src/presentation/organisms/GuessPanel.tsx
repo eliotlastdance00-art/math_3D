@@ -4,8 +4,11 @@ import { useI18n } from '../../i18n/I18nProvider';
 import type { Step } from '../../application/solution/step';
 import { Solution } from '../molecules/Solution';
 import { ChoiceButtons } from '../molecules/ChoiceButtons';
+import type { Tool } from '../navigation/tools';
+import { Tutor } from './Tutor';
 
 interface Props {
+  tool: Tool;
   /** The task on show: a new one brings the question back. */
   task: object;
   question: string;
@@ -20,12 +23,13 @@ interface Props {
   solution: readonly Step[];
   onGuess: (option: number) => void;
   onNewTask: () => void;
-  /** What is given: the formula. */
+  /** What is given: the formula, drawn as children and told as words to the tutor. */
   children: ReactNode;
+  given: string;
 }
 
 /** Predict, observe, explain: the question and the choices, then the verdict and why. */
-export function GuessPanel({ task, question, how, options, correct, guess, explanation, solution, onGuess, onNewTask, children }: Props) {
+export function GuessPanel({ tool, task, question, how, options, correct, guess, explanation, solution, onGuess, onNewTask, children, given }: Props) {
   const { m } = useI18n();
   const heading = useRef<HTMLHeadingElement>(null);
   const isPressed = useRef(false);
@@ -69,6 +73,7 @@ export function GuessPanel({ task, question, how, options, correct, guess, expla
           </div>
         </>
       )}
+      <Tutor tool={tool} task={`${question}\n${given}\nChoices: ${options.join('; ')}`} answer={answer} steps={solution} guess={guess === null ? null : at(options, guess)} />
     </section>
   );
 }

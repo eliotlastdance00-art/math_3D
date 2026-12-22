@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { MOST_SIDES, sideOptions, type Pieces } from '../../application/cutting';
 import { CORNERS, sectionSolution } from '../../application/solution/sectionSolution';
 import { at } from '../../domain/at';
@@ -26,10 +26,12 @@ interface Props {
   onNewTask: () => void;
   /** The link to the task on show; null when the points are not a task's. */
   taskAddress: string | null;
+  /** The tutor for this cut, from the page, which knows the solid and the points. */
+  tutor: ReactNode;
 }
 
 /** The question before the cut, the answer after it. */
-export function CutPanel({ kind, result, onGuess, onApart, onNewTask, taskAddress }: Props) {
+export function CutPanel({ kind, result, onGuess, onApart, onNewTask, taskAddress, tutor }: Props) {
   const { m } = useI18n();
   const heading = useRef<HTMLHeadingElement>(null);
   const isPressed = useRef(false);
@@ -76,6 +78,7 @@ export function CutPanel({ kind, result, onGuess, onApart, onNewTask, taskAddres
           onGuess={(sides) => press(() => onGuess(sides))}
         />
       )}
+      {tutor}
       {taskAddress && <ShareTask key={taskAddress} address={taskAddress} />}
       <a href="#worksheet">{m.sheet.link}</a>
     </section>
