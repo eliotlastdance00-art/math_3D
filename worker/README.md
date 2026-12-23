@@ -47,3 +47,27 @@ MODELS="@cf/first/model,@cf/second/model" npm run eval:tutor
 Without `MODELS` it asks the model in `wrangler.jsonc`. Each model gets 25 questions; they count
 against the same daily free allocation as the tutor itself. To collect `requests.json` again after the
 site changes: `npm run build:e2e && npm run preview`, then `node worker/eval/capture.mjs`.
+
+### Which models, and what a run costs
+
+From the Workers AI catalogue and pricing page (read 2026-12-23). None of them says it knows
+Turkmen; that is what the comparison finds out. Left out: models that need a paid plan (GLM 5.x,
+DeepSeek V4, Kimi, Inkling), ones behind an access form (Apertus, EuroLLM), and code, vision,
+voice and safety-classifier models.
+
+| Model | Neurons per 1M tokens, in / out | At most, for 25 questions |
+| --- | --- | --- |
+| `@cf/google/gemma-4-26b-a4b-it` | 9,091 / 27,273 | 727 |
+| `@cf/zai-org/glm-4.7-flash` (says "100+ languages") | 5,500 / 36,400 | 639 |
+| `@cf/openai/gpt-oss-120b` | 31,818 / 68,182 | 2,273 |
+| `@cf/mistralai/mistral-small-3.1-24b-instruct` | 31,876 / 50,488 | 2,099 |
+| `@cf/meta/llama-4-scout-17b-16e-instruct` | 24,545 / 77,273 | 2,000 |
+
+"At most": the longest request is 1,900 bytes of UTF-8; with 100 tokens added for the chat template,
+it is taken as 2,000 input tokens, since these tokenizers make no more tokens than bytes. Each
+reply is at most 400 tokens (`max_tokens`). All five together stay under 7,800 Neurons: inside one
+day's free 10,000.
+
+```sh
+MODELS="@cf/google/gemma-4-26b-a4b-it,@cf/zai-org/glm-4.7-flash,@cf/openai/gpt-oss-120b,@cf/mistralai/mistral-small-3.1-24b-instruct,@cf/meta/llama-4-scout-17b-16e-instruct" npm run eval:tutor
+```
