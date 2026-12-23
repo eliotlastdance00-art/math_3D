@@ -217,3 +217,20 @@ for (const width of [360, 720, 1280]) {
     }
   });
 }
+
+test('each page has a short description for search, in the language chosen', async ({ page }) => {
+  const description = page.locator('meta[name="description"]');
+  await page.goto('/');
+  await expect(description).toHaveAttribute('content', /^Bäş gural/);
+  await page.goto('/#ahtimallyk');
+  await expect(description).toHaveAttribute('content', /^Oýun kublaryny/);
+  await page.getByRole('button', { name: /^EN,/ }).click();
+  await expect(description).toHaveAttribute('content', /dice/i);
+});
+
+test('a book is marked with its own language, so a screen reader reads its title right', async ({ page }) => {
+  await page.goto('/#kesik');
+  await page.getByRole('button', { name: /^EN,/ }).click();
+  await expect(page.locator('a[href="https://kitaphana.net/book/577"]').first()).toHaveAttribute('lang', 'tk');
+  await expect(page.locator('a[href*="mccme.ru"]').first()).toHaveAttribute('lang', 'ru');
+});

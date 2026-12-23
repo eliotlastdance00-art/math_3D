@@ -47,6 +47,7 @@ export const ru: Messages = {
   pointPlace: (from, to, distance) => `Ребро ${from}${to}, ${distance} см от вершины ${from}`,
   languageGroup: 'Язык',
   toolGroup: 'Инструменты',
+  pageFailed: 'Страница не загрузилась. Проверь интернет и открой страницу заново.',
   tools: { kesik: 'Сечения', matrisa: 'Матрицы', funksiya: 'Функции', yzygiderlik: 'Последовательности', ahtimallyk: 'Вероятность' },
   matrix: {
     pageTitle: 'Матрицы: как матрица меняет пространство',

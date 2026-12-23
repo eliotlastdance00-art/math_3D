@@ -97,3 +97,18 @@ test('the change from the flat drawing to the 3D scene is not seen', async ({ pa
     expect(differs, step).toBeLessThan(0.01);
   }
 });
+
+test('a tool whose code does not arrive says so, with the menu still there', async ({ page }) => {
+  await page.route(/MatrixPage.*\.js/, (route) => route.abort());
+  await page.goto('/#matrisa');
+  await expect(page.getByRole('alert')).toHaveText('Bu sahypa ýüklenmedi. Interneti barla we sahypany täzeden aç.');
+  await expect(page.getByRole('link', { name: 'Kesik' })).toBeVisible();
+});
+
+test('the start page does not wait for the tools, and fetches them once it is shown', async ({ page }) => {
+  const fetched: string[] = [];
+  page.on('request', (request) => fetched.push(request.url()));
+  await page.goto('/');
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect.poll(() => fetched.filter((url) => /(Cut|Matrix|Surface|Sequence|Chance)Page.*\.js/.test(url)).length).toBe(5);
+});

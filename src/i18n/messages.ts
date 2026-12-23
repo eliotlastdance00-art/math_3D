@@ -50,6 +50,8 @@ export interface Messages {
   languageGroup: string;
   /** Names the menu of tools for screen readers. */
   toolGroup: string;
+  /** When a tool's code did not arrive. */
+  pageFailed: string;
   /** Menu names: the school term in the reader's language. The brand already says 3D. */
   tools: { kesik: string; matrisa: string; funksiya: string; yzygiderlik: string; ahtimallyk: string };
   matrix: {

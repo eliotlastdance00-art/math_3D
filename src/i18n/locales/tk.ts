@@ -47,6 +47,7 @@ export const tk: Messages = {
   pointPlace: (from, to, distance) => `${from}${to} gapyrga, ${from} depeden ${distance} sm`,
   languageGroup: 'Dil',
   toolGroup: 'Gurallar',
+  pageFailed: 'Bu sahypa ýüklenmedi. Interneti barla we sahypany täzeden aç.',
   tools: { kesik: 'Kesik', matrisa: 'Matrisa', funksiya: 'Funksiýa', yzygiderlik: 'Yzygiderlik', ahtimallyk: 'Ähtimallyk' },
   matrix: {
     pageTitle: 'Matrisa: matrisa giňişligi nähili üýtgedýär',

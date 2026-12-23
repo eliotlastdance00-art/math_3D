@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { focusMenuOnNextPage } from './menuFocus';
 import { sharedTaskOf } from './taskLink';
 import { pageFromHash, saveTool, type Page } from './tools';
 
@@ -18,23 +19,20 @@ export function usePage(): { page: Page; version: number } {
   /** Grows when the address brings another task for the open tool: the tool starts anew with it. */
   const [version, setVersion] = useState(0);
   const current = useRef(page);
-  const refocus = useRef(false);
   const first = useRef(true);
 
   useEffect(() => {
     current.current = page;
     if (page !== 'home') saveTool(browserStorage, page);
     // Tidies an address such as `#worksheet` or a bare `#` into the page's own; a task in it stays.
-    if (pageFromHash(location.hash) !== page || location.href.endsWith('#')) showInAddress(page);
+    // One naming another page is left alone: the move there is on its way (see below).
+    const named = pageFromHash(location.hash);
+    if (named === null || (named === page && location.href.endsWith('#'))) showInAddress(page);
     if (first.current) {
       first.current = false;
       return;
     }
     window.scrollTo(0, 0);
-    if (refocus.current) {
-      refocus.current = false;
-      document.querySelector<HTMLElement>('.site-header a[aria-current="page"]')?.focus({ preventScroll: true });
-    }
   }, [page]);
 
   useEffect(() => {
@@ -46,10 +44,12 @@ export function usePage(): { page: Page; version: number } {
       if (!next || next === current.current) return showInAddress(current.current);
       // Read before setPage: React may rebuild the page during this event.
       const used = document.activeElement;
-      refocus.current = used instanceof HTMLAnchorElement && used.hash === location.hash;
+      focusMenuOnNextPage(used instanceof HTMLAnchorElement && used.hash === location.hash);
       setPage(next);
     };
     addEventListener('hashchange', follow);
+    // The address may have changed before this listened, while the page was still starting.
+    if (pageFromHash(location.hash) !== current.current) follow();
     return () => removeEventListener('hashchange', follow);
   }, []);
 

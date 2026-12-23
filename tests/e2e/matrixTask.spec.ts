@@ -2,6 +2,8 @@ import { expect, test, type Page } from '@playwright/test';
 
 /** The given matrix, read off the page. */
 async function givenMatrix(page: Page): Promise<number[][]> {
+  // The tool's code arrives after the address: wait for its nine entries.
+  await expect(page.locator('.entry')).toHaveCount(9);
   const values = await page.locator('.entry').evaluateAll((inputs) =>
     inputs.map((input) => Number((input as HTMLInputElement).value.replace('−', '-').replace(',', '.'))),
   );

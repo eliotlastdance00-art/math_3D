@@ -1,14 +1,17 @@
 import type { Tool } from '../navigation/tools';
 
-/** The books the definitions follow, as the designs cite them; pages are the books' own. */
+/**
+ * The books the definitions follow, as the designs cite them; pages are the books' own. Each title
+ * stays in its book's language, marked so that a screen reader reads it right.
+ */
 export const BOOKS = {
-  shadurdyyew: { title: 'Şadurdyýew G. Geometriýa boýunça başlangyç okuw. Aşgabat, Ylym, 2011', link: 'https://kitaphana.net/book/577' },
-  axioms: { title: 'Стереометрия: аксиомы и их следствия (школа № 43, Москва)', link: 'https://old.mccme.ru/s43/math/uroki/2012_2013/9mat_1213/geom/9_04.pdf' },
-  gutlyyew: { title: 'Gutlyýew G. Ýokary matematika. TDU we AI, 2008', link: 'https://kitaphana.net/book/10' },
-  ashyrow2: { title: 'Aşyrow O. we başg. Ýokary matematika, II kitap. Aşgabat, 2012', link: 'https://kitaphana.net/book/2225' },
-  gurbanmammedow: { title: 'Gurbanmämmedow N. we başg. Ýokary matematika I. Aşgabat, 2010', link: 'https://kitaphana.net/book/1207' },
-  komekow: { title: 'Kömekow B. we başg. Ähtimallyklar nazaryýeti we matematiki statistika. TDU, 2010', link: 'https://kitaphana.net/book/1211' },
-  annayew: { title: 'Annaýew T. Ähtimallyklar teoriýasy we matematiki statistika. 2013', link: 'https://kitaphana.net/book/2223' },
+  shadurdyyew: { title: 'Şadurdyýew G. Geometriýa boýunça başlangyç okuw. Aşgabat, Ylym, 2011', link: 'https://kitaphana.net/book/577', lang: 'tk' },
+  axioms: { title: 'Стереометрия: аксиомы и их следствия (школа № 43, Москва)', link: 'https://old.mccme.ru/s43/math/uroki/2012_2013/9mat_1213/geom/9_04.pdf', lang: 'ru' },
+  gutlyyew: { title: 'Gutlyýew G. Ýokary matematika. TDU we AI, 2008', link: 'https://kitaphana.net/book/10', lang: 'tk' },
+  ashyrow2: { title: 'Aşyrow O. we başg. Ýokary matematika, II kitap. Aşgabat, 2012', link: 'https://kitaphana.net/book/2225', lang: 'tk' },
+  gurbanmammedow: { title: 'Gurbanmämmedow N. we başg. Ýokary matematika I. Aşgabat, 2010', link: 'https://kitaphana.net/book/1207', lang: 'tk' },
+  komekow: { title: 'Kömekow B. we başg. Ähtimallyklar nazaryýeti we matematiki statistika. TDU, 2010', link: 'https://kitaphana.net/book/1211', lang: 'tk' },
+  annayew: { title: 'Annaýew T. Ähtimallyklar teoriýasy we matematiki statistika. 2013', link: 'https://kitaphana.net/book/2223', lang: 'tk' },
 } as const;
 
 export type Book = keyof typeof BOOKS;

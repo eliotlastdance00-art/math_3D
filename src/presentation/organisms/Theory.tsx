@@ -24,7 +24,7 @@ export function Theory({ tool }: { tool: Tool }) {
             {book && (
               <p className="source">
                 {t.source}:{' '}
-                <a href={BOOKS[book].link} target="_blank" rel="noreferrer">
+                <a href={BOOKS[book].link} lang={BOOKS[book].lang} hrefLang={BOOKS[book].lang} target="_blank" rel="noreferrer">
                   {BOOKS[book].title}
                 </a>
                 {where && `, ${/^\d/.test(where) ? `${t.page} ${where}` : where}`}

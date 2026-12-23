@@ -70,6 +70,12 @@ button {
 .site-header .brand {
   grid-area: brand;
 }
+/* A tool whose code did not arrive: the message lines up with the menu above it. */
+.page-failed [role='alert'] {
+  max-width: 60ch;
+  margin: 24px 0 0;
+  padding-inline: 24px;
+}
 .site-header .tools {
   grid-area: tools;
   /* Sets the menu apart from the brand: the brand is the site, the links are its parts. */

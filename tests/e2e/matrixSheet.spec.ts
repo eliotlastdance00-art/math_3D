@@ -34,6 +34,7 @@ test('the task sheet carries the matrix on the screen and the four questions', a
 
 test('in task mode the sheet holds the task matrix', async ({ page }) => {
   await page.goto('/#matrisa');
+  await expect(page.locator('main input.entry')).toHaveCount(9);
   const rows = await page.locator('main input.entry').evaluateAll((inputs) =>
     [0, 1, 2].map((r) => `(${inputs.slice(r * 3, r * 3 + 3).map((i) => (i as HTMLInputElement).value).join('; ')})`),
   );
