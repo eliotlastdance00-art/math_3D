@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { handle, providerFor, type Env } from './index';
 import { systemPrompt } from './prompt';
-import { textOf, toMessages, workersAi, type ChatMessage } from './providers';
+import { textOf, toMessages, workersAi, type AiInput, type ChatMessage } from './providers';
 import { LIMITS, readRequest, type TutorRequest } from './request';
 
 const SITE = 'https://eliotlastdance00-art.github.io';
@@ -82,14 +82,23 @@ describe('the model', () => {
   });
 
   it('is asked through the Workers AI binding with the model named in the settings', async () => {
-    const calls: { model: string; messages: readonly ChatMessage[]; max_tokens: number }[] = [];
-    const ai = { run: async (model: string, input: { messages: readonly ChatMessage[]; max_tokens: number }) => (calls.push({ model, ...input }), { response: 'Salam' }) };
+    const calls: ({ model: string } & AiInput)[] = [];
+    const ai = { run: async (model: string, input: AiInput) => (calls.push({ model, ...input }), { response: 'Salam' }) };
     expect(await workersAi(ai, '@cf/x')([{ role: 'user', content: 'a' }], 300)).toBe('Salam');
-    expect(calls).toEqual([{ model: '@cf/x', messages: [{ role: 'user', content: 'a' }], max_tokens: 300 }]);
+    expect(calls).toEqual([{ model: '@cf/x', messages: [{ role: 'user', content: 'a' }], max_tokens: 300, chat_template_kwargs: { enable_thinking: false } }]);
     await expect(workersAi({ run: async () => ({}) }, '@cf/x')([], 300)).rejects.toThrow();
     expect(providerFor({ ...ENV, AI: ai })).not.toBeNull();
     expect(providerFor({ ...ENV, AI: ai, PROVIDER: 'other' })).toBeNull();
     expect(providerFor(ENV)).toBeNull();
+  });
+
+  it('turns the model\'s thinking off unless the settings ask for it, so the reply is not left empty', async () => {
+    const inputs: unknown[] = [];
+    const ai = { run: async (_model: string, input: unknown) => (inputs.push(input), { response: 'Salam' }) };
+    await providerFor({ ...ENV, AI: ai })!([{ role: 'user', content: 'a' }], 300);
+    await providerFor({ ...ENV, AI: ai, THINKING: 'on' })!([{ role: 'user', content: 'a' }], 300);
+    expect(inputs[0]).toMatchObject({ chat_template_kwargs: { enable_thinking: false } });
+    expect(inputs[1]).not.toHaveProperty('chat_template_kwargs');
   });
 });
 

@@ -7,6 +7,8 @@ export interface Env {
   /** Which model answers: only "workers-ai" for now; paid ones get their own adapter. */
   PROVIDER: string;
   MODEL: string;
+  /** "on" lets a thinking model think before it replies; anything else turns it off. */
+  THINKING?: string;
   /** Sites that may ask, comma-separated, e.g. "https://eliotlastdance00-art.github.io". */
   ALLOWED_ORIGINS: string;
 }
@@ -17,7 +19,7 @@ const MAX_TOKENS = 400;
 const MAX_BODY = 24_000;
 
 export function providerFor(env: Env): Provider | null {
-  if (env.PROVIDER === 'workers-ai' && env.AI && env.MODEL) return workersAi(env.AI, env.MODEL);
+  if (env.PROVIDER === 'workers-ai' && env.AI && env.MODEL) return workersAi(env.AI, env.MODEL, env.THINKING === 'on');
   return null;
 }
 

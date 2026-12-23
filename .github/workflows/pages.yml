@@ -30,6 +30,9 @@ jobs:
         uses: actions/configure-pages@v6
       # The site lives under /<repository>/, not at the root of the host.
       - run: npm run build -- --base "${{ steps.pages.outputs.base_path }}/"
+        env:
+          # The AI tutor's server (worker/); without it the site shows no tutor. Not a secret.
+          VITE_TUTOR_URL: https://math-3d-tutor.osmanmamedow17.workers.dev
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist

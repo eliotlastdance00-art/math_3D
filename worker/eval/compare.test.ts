@@ -6,7 +6,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { systemPrompt } from '../src/prompt';
-import { textOf, toMessages } from '../src/providers';
+import { aiInput, textOf, toMessages } from '../src/providers';
 import { readRequest } from '../src/request';
 import { reportOf, type Run } from './report';
 
@@ -28,7 +28,7 @@ interface Case {
 
 async function ask(model: string, system: string, question: string): Promise<Run['reply']> {
   const url = `https://api.cloudflare.com/client/v4/accounts/${account}/ai/run/${model}`;
-  const body = JSON.stringify({ messages: toMessages(system, [{ role: 'student', text: question }]), max_tokens: MAX_TOKENS });
+  const body = JSON.stringify(aiInput(toMessages(system, [{ role: 'student', text: question }]), MAX_TOKENS, process.env['THINKING'] === 'on'));
   for (let attempt = 0; ; attempt++) {
     const response = await fetch(url, { method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }, body });
     if (response.ok) {
