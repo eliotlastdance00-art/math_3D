@@ -47,7 +47,6 @@ export const en: Messages = {
   pointPlace: (from, to, distance) => `Edge ${from}${to}, ${distance} cm from vertex ${from}`,
   languageGroup: 'Language',
   toolGroup: 'Tools',
-  pageFailed: 'This page did not load. Check the internet and open the page again.',
   tools: { kesik: 'Cross-sections', matrisa: 'Matrices', funksiya: 'Functions', yzygiderlik: 'Sequences', ahtimallyk: 'Probability' },
   matrix: {
     pageTitle: 'Matrices: how a matrix changes space',
