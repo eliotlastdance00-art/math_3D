@@ -6,7 +6,7 @@
   "ai": { "binding": "AI" },
   "vars": {
     "PROVIDER": "workers-ai",
-    // The first model to try; step 3 compares models on Turkmen questions and picks one.
+    // Chosen 2026-12-23 after comparing five models on Turkmen questions (worker/README.md).
     "MODEL": "@cf/google/gemma-4-26b-a4b-it",
     // "on" lets a thinking model think first; off, it cannot spend all its tokens thinking.
     "THINKING": "off",

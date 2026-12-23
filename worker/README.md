@@ -71,3 +71,11 @@ day's free 10,000.
 ```sh
 MODELS="@cf/google/gemma-4-26b-a4b-it,@cf/zai-org/glm-4.7-flash,@cf/openai/gpt-oss-120b,@cf/mistralai/mistral-small-3.1-24b-instruct,@cf/meta/llama-4-scout-17b-16e-instruct" npm run eval:tutor
 ```
+
+### The result (2026-12-23)
+
+Gemma 4 stays: of the five it wrote the clearest Turkmen and led the student from the site's own
+solution step by step; 2 of its 25 replies had LaTeX in them. GLM 4.7 Flash wrote Turkmen words that
+made no sense, gpt-oss-120b used LaTeX or Markdown in half its replies, Llama 4 Scout mixed in
+Cyrillic and took 22 s a reply, and Mistral Small 3.1 once repeated itself to the end of its tokens.
+Mistral refuses `chat_template_kwargs`, so it is asked with `THINKING=on`, which leaves it out.
