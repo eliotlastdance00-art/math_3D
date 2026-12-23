@@ -66,6 +66,16 @@ test('when the tutor cannot answer, the page says so and the task goes on', asyn
   await expect(page.locator('main .panel .choices button').first()).toBeEnabled();
 });
 
+test('when the day\'s free allocation is used up, the page says when the tutor is back', async ({ page }) => {
+  await fakeTutor(page, () => ({ status: 429, body: { error: 'limit' } }));
+  await page.goto('/#ahtimallyk');
+  await tutor(page).getByText('AI mugallymdan sora').click();
+  await tutor(page).getByRole('button', { name: 'Nireden başlamaly?' }).click();
+  await expect(tutor(page).getByRole('status')).toHaveText(
+    'AI mugallymyň bu günki mugt çägi doldy. Ol Aşgabat wagty bilen 05:00-dan soň ýene jogap berer; ýumuşy özüň dowam etdir.',
+  );
+});
+
 test('every tool has the tutor, Kesik with the solid and its three points', async ({ page }) => {
   const sent = await fakeTutor(page);
   for (const tool of ['kesik', 'matrisa', 'funksiya', 'yzygiderlik', 'ahtimallyk']) {

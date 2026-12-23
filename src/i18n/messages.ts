@@ -296,7 +296,8 @@ export interface Messages {
     startBefore: string;
     startAfter: string;
     thinking: string;
-    problems: { failed: string; offline: string };
+    /** limit: the day's free allocation is used up until 00:00 UTC. */
+    problems: { failed: string; offline: string; limit: string };
     you: string;
     ai: string;
   };

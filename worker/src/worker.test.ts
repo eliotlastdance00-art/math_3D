@@ -135,4 +135,11 @@ describe('the server', () => {
     expect(failed.status).toBe(502);
     expect(await failed.json()).toEqual({ error: 'failed' });
   });
+
+  it('tells the site when the day\'s free allocation is used up, apart from other failures', async () => {
+    // Workers AI error 3036: "You have used up your daily free allocation of 10,000 neurons."
+    const spent = await handle(post(TASK), ENV, async () => Promise.reject(new Error('3036: You have used up your daily free allocation of 10,000 neurons')));
+    expect(spent.status).toBe(429);
+    expect(await spent.json()).toEqual({ error: 'limit' });
+  });
 });

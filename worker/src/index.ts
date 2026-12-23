@@ -59,8 +59,10 @@ export async function handle(request: Request, env: Env, provider: Provider | nu
     const text = await provider(toMessages(systemPrompt(tutor), tutor.turns), MAX_TOKENS);
     return json({ text: plainText(text) }, 200, known);
   } catch (error) {
-    // The free allocation ran out, or the model failed: the site says so and the task goes on.
+    // The site says so and the task goes on. Workers AI error 3036 is the day's free allocation
+    // used up; it comes back at 00:00 UTC, which the site tells the student.
     console.error(error);
+    if (/\b3036\b|daily free allocation/i.test(String(error))) return json({ error: 'limit' }, 429, known);
     return json({ error: 'failed' }, 502, known);
   }
 }

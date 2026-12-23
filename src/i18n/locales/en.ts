@@ -437,6 +437,7 @@ export const en: Messages = {
     problems: {
       failed: 'The AI tutor could not answer just now. Ask again a little later.',
       offline: 'No internet, it seems: the AI tutor cannot be reached.',
+      limit: 'The AI tutor has used up today\'s free allowance. It answers again after 00:00 UTC (05:00 in Ashgabat); carry on with the task yourself.',
     },
     you: 'You',
     ai: 'AI tutor',

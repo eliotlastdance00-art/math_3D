@@ -437,6 +437,7 @@ export const tk: Messages = {
     problems: {
       failed: 'AI mugallym häzir jogap berip bilmedi. Biraz soňra ýene sora.',
       offline: 'Internet ýok ýaly: AI mugallyma ýetip bolmady.',
+      limit: 'AI mugallymyň bu günki mugt çägi doldy. Ol Aşgabat wagty bilen 05:00-dan soň ýene jogap berer; ýumuşy özüň dowam etdir.',
     },
     you: 'Sen',
     ai: 'AI mugallym',
