@@ -112,6 +112,11 @@ describe('the server', () => {
     expect(await response.json()).toEqual({ text: 'ok 2' });
   });
 
+  it('gives the page plain text when the model writes LaTeX or Markdown', async () => {
+    const response = await handle(post(TASK), ENV, async () => '**Sorag:** $x_{n+1}$ näçe?');
+    expect(await response.json()).toEqual({ text: 'Sorag: xₙ₊₁ näçe?' });
+  });
+
   it('lets the browser ask first, from an allowed site only', async () => {
     const preflight = await handle(new Request('https://tutor.example/tutor', { method: 'OPTIONS', headers: { origin: 'http://localhost:4180' } }), ENV, answering);
     expect(preflight.status).toBe(204);

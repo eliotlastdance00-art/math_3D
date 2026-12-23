@@ -1,3 +1,4 @@
+import { plainText } from './plain';
 import { systemPrompt } from './prompt';
 import { toMessages, workersAi, type AiBinding, type Provider } from './providers';
 import { readRequest } from './request';
@@ -56,7 +57,7 @@ export async function handle(request: Request, env: Env, provider: Provider | nu
 
   try {
     const text = await provider(toMessages(systemPrompt(tutor), tutor.turns), MAX_TOKENS);
-    return json({ text }, 200, known);
+    return json({ text: plainText(text) }, 200, known);
   } catch (error) {
     // The free allocation ran out, or the model failed: the site says so and the task goes on.
     console.error(error);
