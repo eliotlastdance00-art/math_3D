@@ -139,7 +139,7 @@ describe('messages', () => {
       ...Object.fromEntries(Object.entries(round.readout).map(([key, text]) => [`roundReadout.${key}`, text])),
       roundNumbers: round.degrees('30') + round.snapped('63,4') + round.length('3') + round.axes('≈ 3,1', '≈ 2,6') + round.radius('= 4'),
       roundArea: round.area('18π', '56,5') + round.area(null, '25,8'),
-      roundRule: round.rule.level + round.rule.less('30', '63,4') + round.rule.equal('63,4') + round.rule.more('80', '63,4'),
+      roundRule: round.rule.level + round.rule.less('30', '≈ 63,4') + round.rule.equal('= 45') + round.rule.more('80', '≈ 63,4'),
       roundLabels: round.sideLabel('Konus') + round.shapeLabel('ellips', 'S ≈ 25,8'),
       ...Object.fromEntries(Object.entries(round.task.ask).map(([key, text]) => [`roundAsk.${key}`, text])),
       ...Object.fromEntries(Object.entries(round.task.why.shape).map(([key, text]) => [`roundWhyShape.${key}`, text])),
@@ -149,6 +149,8 @@ describe('messages', () => {
         round.task.solid.cone('4', '8') + round.task.solid.cylinder('3', '12') + round.task.solid.sphere('13') +
         round.task.plane.level('3') + round.task.plane.tilted('30', '3') + round.task.plane.upright('1,5') + round.task.plane.centre('5'),
       roundTaskArea: round.task.area('18', true) + round.task.area('18', false),
+      ...Object.fromEntries(Object.entries(round.sheet.ask).map(([key, text]) => [`roundSheetAsk.${key}`, text])),
+      roundSheet: round.sheet.about + round.sheet.gammaIs('≈ 63,4', 'θ = 30° < γ'),
       ...Object.fromEntries(polygons.entries()),
       point: pointLabel('P'),
       place: pointPlace('A', 'B', '2,5'),

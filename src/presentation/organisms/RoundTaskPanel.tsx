@@ -1,7 +1,7 @@
 import type { RoundChoice, RoundTask } from '../../application/roundTask';
 import { roundSolution } from '../../application/solution/roundSolution';
-import { gammaOf } from '../../domain/roundSolids';
 import { useI18n } from '../../i18n/I18nProvider';
+import { givenText, ruleText } from '../text/roundText';
 import { GuessPanel } from './GuessPanel';
 
 interface Props {
@@ -29,28 +29,15 @@ export function RoundTaskPanel({ task, ...rest }: Props) {
     }
   };
 
-  function givenText(): string {
-    if (solid.kind === 'sphere') return `${t.task.solid.sphere(n(solid.R))} ${t.task.plane.centre(n(Math.abs(plane.at - solid.R)))}`;
-    const shown = solid.kind === 'cone' ? t.task.solid.cone(n(solid.r), n(solid.h)) : t.task.solid.cylinder(n(solid.r), n(solid.h));
-    const where =
-      plane.tilt === 0 ? t.task.plane.level(n(plane.at)) : plane.tilt === 90 ? t.task.plane.upright(n(plane.at)) : t.task.plane.tilted(n(plane.tilt), n(plane.at));
-    return `${shown} ${where}`;
-  }
-
   function why(): string {
     const answer = options[correct];
-    if (question === 'coneCurve') {
-      const gamma = gammaOf(solid) ?? 0;
-      if (plane.tilt === 0) return t.rule.level;
-      if (Math.abs(plane.tilt - gamma) < 1e-9) return t.rule.equal(n(gamma));
-      return plane.tilt < gamma ? t.rule.less(n(plane.tilt), n(gamma)) : t.rule.more(n(plane.tilt), n(gamma));
-    }
+    if (question === 'coneCurve') return ruleText(t, n, solid, plane) ?? '';
     if (question === 'sphereRadius') return t.task.why.sphere;
     if (question === 'sectionArea') return solid.kind === 'sphere' ? t.task.why.sphereArea : t.task.why.ellipseArea;
     return answer?.kind === 'shape' ? t.task.why.shape[answer.value] : '';
   }
 
-  const given = givenText();
+  const given = givenText(t, n, solid, plane);
   return (
     <GuessPanel
       {...rest}

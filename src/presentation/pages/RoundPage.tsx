@@ -15,9 +15,12 @@ import { TurningStage } from '../organisms/TurningStage';
 import { RoundScene } from '../scene/RoundScene';
 import { SiteHeader } from '../organisms/SiteHeader';
 import { Theory } from '../organisms/Theory';
+import { Worksheets } from '../organisms/Worksheets';
+import { RoundAnswerSheet, RoundTaskSheet } from '../worksheet/RoundSheets';
 import type { RoundSize } from './roundState';
 import { usePinnedStage } from './usePinnedStage';
 import { useRoundModel } from './useRoundModel';
+import { ruleText, signed } from '../text/roundText';
 
 const KINDS: readonly RoundKind[] = ['cylinder', 'cone', 'sphere'];
 /** Sections whose edge on the side surface is one of the conics, so θ against γ explains them. */
@@ -42,8 +45,7 @@ export function RoundPage() {
     return [Math.min(...along), Math.max(...along)];
   }, [section]);
 
-  /** "= 4" when the number shown is exact, "≈ 3,1" when it is rounded. */
-  const sized = (value: number) => `${isShownExactly(value) ? '=' : '≈'} ${n(value)}`;
+  const sized = (value: number) => signed(n, value);
   const exactPi = section.piTimes !== null && isShownExactly(section.piTimes) ? `${n(section.piTimes)}π` : null;
   const area = FLAT.includes(section.kind) ? null : t.area(exactPi, n(section.area));
 
@@ -62,12 +64,8 @@ export function RoundPage() {
     return t.axes(sized(Math.max(axes.along, axes.across)), sized(Math.min(axes.along, axes.across)));
   }
 
-  function rule(): string | null {
-    if (gamma === null || !CURVES.includes(section.kind)) return null;
-    if (plane.tilt === 0) return t.rule.level;
-    if (plane.tilt === gamma) return t.rule.equal(n(gamma));
-    return plane.tilt < gamma ? t.rule.less(n(plane.tilt), n(gamma)) : t.rule.more(n(plane.tilt), n(gamma));
-  }
+  /** θ against γ, for a cut whose edge on the side is one of the conics. */
+  const rule = (): string | null => (CURVES.includes(section.kind) ? ruleText(t, n, solid, plane) : null);
 
   function placeSlider() {
     if (solid.kind === 'sphere') {
@@ -98,70 +96,81 @@ export function RoundPage() {
     );
   }
 
-  const ruleText = rule();
+  const why = rule();
   const measureText = measures();
   return (
-    <div className="home lab-page round-page">
-      <div className="stage" ref={column}>
-        <SiteHeader tool="aylanma" />
-        <TurningStage ref={canvas} view={view} onView={model.turnTo} label={t.turnLabel}>
-          {(size) => <RoundScene solid={solid} plane={plane} section={section} view={view} size={size} hidden={isHidden} />}
-        </TurningStage>
-      </div>
-      <main>
-        <h1>{t.heading}</h1>
-        <ModeSwitch label={m.matrix.modeGroup} options={MODES} names={m.matrix.modes} value={model.mode} onChange={model.choose} />
-        {isTask ? (
-          <RoundTaskPanel task={model.task} guess={model.guess} onGuess={model.answer} onNewTask={model.newTask} />
-        ) : (
-          <>
-            <p>{t.intro}</p>
-            <div className="solids" role="group" aria-label={t.solidGroup}>
-              {KINDS.map((kind) => (
-                <ToggleButton key={kind} pressed={kind === state.kind} onClick={() => model.chooseKind(kind)}>
-                  {t.solids[kind]}
-                </ToggleButton>
-              ))}
-            </div>
-            <RoundSizeFields key={state.kind} sizes={sizes} onChange={model.setSize} />
-            {solid.kind !== 'sphere' && (
-              <SliderField
-                label={t.tilt}
-                value={state.tilt}
-                min={0}
-                max={90}
-                step={1}
-                shown={gamma !== null && plane.tilt === gamma ? t.snapped(n(gamma)) : t.degrees(String(state.tilt))}
-                onChange={model.setTilt}
-              />
-            )}
-            {placeSlider()}
-          </>
-        )}
-        {!isHidden && (
-          <div className="round-result" aria-live="polite">
-            <p className="readout">{t.readout[section.kind]}</p>
-            {measureText && <p>{measureText}</p>}
-            {area && <p>{area}</p>}
-            {/* In a task the explanation above has already said it. */}
-            {ruleText && !isTask && <p className="rule">{ruleText}</p>}
-          </div>
-        )}
-        <div className="round-views">
-          <figure className="round-figure">
-            <RoundSideView solid={solid} plane={plane} span={span} size={SIDE_BOX} label={t.sideLabel(t.solids[solid.kind])} hidden={isHidden} />
-            <figcaption>{t.sideCaption}</figcaption>
-          </figure>
-          {area && !isHidden && (
-            <figure className="round-figure">
-              <RoundShape label={t.shapeLabel(t.kinds[section.kind], area)} outline={section.outline} />
-              <figcaption>{t.shapeCaption}</figcaption>
-            </figure>
-          )}
+    <>
+      <div className="home lab-page round-page">
+        <div className="stage" ref={column}>
+          <SiteHeader tool="aylanma" />
+          <TurningStage ref={canvas} view={view} onView={model.turnTo} label={t.turnLabel}>
+            {(size) => <RoundScene solid={solid} plane={plane} section={section} view={view} size={size} hidden={isHidden} />}
+          </TurningStage>
         </div>
-        {isTask && <ShareTask key={model.seed} address={taskAddress({ tool: 'aylanma', seed: model.seed })} />}
-        <Theory tool="aylanma" />
-      </main>
-    </div>
+        <main>
+          <h1>{t.heading}</h1>
+          <ModeSwitch label={m.matrix.modeGroup} options={MODES} names={m.matrix.modes} value={model.mode} onChange={model.choose} />
+          {isTask ? (
+            <RoundTaskPanel task={model.task} guess={model.guess} onGuess={model.answer} onNewTask={model.newTask} />
+          ) : (
+            <>
+              <p>{t.intro}</p>
+              <div className="solids" role="group" aria-label={t.solidGroup}>
+                {KINDS.map((kind) => (
+                  <ToggleButton key={kind} pressed={kind === state.kind} onClick={() => model.chooseKind(kind)}>
+                    {t.solids[kind]}
+                  </ToggleButton>
+                ))}
+              </div>
+              <RoundSizeFields key={state.kind} sizes={sizes} onChange={model.setSize} />
+              {solid.kind !== 'sphere' && (
+                <SliderField
+                  label={t.tilt}
+                  value={state.tilt}
+                  min={0}
+                  max={90}
+                  step={1}
+                  shown={gamma !== null && plane.tilt === gamma ? t.snapped(n(gamma)) : t.degrees(String(state.tilt))}
+                  onChange={model.setTilt}
+                />
+              )}
+              {placeSlider()}
+            </>
+          )}
+          {!isHidden && (
+            <div className="round-result" aria-live="polite">
+              <p className="readout">{t.readout[section.kind]}</p>
+              {measureText && <p>{measureText}</p>}
+              {area && <p>{area}</p>}
+              {/* In a task the explanation above has already said it. */}
+              {why && !isTask && <p className="rule">{why}</p>}
+            </div>
+          )}
+          <div className="round-views">
+            <figure className="round-figure">
+              <RoundSideView solid={solid} plane={plane} span={span} size={SIDE_BOX} label={t.sideLabel(t.solids[solid.kind])} hidden={isHidden} />
+              <figcaption>{t.sideCaption}</figcaption>
+            </figure>
+            {area && !isHidden && (
+              <figure className="round-figure">
+                <RoundShape label={t.shapeLabel(t.kinds[section.kind], area)} outline={section.outline} />
+                <figcaption>{t.shapeCaption}</figcaption>
+              </figure>
+            )}
+          </div>
+          {isTask && <ShareTask key={model.seed} address={taskAddress({ tool: 'aylanma', seed: model.seed })} />}
+          <a className="sheet-link" href="#worksheet">
+            {m.sheet.link}
+          </a>
+          <Theory tool="aylanma" />
+        </main>
+      </div>
+      <Worksheets
+        about={t.sheet.about}
+        files={{ task: 'aylanma-yumus.png', answer: 'aylanma-jogap.png' }}
+        task={(ref) => <RoundTaskSheet ref={ref} solid={solid} plane={plane} section={section} />}
+        answer={(ref) => <RoundAnswerSheet ref={ref} solid={solid} plane={plane} section={section} />}
+      />
+    </>
   );
 }

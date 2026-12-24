@@ -7,6 +7,7 @@ import type { Monotony } from '../domain/sequence';
 import type { Shape, Sign } from '../application/surfaceTask';
 import type { PresetName } from '../application/presets';
 import type { SizeMeaning } from '../application/sizes';
+import type { RoundSheetQuestion } from '../application/roundSheet';
 import type { RoundQuestion, Shape as RoundShape } from '../application/roundTask';
 import type { RoundKind, SectionKind } from '../domain/roundSolids';
 import type { SolidKind, SolidSpec } from '../domain/solids';
@@ -329,7 +330,7 @@ export interface Messages {
     radius: (r: string) => string;
     /** `exact` is a multiple of π such as "18π", when there is one. */
     area: (exact: string | null, value: string) => string;
-    /** Why the cone's curve is what it is: θ against γ. */
+    /** Why the cone's curve is what it is: θ against γ. `gamma` carries its sign: "= 45" or "≈ 63,4". */
     rule: { level: string; less: (theta: string, gamma: string) => string; equal: (gamma: string) => string; more: (theta: string, gamma: string) => string };
     sideLabel: (solid: string) => string;
     sideCaption: string;
@@ -353,6 +354,13 @@ export interface Messages {
       /** value·π cm², or value cm² when withPi is false. */
       area: (value: string, withPi: boolean) => string;
       why: { sphere: string; sphereArea: string; ellipseArea: string; shape: Record<RoundShape, string> };
+    };
+    /** The worksheet of the cut on show. The answers reuse readout, radius, axes, area and rule. */
+    sheet: {
+      about: string;
+      ask: Record<RoundSheetQuestion, string>;
+      /** `gamma` carries its sign; `compare` is θ against γ, such as "θ = 30° < γ". */
+      gammaIs: (gamma: string, compare: string) => string;
     };
   };
   /** A link to the task on show, for a teacher to send. */

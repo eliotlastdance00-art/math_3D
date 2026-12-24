@@ -496,9 +496,9 @@ export const tk: Messages = {
     area: (exact, value) => (exact ? `Meýdany: S = ${exact} sm² ≈ ${value} sm².` : `Meýdany: S ≈ ${value} sm².`),
     rule: {
       level: 'θ = 0°: tekizlik esasa parallel, şonuň üçin egri tegelek.',
-      less: (theta, gamma) => `θ = ${theta}° < γ = ${gamma}°: tekizlik emele getirijiden ýapgyt däl, egri ellips.`,
-      equal: (gamma) => `θ = γ = ${gamma}°: tekizlik bir emele getirijä parallel, egri parabola.`,
-      more: (theta, gamma) => `θ = ${theta}° > γ = ${gamma}°: tekizlik emele getirijiden ýapgyt, egri giperbola.`,
+      less: (theta, gamma) => `θ = ${theta}° < γ ${gamma}°: tekizlik emele getirijiden ýapgyt däl, egri ellips.`,
+      equal: (gamma) => `θ = γ ${gamma}°: tekizlik bir emele getirijä parallel, egri parabola.`,
+      more: (theta, gamma) => `θ = ${theta}° > γ ${gamma}°: tekizlik emele getirijiden ýapgyt, egri giperbola.`,
     },
     sideLabel: (solid) => `${solid} gapdaldan: tekizlik çyzyk bolup görünýär`,
     sideCaption: 'Gapdaldan görnüş',
@@ -536,6 +536,17 @@ export const tk: Messages = {
           rectangle: 'Oka parallel tekizlik iki emele getirijini we iki esasy kesýär: kesik gönüburçluk.',
         },
       },
+    },
+    sheet: {
+      about: 'Ekrandaky jisim we tekizlik kagyza geçýär; ýumuş tertibinde ýumşuň özi.',
+      ask: {
+        gamma: 'Konusyň emele getirijisiniň esas bilen γ burçuny tap.',
+        kind: 'Kesigiň görnüşini atlandyr.',
+        radius: 'Kesigiň radiusyny tap.',
+        axes: 'Kesigiň ýarym oklaryny tap.',
+        area: 'Kesigiň meýdanyny tap.',
+      },
+      gammaIs: (gamma, compare) => `γ = arctg(h/r) ${gamma}°; ${compare}.`,
     },
   },
   share: {

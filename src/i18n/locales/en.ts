@@ -496,9 +496,9 @@ export const en: Messages = {
     area: (exact, value) => (exact ? `Area: S = ${exact} cm² ≈ ${value} cm².` : `Area: S ≈ ${value} cm².`),
     rule: {
       level: 'θ = 0°: the plane is parallel to the base, so the curve is a circle.',
-      less: (theta, gamma) => `θ = ${theta}° < γ = ${gamma}°: the plane is less steep than the slant line, the curve is an ellipse.`,
-      equal: (gamma) => `θ = γ = ${gamma}°: the plane is parallel to a slant line, the curve is a parabola.`,
-      more: (theta, gamma) => `θ = ${theta}° > γ = ${gamma}°: the plane is steeper than the slant line, the curve is a hyperbola.`,
+      less: (theta, gamma) => `θ = ${theta}° < γ ${gamma}°: the plane is less steep than the slant line, the curve is an ellipse.`,
+      equal: (gamma) => `θ = γ ${gamma}°: the plane is parallel to a slant line, the curve is a parabola.`,
+      more: (theta, gamma) => `θ = ${theta}° > γ ${gamma}°: the plane is steeper than the slant line, the curve is a hyperbola.`,
     },
     sideLabel: (solid) => `${solid} from the side: the plane shows as a line`,
     sideCaption: 'Side view',
@@ -536,6 +536,17 @@ export const en: Messages = {
           rectangle: 'A plane parallel to the axis cuts two slant lines and both bases: the section is a rectangle.',
         },
       },
+    },
+    sheet: {
+      about: 'The solid and the plane on the screen go onto the paper; in task mode, the task itself.',
+      ask: {
+        gamma: 'Find the angle γ between the cone’s slant line and the base.',
+        kind: 'Name the kind of section.',
+        radius: 'Find the radius of the section.',
+        axes: 'Find the semi-axes of the section.',
+        area: 'Find the area of the section.',
+      },
+      gammaIs: (gamma, compare) => `γ = arctan(h/r) ${gamma}°; ${compare}.`,
     },
   },
   share: {

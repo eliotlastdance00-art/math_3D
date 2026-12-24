@@ -31,7 +31,7 @@ interface Room {
 
 /**
  * One sheet is one drawing: what is printed and what is saved cannot differ.
- * `savePicture` knows rect, polygon, line, circle and text; teach it before using others.
+ * `savePicture` knows rect, polygon, line, circle, path and text; teach it before using others.
  */
 export function Sheet({ ref, title, sentences, room, children }: Props) {
   const read = room ? [...sentences.slice(0, room.after), room.label, ...sentences.slice(room.after)] : sentences;

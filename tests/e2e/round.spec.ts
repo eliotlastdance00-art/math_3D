@@ -28,7 +28,7 @@ test('opens on the 4 × 8 cone cut into a whole ellipse', async ({ page }) => {
   await expect(readout(page)).toHaveText('Kesik ellips.');
   await expect(result(page)).toContainText('Ýarym oklary: a ≈ 3,1 sm, b ≈ 2,6 sm.');
   await expect(result(page)).toContainText('Meýdany: S ≈ 25,8 sm².');
-  await expect(result(page)).toContainText('θ = 30° < γ = 63,4°');
+  await expect(result(page)).toContainText('θ = 30° < γ ≈ 63,4°');
   await expect(page.getByRole('img', { name: /Kesigiň hakyky şekli: ellips/ })).toBeVisible();
 });
 
@@ -37,7 +37,7 @@ test('the tilt step next to γ stands for γ: a parabola; one more degree gives 
   await tilt(page).press('ArrowRight');
   await expect(tilt(page)).toHaveAttribute('aria-valuetext', '63,4° = γ');
   await expect(readout(page)).toHaveText('Gapdal üstdäki egri parabola; tekizlik esasy hem kesýär.');
-  await expect(result(page)).toContainText('θ = γ = 63,4°');
+  await expect(result(page)).toContainText('θ = γ ≈ 63,4°');
   await tilt(page).press('ArrowRight');
   await expect(tilt(page)).toHaveAttribute('aria-valuetext', '64°');
   await expect(readout(page)).toContainText('giperbolanyň bir şahasy');

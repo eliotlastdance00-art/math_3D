@@ -26,7 +26,7 @@ function paint(sheet: SVGSVGElement, context: CanvasRenderingContext2D): void {
   context.textRendering = 'geometricPrecision';
   const toSheet = sheet.getScreenCTM()?.inverse();
   if (!toSheet) throw new Error('the sheet is not on the page');
-  for (const element of sheet.querySelectorAll<SVGGraphicsElement>('rect, polygon, line, circle, text')) {
+  for (const element of sheet.querySelectorAll<SVGGraphicsElement>('rect, polygon, line, circle, path, text')) {
     const place = element.getScreenCTM();
     if (!place) continue;
     const { a, b, c, d, e, f } = toSheet.multiply(place);
@@ -48,6 +48,7 @@ function paint(sheet: SVGSVGElement, context: CanvasRenderingContext2D): void {
 }
 
 function outlineOf(element: SVGGraphicsElement): Path2D {
+  if (element instanceof SVGPathElement) return new Path2D(element.getAttribute('d') ?? '');
   const number = (name: string) => Number(element.getAttribute(name));
   const path = new Path2D();
   if (element instanceof SVGRectElement) path.rect(0, 0, number('width'), number('height'));
