@@ -5,13 +5,17 @@ import type { ScreenPoint, Size } from './view';
 const MARGIN = 28;
 /** The plane runs to this close to the edge of the picture. */
 const EDGE = 12;
-const ARC = 28;
-const LABEL = 44;
+const ARC = 34;
+const LABEL = 52;
+/** The level line runs past the arc. */
+const LEVEL = 64;
 
 export interface AngleMark {
   centre: ScreenPoint;
   path: string;
   label: ScreenPoint;
+  /** A level line from the centre, for an angle that does not sit on the base itself. */
+  level: { from: ScreenPoint; to: ScreenPoint } | null;
 }
 
 export interface SideView {
@@ -19,6 +23,10 @@ export interface SideView {
   solid: { path: string; corners: readonly ScreenPoint[] };
   /** The plane seen edge on: a line across the picture. */
   plane: { from: ScreenPoint; to: ScreenPoint };
+  /** The axis, a little longer than the solid. */
+  axis: { from: ScreenPoint; to: ScreenPoint };
+  /** The part of the plane inside the solid; null when it misses. */
+  chord: { from: ScreenPoint; to: ScreenPoint } | null;
   /** The plane's tilt against the base; none for the sphere or a level plane. */
   tilt: AngleMark | null;
   /** The cone's generator against its base, at the right corner of the base. */
@@ -27,8 +35,11 @@ export interface SideView {
 
 const pathOf = (points: readonly ScreenPoint[]) => `M ${points.map(({ x, y }) => `${x} ${y}`).join(' L ')} Z`;
 
-/** The solid from the side, with the axis upright, in the middle of the box. */
-export function sideView(solid: RoundSolid, plane: RoundPlane, box: Size): SideView {
+/**
+ * The solid from the side, with the axis upright, in the middle of the box. `span` is the part of
+ * the plane's s line inside the solid, from the section.
+ */
+export function sideView(solid: RoundSolid, plane: RoundPlane, box: Size, span: readonly [number, number] | null = null): SideView {
   const halfWidth = solid.kind === 'sphere' ? solid.R : solid.r;
   const height = solid.kind === 'sphere' ? 2 * solid.R : solid.h;
   const scale = Math.min((box.width - 2 * MARGIN) / (2 * halfWidth), (box.height - 2 * MARGIN) / height);
@@ -59,7 +70,18 @@ export function sideView(solid: RoundSolid, plane: RoundPlane, box: Size): SideV
   const direction = { x: Math.cos((tilt * Math.PI) / 180), y: -Math.sin((tilt * Math.PI) / 180) };
   const line = clip(start, direction, box);
 
-  return { solid: shape, plane: line, tilt: tiltMark(), gamma: gammaMark() };
+  const inside = (s: number) => {
+    const [x, y] = toSpace(plane, { s, t: 0 });
+    return screen(x, y);
+  };
+  return {
+    solid: shape,
+    plane: line,
+    axis: { from: screen(0, -height * 0.06), to: screen(0, height * 1.06) },
+    chord: span && { from: inside(span[0]), to: inside(span[1]) },
+    tilt: tiltMark(),
+    gamma: gammaMark(),
+  };
 
   function tiltMark(): AngleMark | null {
     if (solid.kind === 'sphere' || tilt < 0.5) return null;
@@ -67,19 +89,20 @@ export function sideView(solid: RoundSolid, plane: RoundPlane, box: Size): SideV
     const cos = Math.cos((tilt * Math.PI) / 180);
     // Where the plane meets the level of the base, or the axis when that is out of sight.
     const onBase = screen(ox - (oy * cos) / sin, 0);
-    const centre = onBase.x >= MARGIN && onBase.x <= box.width - MARGIN ? onBase : start;
-    return mark(centre, 0, -tilt, 0);
+    const isOnBase = onBase.x >= MARGIN && onBase.x <= box.width - MARGIN;
+    const centre = isOnBase ? onBase : start;
+    return { ...mark(centre, 0, -tilt, 0), level: isOnBase ? null : { from: centre, to: { x: centre.x + LEVEL, y: centre.y } } };
   }
 
   function gammaMark(): AngleMark | null {
     const gamma = gammaOf(solid);
     if (gamma === null || solid.kind !== 'cone') return null;
-    return mark(screen(solid.r, 0), 180, 180 + gamma, 1);
+    return { ...mark(screen(solid.r, 0), 180, 180 + gamma, 1), level: null };
   }
 }
 
 /** An arc from one screen angle to another (degrees, y down), with a place for its name. */
-function mark(centre: ScreenPoint, from: number, to: number, sweep: 0 | 1): AngleMark {
+function mark(centre: ScreenPoint, from: number, to: number, sweep: 0 | 1): Omit<AngleMark, 'level'> {
   const at = (degrees: number, radius: number): ScreenPoint => ({
     x: centre.x + radius * Math.cos((degrees * Math.PI) / 180),
     y: centre.y + radius * Math.sin((degrees * Math.PI) / 180),

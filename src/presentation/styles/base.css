@@ -532,6 +532,78 @@ button {
   font-weight: 700;
 }
 
+/* Aýlanma: the solid cut along its axis, in Kesik's colours; the plane's part inside is the cut */
+.round-side {
+  width: 100%;
+  height: 100%;
+}
+.round-side .solid {
+  fill: var(--solid-high);
+  fill-opacity: 0.35;
+  stroke: var(--solid-low);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.round-side .axis {
+  stroke: var(--ink-soft);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 5;
+}
+.round-side .plane {
+  stroke: var(--ink-soft);
+  stroke-width: 2;
+}
+.round-side .chord {
+  stroke: var(--cut);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.round-side .angle path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.round-side .angle .level {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+.round-side .angle text {
+  fill: var(--ink);
+  font-size: 18px;
+  font-weight: 600;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.round-page .slider-field {
+  /* The names here are long: each sits above its slider, the value beside it. */
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 12px;
+  margin: 12px 0;
+  font-size: 16px;
+}
+.round-page .slider-field label {
+  grid-column: 1 / -1;
+  font-weight: 500;
+}
+.round-page .slider-field output {
+  min-width: 9ch;
+  font-size: 18px;
+}
+.round-result p {
+  margin: 4px 0;
+}
+.round-result .rule {
+  color: var(--ink-soft);
+}
+.round-figure {
+  margin: 16px 0 0;
+}
+.round-figure figcaption {
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+
 /* Definitions and theorems under each tool: quiet cards, the kind named small above the term */
 .theory {
   display: grid;
@@ -1155,6 +1227,8 @@ figcaption strong {
     padding: 0 10px;
   }
   .site-header .tools a {
+    /* Six names are wider than a phone: the menu scrolls rather than squeezing them together. */
+    flex-shrink: 0;
     padding: 0 6px;
     font-size: 15px;
   }

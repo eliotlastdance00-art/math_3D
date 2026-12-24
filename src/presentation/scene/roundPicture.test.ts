@@ -25,11 +25,24 @@ describe('side view', () => {
     const view = sideView(cone, { tilt: 30, at: 3 }, box);
     expect(view.tilt).not.toBeNull();
     expect(view.gamma).not.toBeNull();
+    // At 30° the plane meets the base level far to the left: θ is marked on the axis, against a level line.
+    expect(view.tilt?.level?.from.y).toBeCloseTo(view.tilt?.level?.to.y ?? 0, 9);
+    expect(sideView(cone, { tilt: 80, at: 1 }, box).tilt?.level).toBeNull();
     const sphere = sideView({ kind: 'sphere', R: 5 }, { tilt: 0, at: 7 }, box);
     expect(sphere.tilt).toBeNull();
     expect(sphere.gamma).toBeNull();
     expect(sphere.plane.from.y).toBeCloseTo(sphere.plane.to.y, 9);
     expect(sideView({ kind: 'cylinder', r: 4, h: 8 }, { tilt: 30, at: 3 }, box).gamma).toBeNull();
+  });
+
+  it('draws the part of the plane inside the solid, and the axis through the apex', () => {
+    const view = sideView(cone, { tilt: 0, at: 4 }, box, [-2, 2]);
+    const [left, right, apex] = view.solid.corners;
+    // Halfway up a 4 × 8 cone the radius is 2: the chord runs from side to side.
+    expect(view.chord?.from.x).toBeCloseTo(((left?.x ?? 0) + (apex?.x ?? 0)) / 2, 9);
+    expect(view.chord?.to.x).toBeCloseTo(((right?.x ?? 0) + (apex?.x ?? 0)) / 2, 9);
+    expect(view.axis.from.x).toBeCloseTo(apex?.x ?? 0, 9);
+    expect(sideView(cone, { tilt: 0, at: 4 }, box).chord).toBeNull();
   });
 
   it('stands an upright plane at its distance from the axis', () => {

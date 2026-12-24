@@ -122,8 +122,10 @@ for (const width of [360, 800, 1000, 1200, 1280, 1500, 1920]) {
         const meet = (a: DOMRect, b: DOMRect) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
         const intoLanguages = links.filter((a) => buttons.some((b) => meet(a, b))).length;
         const intoEachOther = links.filter((a, i) => links.some((b, j) => i !== j && meet(a, b))).length;
+        // A link squeezed below its own text runs into the next one without overlapping its box.
+        const squeezed = [...document.querySelectorAll('.site-header .tools a')].filter((a) => a.scrollWidth > a.clientWidth + 1).length;
         // On a phone the menu scrolls sideways, so links past the edge are expected.
-        return intoLanguages + intoEachOther;
+        return intoLanguages + intoEachOther + squeezed;
       });
       expect(overlaps, code).toBe(0);
     }
