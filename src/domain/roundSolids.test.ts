@@ -83,6 +83,21 @@ describe('sections of the cylinder and the sphere', () => {
     expect(section.piTimes).toBeNull();
     expect(section.axes).toBeNull();
   });
+  it('a tilted cut clear of both bases is a whole ellipse, whatever the rounding', () => {
+    expect(sectionOf({ kind: 'cylinder', r: 8, h: 16 }, { tilt: 18, at: 8 }).kind).toBe('ellipse');
+    const wrong: string[] = [];
+    for (let r = 2; r <= 10; r++)
+      for (let h = 2; h <= 20; h++)
+        for (let tilt = 5; tilt <= 80; tilt += 5)
+          for (let at = 0.5; at < h; at += 0.5) {
+            const reach = r * Math.tan((tilt * Math.PI) / 180);
+            const fits = at - reach >= 0.01 && at + reach <= h - 0.01;
+            const spills = at - reach <= -0.01 || at + reach >= h + 0.01;
+            const kind = sectionOf({ kind: 'cylinder', r, h }, { tilt, at }).kind;
+            if ((fits && kind !== 'ellipse') || (spills && kind !== 'ellipsePart')) wrong.push(`${r}×${h} θ${tilt} at${at}: ${kind}`);
+          }
+    expect(wrong).toEqual([]);
+  });
   it('an upright plane gives a rectangle, or one generator when it only touches', () => {
     const rectangle = sectionOf(cylinder, { tilt: 90, at: 2 });
     expect(rectangle.kind).toBe('rectangle');

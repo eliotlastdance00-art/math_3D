@@ -189,6 +189,9 @@ export function sectionOf(solid: RoundSolid, plane: RoundPlane): RoundSection {
   if (solid.kind === 'sphere' || tilt <= TINY) return whole('circle');
   if (Math.abs(a) <= TINY) return part('parabola');
   if (a > 0) return part('hyperbola');
-  const reachesBase = half(from) > 1e-7 || half(to) > 1e-7;
+  // g carries rounding of about ε·size², so a half-width that should be 0 comes out near √ε·size
+  // (≈ 1e-7 at size 8). A cut reaches a base only when its half-width there is clearly more.
+  const edge = 1e-6 * Math.max(top, Math.sqrt(Math.abs(c0)));
+  const reachesBase = half(from) > edge || half(to) > edge;
   return reachesBase ? part('ellipsePart') : whole('ellipse');
 }
