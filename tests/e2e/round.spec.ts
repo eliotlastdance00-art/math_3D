@@ -8,8 +8,15 @@ const solid = (page: Page, name: string) => page.getByRole('group', { name: 'Jis
 const sizeField = (page: Page, letter: string) => page.getByRole('spinbutton', { name: new RegExp(`${letter} =`) });
 const side = (page: Page) => page.locator('svg.round-side');
 
+/** Free mode goes on from the task, so each test sets the page's first cut: the 4 × 8 cone at 30°, 3 cm. */
 test.beforeEach(async ({ page }) => {
   await page.goto('/#aylanma');
+  await page.getByRole('button', { name: 'Erkin', exact: true }).click();
+  await solid(page, 'Konus').click();
+  await sizeField(page, 'r').fill('4');
+  await sizeField(page, 'h').fill('8');
+  await tilt(page).fill('30');
+  await height(page).fill('3');
   await expect(side(page)).toBeVisible();
 });
 

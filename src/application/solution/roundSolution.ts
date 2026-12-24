@@ -1,5 +1,5 @@
 import type { RoundTask } from '../roundTask';
-import { factor, num, step, type Step } from './step';
+import { num, step, type Step } from './step';
 
 const DEGREE = Math.PI / 180;
 const isWhole = (x: number) => Math.abs(x - Math.round(x)) < 1e-9;
@@ -20,11 +20,11 @@ function coneSteps(r: number, h: number, tilt: number): Step[] {
   ];
 }
 
-/** r² = R² − d², d being the plane's distance from the centre. */
+/** r² = R² − d², d being the plane's distance from the centre, as the task gives it. */
 function rightStep(R: number, at: number): { line: Step; square: number } {
-  const d = at - R;
+  const d = Math.abs(at - R);
   const square = R * R - d * d;
-  return { line: step('roundRight', `r² = R² − d² = ${R}² − ${factor(d)}² = ${R * R} − ${d * d} = ${square}`), square };
+  return { line: step('roundRight', `r² = R² − d² = ${R}² − ${d}² = ${R * R} − ${d * d} = ${square}`), square };
 }
 
 /** The lowest and highest points of the cylinder's ellipse, against the bases at 0 and h. */

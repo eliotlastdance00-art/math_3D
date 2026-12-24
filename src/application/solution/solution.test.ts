@@ -150,7 +150,7 @@ describe('Aýlanma', () => {
   it('finds the radius of the sphere’s cut by Pythagoras', () => {
     const steps = roundSolution(task('sphereRadius', { kind: 'sphere', R: 13 }, 0, 8));
     expect(names(steps)).toEqual(['roundRight', 'roundRoot']);
-    expect(lineOf(steps, 'roundRight')).toBe('r² = R² − d² = 13² − (−5)² = 169 − 25 = 144');
+    expect(lineOf(steps, 'roundRight')).toBe('r² = R² − d² = 13² − 5² = 169 − 25 = 144');
     expect(last(steps)).toBe('r = √144 = 12');
   });
 

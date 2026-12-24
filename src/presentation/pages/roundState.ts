@@ -45,3 +45,9 @@ export const withKind = (state: RoundState, kind: RoundKind): RoundState => sett
 export const withSize = (state: RoundState, name: RoundSize, value: number): RoundState => settled({ ...state, [name]: value });
 export const withTilt = (state: RoundState, tilt: number): RoundState => settled({ ...state, tilt });
 export const withAt = (state: RoundState, at: number): RoundState => settled({ ...state, at });
+
+/** Free mode goes on from a task: its solid and plane, the other solids' sizes as they were. */
+export function withTask(state: RoundState, solid: RoundSolid, { tilt, at }: RoundPlane): RoundState {
+  const sizes = solid.kind === 'sphere' ? { R: solid.R } : { r: solid.r, h: solid.h };
+  return { ...state, ...sizes, kind: solid.kind, tilt, at };
+}

@@ -3,10 +3,14 @@ import { planeRange, type RoundKind, type SectionKind } from '../../domain/round
 import { isShownExactly } from '../../i18n/format';
 import { useI18n } from '../../i18n/I18nProvider';
 import { ToggleButton } from '../atoms/ToggleButton';
+import { MODES, ModeSwitch } from '../molecules/ModeSwitch';
 import { RoundShape } from '../molecules/RoundShape';
 import { RoundSizeFields } from '../molecules/RoundSizeFields';
+import { ShareTask } from '../molecules/ShareTask';
 import { SliderField } from '../molecules/SliderField';
+import { taskAddress } from '../navigation/taskLink';
 import { RoundSideView } from '../organisms/RoundSideView';
+import { RoundTaskPanel } from '../organisms/RoundTaskPanel';
 import { TurningStage } from '../organisms/TurningStage';
 import { RoundScene } from '../scene/RoundScene';
 import { SiteHeader } from '../organisms/SiteHeader';
@@ -25,7 +29,8 @@ const SIDE_BOX = { width: 340, height: 260 };
 export function RoundPage() {
   const { m, n } = useI18n();
   const t = m.round;
-  const { state, solid, plane, section, gamma, view, ...model } = useRoundModel();
+  const { state, solid, plane, section, gamma, view, isHidden, ...model } = useRoundModel();
+  const isTask = model.mode === 'task';
   const canvas = useRef<HTMLDivElement>(null);
   const column = useRef<HTMLDivElement>(null);
   usePinnedStage(column);
@@ -99,50 +104,61 @@ export function RoundPage() {
       <div className="stage" ref={column}>
         <SiteHeader tool="aylanma" />
         <TurningStage ref={canvas} view={view} onView={model.turnTo} label={t.turnLabel}>
-          {(size) => <RoundScene solid={solid} plane={plane} section={section} view={view} size={size} />}
+          {(size) => <RoundScene solid={solid} plane={plane} section={section} view={view} size={size} hidden={isHidden} />}
         </TurningStage>
       </div>
       <main>
         <h1>{t.heading}</h1>
-        <p>{t.intro}</p>
-        <div className="solids" role="group" aria-label={t.solidGroup}>
-          {KINDS.map((kind) => (
-            <ToggleButton key={kind} pressed={kind === state.kind} onClick={() => model.chooseKind(kind)}>
-              {t.solids[kind]}
-            </ToggleButton>
-          ))}
-        </div>
-        <RoundSizeFields key={state.kind} sizes={sizes} onChange={model.setSize} />
-        {solid.kind !== 'sphere' && (
-          <SliderField
-            label={t.tilt}
-            value={state.tilt}
-            min={0}
-            max={90}
-            step={1}
-            shown={gamma !== null && plane.tilt === gamma ? t.snapped(n(gamma)) : t.degrees(String(state.tilt))}
-            onChange={model.setTilt}
-          />
+        <ModeSwitch label={m.matrix.modeGroup} options={MODES} names={m.matrix.modes} value={model.mode} onChange={model.choose} />
+        {isTask ? (
+          <RoundTaskPanel task={model.task} guess={model.guess} onGuess={model.answer} onNewTask={model.newTask} />
+        ) : (
+          <>
+            <p>{t.intro}</p>
+            <div className="solids" role="group" aria-label={t.solidGroup}>
+              {KINDS.map((kind) => (
+                <ToggleButton key={kind} pressed={kind === state.kind} onClick={() => model.chooseKind(kind)}>
+                  {t.solids[kind]}
+                </ToggleButton>
+              ))}
+            </div>
+            <RoundSizeFields key={state.kind} sizes={sizes} onChange={model.setSize} />
+            {solid.kind !== 'sphere' && (
+              <SliderField
+                label={t.tilt}
+                value={state.tilt}
+                min={0}
+                max={90}
+                step={1}
+                shown={gamma !== null && plane.tilt === gamma ? t.snapped(n(gamma)) : t.degrees(String(state.tilt))}
+                onChange={model.setTilt}
+              />
+            )}
+            {placeSlider()}
+          </>
         )}
-        {placeSlider()}
-        <div className="round-result" aria-live="polite">
-          <p className="readout">{t.readout[section.kind]}</p>
-          {measureText && <p>{measureText}</p>}
-          {area && <p>{area}</p>}
-          {ruleText && <p className="rule">{ruleText}</p>}
-        </div>
+        {!isHidden && (
+          <div className="round-result" aria-live="polite">
+            <p className="readout">{t.readout[section.kind]}</p>
+            {measureText && <p>{measureText}</p>}
+            {area && <p>{area}</p>}
+            {/* In a task the explanation above has already said it. */}
+            {ruleText && !isTask && <p className="rule">{ruleText}</p>}
+          </div>
+        )}
         <div className="round-views">
           <figure className="round-figure">
-            <RoundSideView solid={solid} plane={plane} span={span} size={SIDE_BOX} label={t.sideLabel(t.solids[solid.kind])} />
+            <RoundSideView solid={solid} plane={plane} span={span} size={SIDE_BOX} label={t.sideLabel(t.solids[solid.kind])} hidden={isHidden} />
             <figcaption>{t.sideCaption}</figcaption>
           </figure>
-          {area && (
+          {area && !isHidden && (
             <figure className="round-figure">
               <RoundShape label={t.shapeLabel(t.kinds[section.kind], area)} outline={section.outline} />
               <figcaption>{t.shapeCaption}</figcaption>
             </figure>
           )}
         </div>
+        {isTask && <ShareTask key={model.seed} address={taskAddress({ tool: 'aylanma', seed: model.seed })} />}
       </main>
     </div>
   );

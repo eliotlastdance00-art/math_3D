@@ -25,6 +25,14 @@ describe('the 3D picture', () => {
     for (const mark of marks) if (mark.kind === 'kept' || mark.kind === 'removed') expect(turn(mark.normal, above)[2]).toBeGreaterThan(0);
   });
 
+  it('before a guess, the whole solid and the plane: no cut, no ghost, nothing that draws the curve', () => {
+    const plane = { tilt: 30, at: 3 };
+    const marks = roundScenePicture(cone, plane, sectionOf(cone, plane), above, true);
+    expect(order(marks)).toEqual(['kept', 'pane']);
+    const front = solidMesh(cone).filter(({ normal }) => turn(normal, above)[2] > 0);
+    expect(marks.filter(({ kind }) => kind === 'kept')).toHaveLength(front.length);
+  });
+
   it('seen from above: the kept piece, the plane, the ghost, and the cut on top, so nothing dims it', () => {
     expect(order(picture(cone, { tilt: 30, at: 3 }, above))).toEqual(['kept', 'pane', 'removed', 'cut']);
   });

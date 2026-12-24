@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { gammaOf } from '../../domain/roundSolids';
-import { clampPlane, planeOf, solidOf, START, withKind, withSize, withTilt } from './roundState';
+import { clampPlane, planeOf, solidOf, START, withKind, withSize, withTilt, withTask } from './roundState';
 
 describe('round tool state', () => {
   it('starts with the 4 × 8 cone cut at 30°, 3 cm up', () => {
@@ -31,5 +31,13 @@ describe('round tool state', () => {
   it('the sphere’s plane is level; the cone’s tilt snaps to γ', () => {
     expect(planeOf(withKind(START, 'sphere')).tilt).toBe(0);
     expect(planeOf(withTilt(START, 63)).tilt).toBe(gammaOf(solidOf(START)));
+  });
+});
+
+describe('free mode after a task', () => {
+  it('takes the task’s solid and plane, and keeps the other solids’ sizes', () => {
+    const state = withTask({ ...START, R: 7 }, { kind: 'cylinder', r: 3, h: 12 }, { tilt: 60, at: 6 });
+    expect(state).toEqual({ kind: 'cylinder', r: 3, h: 12, R: 7, tilt: 60, at: 6 });
+    expect(withTask(START, { kind: 'sphere', R: 13 }, { tilt: 0, at: 18 })).toEqual({ ...START, kind: 'sphere', R: 13, tilt: 0, at: 18 });
   });
 });

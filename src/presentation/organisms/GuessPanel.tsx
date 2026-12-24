@@ -8,7 +8,8 @@ import type { TutorRequest } from '../../../worker/src/request';
 import { Tutor } from './Tutor';
 
 interface Props {
-  tool: TutorRequest['tool'];
+  /** The tool the AI tutor is asked about; without one there is no tutor. */
+  tool?: TutorRequest['tool'];
   /** The task on show: a new one brings the question back. */
   task: object;
   question: string;
@@ -73,7 +74,7 @@ export function GuessPanel({ tool, task, question, how, options, correct, guess,
           </div>
         </>
       )}
-      <Tutor tool={tool} task={`${question}\n${given}\nChoices: ${options.join('; ')}`} answer={answer} steps={solution} guess={guess === null ? null : at(options, guess)} />
+      {tool && <Tutor tool={tool} task={`${question}\n${given}\nChoices: ${options.join('; ')}`} answer={answer} steps={solution} guess={guess === null ? null : at(options, guess)} />}
     </section>
   );
 }

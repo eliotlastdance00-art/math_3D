@@ -31,11 +31,11 @@ export function sceneRadius(solid: RoundSolid): number {
  * sides of the plane, so drawing the far piece, then the plane, then the near piece, each with only
  * the faces turned to the viewer, is exact without sorting faces.
  */
-export function roundScenePicture(solid: RoundSolid, plane: RoundPlane, section: RoundSection, view: View): Mark[] {
+/** `hidden`: before a guess the solid is drawn whole, as the line where it splits would draw the cut. */
+export function roundScenePicture(solid: RoundSolid, plane: RoundPlane, section: RoundSection, view: View, hidden = false): Mark[] {
   const middle: Vec3 = [0, heightOf(solid) / 2, 0];
   const centred = (p: Vec3) => sub(p, middle);
   const { normal, offset } = removedSide(plane);
-  const { kept, removed } = splitMesh(solidMesh(solid), plane);
 
   const faces = (list: MeshFace[], kind: 'kept' | 'removed'): Mark[] =>
     list
@@ -62,7 +62,9 @@ export function roundScenePicture(solid: RoundSolid, plane: RoundPlane, section:
   // The piece beyond the plane stays and the one on the viewer's side becomes a ghost, as when the
   // near piece of a real cut is lifted off: the cut face then always looks at the viewer. Edge on,
   // the piece below stays, so the picture does not flicker.
+  if (hidden) return [...faces(solidMesh(solid), 'kept'), pane];
   const upperIsFar = turn(normal, view)[2] < -EDGE_ON;
+  const { kept, removed } = splitMesh(solidMesh(solid), plane);
   const [far, near] = upperIsFar ? [removed, kept] : [kept, removed];
   // The cut lies in the plane, and only the see-through ghost is in front of it: drawn last, it stays clear.
   return [...faces(far, 'kept'), pane, ...faces(near, 'removed'), ...(outline ? [{ kind: 'cut' as const, points: outline }] : [])];

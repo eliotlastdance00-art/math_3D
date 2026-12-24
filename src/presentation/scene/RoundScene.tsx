@@ -9,6 +9,8 @@ interface Props {
   section: RoundSection;
   view: View;
   size: Size;
+  /** Before a guess: the solid whole, without its cut. */
+  hidden?: boolean;
 }
 
 /** See-through, as the ghost of the removed piece in Funksiýa. */
@@ -16,7 +18,7 @@ const GHOST = 0.14;
 const PANE = 0.16;
 
 /** The solid in 3D: the piece beyond the plane solid with its cut in red, the piece in front a ghost. */
-export function RoundScene({ solid, plane, section, view, size }: Props) {
+export function RoundScene({ solid, plane, section, view, size, hidden = false }: Props) {
   const scale = (Math.min(size.width, size.height) * 0.42) / sceneRadius(solid);
   const xy = (points: readonly Vec3[]) =>
     points
@@ -25,7 +27,7 @@ export function RoundScene({ solid, plane, section, view, size }: Props) {
       .join(' ');
   return (
     <svg className="round-scene" width={size.width} height={size.height} aria-hidden="true">
-      {roundScenePicture(solid, plane, section, view).map((mark, i) => {
+      {roundScenePicture(solid, plane, section, view, hidden).map((mark, i) => {
         if (mark.kind === 'pane') return <polygon key={i} className="pane" points={xy(mark.points)} fillOpacity={PANE} />;
         if (mark.kind === 'cut') return <polygon key={i} className="cut" points={xy(mark.points)} />;
         const fill = `color-mix(in srgb-linear, var(--solid-high) ${(mark.light * 100).toFixed(0)}%, var(--solid-low))`;
