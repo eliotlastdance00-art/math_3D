@@ -125,3 +125,11 @@ test('a plane that only touches the solid shows no cut, but still shows the plan
   await expect(scene(page).locator('polygon.cut')).toHaveCount(0);
   await expect(scene(page).locator('polygon.pane')).toHaveCount(1);
 });
+
+test('the definitions name the book and its pages', async ({ page }) => {
+  const cards = page.locator('section.theory article.card');
+  await expect(page.getByRole('heading', { name: 'Kesgitlemeler we teoremalar' })).toBeVisible();
+  await expect(cards).toHaveCount(5);
+  await expect(cards.nth(2).locator('.source')).toContainText('sah. 137–138');
+  await expect(cards.nth(4).locator('.source')).toHaveCount(0);
+});

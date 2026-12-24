@@ -14,6 +14,7 @@ import { RoundTaskPanel } from '../organisms/RoundTaskPanel';
 import { TurningStage } from '../organisms/TurningStage';
 import { RoundScene } from '../scene/RoundScene';
 import { SiteHeader } from '../organisms/SiteHeader';
+import { Theory } from '../organisms/Theory';
 import type { RoundSize } from './roundState';
 import { usePinnedStage } from './usePinnedStage';
 import { useRoundModel } from './useRoundModel';
@@ -159,6 +160,7 @@ export function RoundPage() {
           )}
         </div>
         {isTask && <ShareTask key={model.seed} address={taskAddress({ tool: 'aylanma', seed: model.seed })} />}
+        <Theory tool="aylanma" />
       </main>
     </div>
   );

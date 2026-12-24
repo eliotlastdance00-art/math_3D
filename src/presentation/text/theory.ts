@@ -52,6 +52,11 @@ export const CARDS: Record<Tool, readonly CardSource[]> = {
     { kind: 'definition', book: 'komekow', where: '24' },
     { kind: 'definition', book: 'komekow', where: '24' },
   ],
-  // The cards come with the definitions step (design § 8, step 4).
-  aylanma: [],
+  aylanma: [
+    { kind: 'definition', book: 'shadurdyyew', where: '124–127' },
+    { kind: 'definition', book: 'shadurdyyew', where: '86' },
+    { kind: 'definition', book: 'shadurdyyew', where: '137–138' },
+    { kind: 'theorem', book: 'shadurdyyew', where: '84' },
+    { kind: 'consequence' },
+  ],
 };
