@@ -148,12 +148,13 @@ describe('checked another way', () => {
       const plane = { tilt, at: next(2 * max + 1) / 2 };
       const section = sectionOf(solid, plane);
       const limit = 1e-6 * Math.max(heightOf(solid), solid.kind === 'sphere' ? solid.R : solid.r) ** 2;
-      for (const point of section.outline) {
+      // One check per cut, not per point: 800 000 separate checks are too slow for CI.
+      const off = section.outline.filter((point) => {
         const [x, y, z] = toSpace(plane, point);
-        expect(y).toBeGreaterThan(-1e-9);
-        expect(y).toBeLessThan(heightOf(solid) + 1e-9);
-        expect(Math.abs(x ** 2 + z ** 2 - radiusAt(solid, y) ** 2)).toBeLessThan(limit);
-      }
+        const between = y > -1e-9 && y < heightOf(solid) + 1e-9;
+        return !between || Math.abs(x ** 2 + z ** 2 - radiusAt(solid, y) ** 2) >= limit;
+      });
+      expect(off, `${JSON.stringify(solid)} ${JSON.stringify(plane)}`).toEqual([]);
       if (solid.kind === 'cone' && tilt < 90 && plane.at > 0 && plane.at < solid.h) {
         const gamma = (Math.atan2(solid.h, solid.r) * 180) / Math.PI;
         const expected =
