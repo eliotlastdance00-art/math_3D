@@ -606,7 +606,7 @@ export const en: Messages = {
         { term: "Conic sections", text: "The Greeks found the ellipse, the hyperbola and the parabola as plane sections of the surface of a cone. Since then these curves are called conic sections.", formula: "x²/a² + y²/b² = 1,  x²/a² − y²/b² = 1,  y² = 2px" },
         { term: "A section of a solid of revolution", text: "Planes perpendicular to the axis cut a solid of revolution in circles centred on the axis. In a sphere of radius R, the section by a plane at distance d from the centre has the radius:", formula: "r = √(R² − d²)" },
         { term: "The area of an ellipse", text: "If a and b are the major and minor semi-axes of an ellipse, its area is:", formula: "S = πab" },
-        { term: "θ and γ decide the curve", text: "The plane makes the angle θ with the base, a slant line the angle γ. When θ < γ the plane meets every slant line and the curve closes: an ellipse (a circle when θ = 0). When θ = γ the plane is parallel to one slant line: a parabola. When θ > γ it misses some slant lines: one branch of a hyperbola.", formula: "θ < γ: ellipse · θ = γ: parabola · θ > γ: hyperbola" },
+        { term: "θ and γ decide the curve", text: "The plane makes the angle θ with the base, a slant line the angle γ. When θ < γ the plane meets every slant line and the curve closes: an ellipse (a circle when θ = 0). When θ = γ the plane is parallel to one slant line: a parabola. When θ > γ it misses some slant lines: one branch of a hyperbola.", formula: "θ < γ: ellipse;  θ = γ: parabola;  θ > γ: hyperbola" },
       ],
     },
   },

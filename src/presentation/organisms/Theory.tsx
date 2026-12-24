@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import { useI18n } from '../../i18n/I18nProvider';
 import type { Tool } from '../navigation/tools';
 import { BOOKS, CARDS } from '../text/theory';
@@ -20,7 +21,17 @@ export function Theory({ tool }: { tool: Tool }) {
             <p className="kind">{t.kinds[kind]}</p>
             <h3>{card.term}</h3>
             <p>{card.text}</p>
-            {card.formula && <p className="formula-line">{card.formula}</p>}
+            {card.formula && (
+              <p className="formula-line">
+                {/* Two spaces mark the only places a formula may break, as in a solution's working. */}
+                {card.formula.split('  ').map((part, j) => (
+                  <Fragment key={j}>
+                    {j > 0 && ' '}
+                    <span>{part}</span>
+                  </Fragment>
+                ))}
+              </p>
+            )}
             {book && (
               <p className="source">
                 {t.source}:{' '}

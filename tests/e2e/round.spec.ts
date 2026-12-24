@@ -133,3 +133,16 @@ test('the definitions name the book and its pages', async ({ page }) => {
   await expect(cards.nth(2).locator('.source')).toContainText('sah. 137–138');
   await expect(cards.nth(4).locator('.source')).toHaveCount(0);
 });
+
+test('on a 320 px phone each part of a card’s formula stays on one line, in every language', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  for (const code of ['TK', 'RU', 'EN']) {
+    await page.getByRole('button', { name: new RegExp(`^${code}`) }).click();
+    const parts = page.locator('section.theory .formula-line span');
+    await expect(parts.first()).toBeAttached();
+    const broken = await parts.evaluateAll((spans) =>
+      spans.filter((span) => span.getBoundingClientRect().height > parseFloat(getComputedStyle(span).lineHeight) * 1.5).map((span) => span.textContent),
+    );
+    expect(broken, code).toEqual([]);
+  }
+});

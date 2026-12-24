@@ -665,6 +665,11 @@ button {
   font-size: 18px;
   font-weight: 600;
 }
+.theory .formula-line span {
+  display: inline-block;
+  max-width: 100%;
+  margin-right: 12px;
+}
 .theory .source {
   color: var(--ink-soft);
   font-size: 13px;

@@ -606,7 +606,7 @@ export const tk: Messages = {
         { term: "Koniki kesikler", text: "Grekler ellipsi, giperbolany we parabolany konus üstüniň tekiz kesikleri hökmünde alypdyrlar. Şondan bäri bu egrilere koniki kesikler diýilýär.", formula: "x²/a² + y²/b² = 1,  x²/a² − y²/b² = 1,  y² = 2px" },
         { term: "Aýlanma jisimiň kesigi", text: "Aýlanma jisimi oka perpendikulýar tekizlikler merkezi okda bolan tegelekler boýunça kesýär. R radiusly şarda merkezden d uzaklykdaky tekizligiň kesiginiň radiusy:", formula: "r = √(R² − d²)" },
         { term: "Ellipsiň meýdany", text: "a we b ellipsiň uly we kiçi ýarym oklary bolsa, onuň meýdany:", formula: "S = πab" },
-        { term: "Egrini θ bilen γ kesgitleýär", text: "Tekizlik esas bilen θ burç, emele getiriji γ burç düzýär. θ < γ bolanda tekizlik ähli emele getirijileri kesýär we egri ýapyk: ellips (θ = 0 bolanda tegelek). θ = γ bolanda tekizlik bir emele getirijä parallel: parabola. θ > γ bolanda käbir emele getirijilere degmeýär: giperbolanyň bir şahasy.", formula: "θ < γ: ellips · θ = γ: parabola · θ > γ: giperbola" },
+        { term: "Egrini θ bilen γ kesgitleýär", text: "Tekizlik esas bilen θ burç, emele getiriji γ burç düzýär. θ < γ bolanda tekizlik ähli emele getirijileri kesýär we egri ýapyk: ellips (θ = 0 bolanda tegelek). θ = γ bolanda tekizlik bir emele getirijä parallel: parabola. θ > γ bolanda käbir emele getirijilere degmeýär: giperbolanyň bir şahasy.", formula: "θ < γ: ellips;  θ = γ: parabola;  θ > γ: giperbola" },
       ],
     },
   },
