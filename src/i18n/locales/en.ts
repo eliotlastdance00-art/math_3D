@@ -491,6 +491,8 @@ export const en: Messages = {
       more: (theta, gamma) => `θ = ${theta}° > γ = ${gamma}°: the plane is steeper than the slant line, the curve is a hyperbola.`,
     },
     sideLabel: (solid) => `${solid} from the side: the plane shows as a line`,
+    sideCaption: 'Side view',
+    turnLabel: 'Turn the solid: drag or use the arrow keys',
     shapeCaption: 'The section’s true shape',
     shapeLabel: (kind, area) => `The section’s true shape: ${kind}. ${area}`,
   },

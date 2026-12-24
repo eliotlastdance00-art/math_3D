@@ -10,9 +10,8 @@ export type Mark =
   /** The section, filled: the cut face of the kept piece. */
   | { kind: 'cut'; points: Vec3[] }
   /** The plane, a see-through square. */
-  | { kind: 'pane'; points: Vec3[] }
-  /** The section's outline, dashed, when the kept piece is in front of it. */
-  | { kind: 'hiddenCut'; points: Vec3[] };
+  | { kind: 'pane'; points: Vec3[] };
+
 
 /** The pane reaches this far past the solid's radius on each side. */
 const PANE = 1.3;
@@ -27,7 +26,8 @@ export function sceneRadius(solid: RoundSolid): number {
 }
 
 /**
- * The solid cut in two by the plane, in drawing order. Both pieces are convex and lie on opposite
+ * The solid cut in two by the plane, in drawing order: `kept` is the piece drawn solid, `removed`
+ * the ghost. Both pieces are convex and lie on opposite
  * sides of the plane, so drawing the far piece, then the plane, then the near piece, each with only
  * the faces turned to the viewer, is exact without sorting faces.
  */
@@ -59,9 +59,11 @@ export function roundScenePicture(solid: RoundSolid, plane: RoundPlane, section:
     ].map(([a = 0, b = 0]) => centred(add(add(foot, along, a * reach), across, b * reach))),
   };
 
-  const removedIsNear = turn(normal, view)[2] > EDGE_ON;
-  if (removedIsNear) {
-    return [...faces(kept, 'kept'), ...(outline ? [{ kind: 'cut' as const, points: outline }] : []), pane, ...faces(removed, 'removed')];
-  }
-  return [...faces(removed, 'removed'), pane, ...faces(kept, 'kept'), ...(outline ? [{ kind: 'hiddenCut' as const, points: outline }] : [])];
+  // The piece beyond the plane stays and the one on the viewer's side becomes a ghost, as when the
+  // near piece of a real cut is lifted off: the cut face then always looks at the viewer. Edge on,
+  // the piece below stays, so the picture does not flicker.
+  const upperIsFar = turn(normal, view)[2] < -EDGE_ON;
+  const [far, near] = upperIsFar ? [removed, kept] : [kept, removed];
+  // The cut lies in the plane, and only the see-through ghost is in front of it: drawn last, it stays clear.
+  return [...faces(far, 'kept'), pane, ...faces(near, 'removed'), ...(outline ? [{ kind: 'cut' as const, points: outline }] : [])];
 }

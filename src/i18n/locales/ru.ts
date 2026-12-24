@@ -491,6 +491,8 @@ export const ru: Messages = {
       more: (theta, gamma) => `θ = ${theta}° > γ = ${gamma}°: плоскость наклонена больше образующей, кривая — гипербола.`,
     },
     sideLabel: (solid) => `${solid} сбоку: плоскость видна как прямая`,
+    sideCaption: 'Вид сбоку',
+    turnLabel: 'Поворот тела: перетащи или используй стрелки',
     shapeCaption: 'Истинный вид сечения',
     shapeLabel: (kind, area) => `Истинный вид сечения: ${kind}. ${area}`,
   },

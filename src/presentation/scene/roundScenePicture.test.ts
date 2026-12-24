@@ -25,19 +25,32 @@ describe('the 3D picture', () => {
     for (const mark of marks) if (mark.kind === 'kept' || mark.kind === 'removed') expect(turn(mark.normal, above)[2]).toBeGreaterThan(0);
   });
 
-  it('seen from above: the kept piece, its cut, the plane, then the ghost in front', () => {
-    expect(order(picture(cone, { tilt: 30, at: 3 }, above))).toEqual(['kept', 'cut', 'pane', 'removed']);
+  it('seen from above: the kept piece, the plane, the ghost, and the cut on top, so nothing dims it', () => {
+    expect(order(picture(cone, { tilt: 30, at: 3 }, above))).toEqual(['kept', 'pane', 'removed', 'cut']);
   });
 
-  it('seen from below: the ghost behind, the plane, the kept piece, and the hidden cut dashed', () => {
-    expect(order(picture(cone, { tilt: 30, at: 3 }, below))).toEqual(['removed', 'pane', 'kept', 'hiddenCut']);
+  it('seen from below, the piece above the plane is the far one: it stays, and its cut faces the viewer', () => {
+    const plane = { tilt: 30, at: 3 };
+    const marks = picture(cone, plane, below);
+    expect(order(marks)).toEqual(['kept', 'pane', 'removed', 'cut']);
+    const { normal, offset } = removedSide(plane);
+    const middle = [0, 4, 0] as const;
+    for (const mark of marks) {
+      if (mark.kind !== 'kept') continue;
+      for (const p of mark.points) expect(normal[0] * (p[0] + middle[0]) + normal[1] * (p[1] + middle[1])).toBeGreaterThanOrEqual(offset - 1e-9);
+    }
   });
 
-  it('edge on to the plane, the kept piece counts as near, so the order does not flicker', () => {
+  it('edge on to the plane, the piece below stays, so the picture does not flicker', () => {
     const plane = { tilt: 0, at: 3 };
     const level: View = { yaw: 0.3, pitch: 0 };
     expect(Math.abs(turn(removedSide(plane).normal, level)[2])).toBeLessThan(1e-12);
-    expect(order(picture(cone, plane, level))).toEqual(['removed', 'pane', 'kept', 'hiddenCut']);
+    expect(order(picture(cone, plane, level))).toEqual(['kept', 'pane', 'removed', 'cut']);
+    // A hair to either side, the same piece stays: all its points are below the plane (y ≤ 3, centred: ≤ −1).
+    for (const pitch of [1e-15, -1e-15]) {
+      const kept = picture(cone, plane, { yaw: 0.3, pitch }).filter(({ kind }) => kind === 'kept');
+      expect(kept.every(({ points }) => points.every(([, y]) => y <= -1 + 1e-9))).toBe(true);
+    }
   });
 
   it.each<[RoundSolid, RoundPlane]>([
@@ -47,7 +60,6 @@ describe('the 3D picture', () => {
     const kinds = picture(solid, plane, above).map(({ kind }) => kind);
     expect(kinds).toContain('pane');
     expect(kinds).not.toContain('cut');
-    expect(kinds).not.toContain('hiddenCut');
   });
 
   it('is centred on the middle of the solid, and the radius reaches every corner', () => {

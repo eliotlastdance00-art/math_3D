@@ -7,8 +7,9 @@ import { RoundShape } from '../molecules/RoundShape';
 import { RoundSizeFields } from '../molecules/RoundSizeFields';
 import { SliderField } from '../molecules/SliderField';
 import { RoundSideView } from '../organisms/RoundSideView';
+import { TurningStage } from '../organisms/TurningStage';
+import { RoundScene } from '../scene/RoundScene';
 import { SiteHeader } from '../organisms/SiteHeader';
-import { useSize } from '../scene/useSize';
 import type { RoundSize } from './roundState';
 import { usePinnedStage } from './usePinnedStage';
 import { useRoundModel } from './useRoundModel';
@@ -17,15 +18,16 @@ const KINDS: readonly RoundKind[] = ['cylinder', 'cone', 'sphere'];
 /** Sections whose edge on the side surface is one of the conics, so θ against γ explains them. */
 const CURVES: readonly SectionKind[] = ['circle', 'ellipse', 'ellipsePart', 'parabola', 'hyperbola'];
 const FLAT: readonly SectionKind[] = ['none', 'point', 'segment'];
+/** The side view beside the true shape: a fixed box, scaled down by its figure. */
+const SIDE_BOX = { width: 340, height: 260 };
 
 /** Round solids cut by a plane: the side view on the left, the controls and the true shape on the right. */
 export function RoundPage() {
   const { m, n } = useI18n();
   const t = m.round;
-  const { state, solid, plane, section, gamma, ...model } = useRoundModel();
+  const { state, solid, plane, section, gamma, view, ...model } = useRoundModel();
   const canvas = useRef<HTMLDivElement>(null);
   const column = useRef<HTMLDivElement>(null);
-  const size = useSize(canvas);
   usePinnedStage(column);
 
   const span = useMemo((): [number, number] | null => {
@@ -96,9 +98,9 @@ export function RoundPage() {
     <div className="home lab-page round-page">
       <div className="stage" ref={column}>
         <SiteHeader tool="aylanma" />
-        <div className="canvas" ref={canvas}>
-          {size && <RoundSideView solid={solid} plane={plane} span={span} size={size} label={t.sideLabel(t.solids[solid.kind])} />}
-        </div>
+        <TurningStage ref={canvas} view={view} onView={model.turnTo} label={t.turnLabel}>
+          {(size) => <RoundScene solid={solid} plane={plane} section={section} view={view} size={size} />}
+        </TurningStage>
       </div>
       <main>
         <h1>{t.heading}</h1>
@@ -129,12 +131,18 @@ export function RoundPage() {
           {area && <p>{area}</p>}
           {ruleText && <p className="rule">{ruleText}</p>}
         </div>
-        {area && (
+        <div className="round-views">
           <figure className="round-figure">
-            <RoundShape label={t.shapeLabel(t.kinds[section.kind], area)} outline={section.outline} />
-            <figcaption>{t.shapeCaption}</figcaption>
+            <RoundSideView solid={solid} plane={plane} span={span} size={SIDE_BOX} label={t.sideLabel(t.solids[solid.kind])} />
+            <figcaption>{t.sideCaption}</figcaption>
           </figure>
-        )}
+          {area && (
+            <figure className="round-figure">
+              <RoundShape label={t.shapeLabel(t.kinds[section.kind], area)} outline={section.outline} />
+              <figcaption>{t.shapeCaption}</figcaption>
+            </figure>
+          )}
+        </div>
       </main>
     </div>
   );

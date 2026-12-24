@@ -491,6 +491,8 @@ export const tk: Messages = {
       more: (theta, gamma) => `θ = ${theta}° > γ = ${gamma}°: tekizlik emele getirijiden ýapgyt, egri giperbola.`,
     },
     sideLabel: (solid) => `${solid} gapdaldan: tekizlik çyzyk bolup görünýär`,
+    sideCaption: 'Gapdaldan görnüş',
+    turnLabel: 'Jisimi aýlamak: süýre ýa-da ok düwmelerini ulan',
     shapeCaption: 'Kesigiň hakyky şekli',
     shapeLabel: (kind, area) => `Kesigiň hakyky şekli: ${kind}. ${area}`,
   },

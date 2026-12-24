@@ -331,6 +331,9 @@ export interface Messages {
     /** Why the cone's curve is what it is: θ against γ. */
     rule: { level: string; less: (theta: string, gamma: string) => string; equal: (gamma: string) => string; more: (theta: string, gamma: string) => string };
     sideLabel: (solid: string) => string;
+    sideCaption: string;
+    /** Names the layer that turns the 3D picture. */
+    turnLabel: string;
     shapeCaption: string;
     shapeLabel: (kind: string, area: string) => string;
   };

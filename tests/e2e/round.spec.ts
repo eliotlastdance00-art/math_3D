@@ -84,3 +84,37 @@ test('a plane at the top of a lowered solid is moved down with it', async ({ pag
   await sizeField(page, 'h').fill('5');
   await expect(height(page)).toHaveValue('5');
 });
+
+const scene = (page: Page) => page.locator('svg.round-scene');
+const cutPoints = (page: Page) => scene(page).locator('polygon.cut').first().getAttribute('points');
+
+test('the solid is drawn in 3D, and the side view sits beside the true shape', async ({ page }) => {
+  expect(await scene(page).locator('polygon.kept').count()).toBeGreaterThanOrEqual(20);
+  await expect(scene(page).locator('polygon.cut')).toHaveCount(1);
+  await expect(page.locator('main svg.round-side')).toBeVisible();
+  await expect(page.locator('main figure').filter({ has: side(page) })).toContainText('Gapdaldan görnüş');
+});
+
+test('the arrow keys and a drag turn the solid', async ({ page }) => {
+  const before = await cutPoints(page);
+  const turner = page.getByRole('group', { name: 'Jisimi aýlamak: süýre ýa-da ok düwmelerini ulan' });
+  await turner.focus();
+  await page.keyboard.press('ArrowRight');
+  const turned = await cutPoints(page);
+  expect(turned).not.toBe(before);
+  const box = await turner.boundingBox();
+  if (!box) throw new Error('the picture is not on the page');
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width / 2 + 100, box.y + box.height / 2, { steps: 5 });
+  await page.mouse.up();
+  expect(await cutPoints(page)).not.toBe(turned);
+});
+
+test('a plane that only touches the solid shows no cut, but still shows the plane', async ({ page }) => {
+  await solid(page, 'Silindr').click();
+  await tilt(page).fill('90');
+  await page.getByRole('slider', { name: 'Tekizligiň okdan uzaklygy' }).fill('4');
+  await expect(scene(page).locator('polygon.cut')).toHaveCount(0);
+  await expect(scene(page).locator('polygon.pane')).toHaveCount(1);
+});
