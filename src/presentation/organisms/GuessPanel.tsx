@@ -4,11 +4,11 @@ import { useI18n } from '../../i18n/I18nProvider';
 import type { Step } from '../../application/solution/step';
 import { Solution } from '../molecules/Solution';
 import { ChoiceButtons } from '../molecules/ChoiceButtons';
-import type { Tool } from '../navigation/tools';
+import type { TutorRequest } from '../../../worker/src/request';
 import { Tutor } from './Tutor';
 
 interface Props {
-  tool: Tool;
+  tool: TutorRequest['tool'];
   /** The task on show: a new one brings the question back. */
   task: object;
   question: string;

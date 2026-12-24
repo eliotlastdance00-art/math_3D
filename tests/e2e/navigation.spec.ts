@@ -10,7 +10,7 @@ test('opens the start page first, a tool from its list, and Back returns', async
   await page.goto('/');
   await expect(h1(page)).toHaveText('Matematikany gör: ilki çakla, soň barla');
   await expect(page).toHaveTitle('Math 3D: Matematikany gör: ilki çakla, soň barla');
-  await expect(page.locator('.tool-entry')).toHaveCount(5);
+  await expect(page.locator('.tool-entry')).toHaveCount(6);
   await page.locator('main').getByRole('link', { name: 'Matrisa' }).click();
   await expect(page).toHaveURL(/#matrisa$/);
   await expect(h1(page)).toHaveText('Matrisa giňişligi nähili üýtgedýär');
@@ -93,9 +93,9 @@ test('the start page and the tools carry the same header', async ({ page }) => {
 
 test('names the tools in the reader’s language, without repeating 3D', async ({ page }) => {
   const names = {
-    RU: ['Сечения', 'Матрицы', 'Функции', 'Последовательности', 'Вероятность'],
-    EN: ['Cross-sections', 'Matrices', 'Functions', 'Sequences', 'Probability'],
-    TK: ['Kesik', 'Matrisa', 'Funksiýa', 'Yzygiderlik', 'Ähtimallyk'],
+    RU: ['Сечения', 'Матрицы', 'Функции', 'Последовательности', 'Вероятность', 'Тела вращения'],
+    EN: ['Cross-sections', 'Matrices', 'Functions', 'Sequences', 'Probability', 'Solids of revolution'],
+    TK: ['Kesik', 'Matrisa', 'Funksiýa', 'Yzygiderlik', 'Ähtimallyk', 'Aýlanma'],
   };
   const headings = { RU: 'Как матрица меняет пространство', EN: 'How a matrix changes space', TK: 'Matrisa giňişligi nähili üýtgedýär' };
   await page.goto('/#matrisa');
@@ -118,14 +118,29 @@ for (const width of [360, 800, 1000, 1200, 1280, 1500, 1920]) {
       const overlaps = await page.evaluate(() => {
         const boxes = (selector: string) => [...document.querySelectorAll(selector)].map((element) => element.getBoundingClientRect());
         const buttons = boxes('.site-header .languages button');
-        return boxes('.site-header .tools a').filter((a) =>
-          buttons.some((b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom),
-        ).length;
+        const links = boxes('.site-header .tools a');
+        const meet = (a: DOMRect, b: DOMRect) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+        const intoLanguages = links.filter((a) => buttons.some((b) => meet(a, b))).length;
+        const intoEachOther = links.filter((a, i) => links.some((b, j) => i !== j && meet(a, b))).length;
+        // On a phone the menu scrolls sideways, so links past the edge are expected.
+        return intoLanguages + intoEachOther;
       });
       expect(overlaps, code).toBe(0);
     }
   });
 }
+
+test('the sixth tool opens from the start page and from the menu', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('main').getByRole('link', { name: 'Aýlanma' }).click();
+  await expect(page).toHaveURL(/#aylanma$/);
+  await expect(h1(page)).toHaveText('Konusy, silindri ýa-da şary tekizlik bilen kesseň, nähili egri çykýar?');
+  await expect(page).toHaveTitle('Aýlanma jisimler: tekizlik bilen kesik — Math 3D');
+  await page.goto('/#kesik');
+  await menu(page).getByRole('link', { name: 'Aýlanma' }).click();
+  await expect(page).toHaveURL(/#aylanma$/);
+  await expect(menu(page).getByRole('link', { name: 'Aýlanma' })).toHaveAttribute('aria-current', 'page');
+});
 
 test('Back leaves the keyboard focus alone when it was not on the menu', async ({ page }) => {
   await page.goto('/#kesik');

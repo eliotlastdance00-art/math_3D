@@ -49,7 +49,7 @@ describe('saved language', () => {
 describe('messages', () => {
   it.each(LANGUAGES)('%s has no empty text', (language) => {
     const m = messages[language];
-    const { solids, polygons, pointLabel, pointPlace, yes, no, now, why, shapeLabel, area, wrongGuess, sizeNames, sheet, matrix, surface, sequence, chance, tools, solution, theory, home, share, tutor, ...texts } = m;
+    const { solids, polygons, pointLabel, pointPlace, yes, no, now, why, shapeLabel, area, wrongGuess, sizeNames, sheet, matrix, surface, sequence, chance, round, tools, solution, theory, home, share, tutor, ...texts } = m;
     const all = {
       ...texts,
       ...solids,
@@ -132,6 +132,15 @@ describe('messages', () => {
       pointOn: sheet.pointOn('P', 'C', 'D', '2,5'),
       sheetResult: sheet.result('XYZ'),
       wrong: wrongGuess('XYZ'),
+      ...Object.fromEntries(Object.entries(round).filter(([, text]) => typeof text === 'string').map(([key, text]) => [`round.${key}`, text])),
+      ...round.solids,
+      ...round.sizeNames,
+      ...Object.fromEntries(Object.entries(round.kinds).map(([key, text]) => [`roundKind.${key}`, text])),
+      ...Object.fromEntries(Object.entries(round.readout).map(([key, text]) => [`roundReadout.${key}`, text])),
+      roundNumbers: round.degrees('30') + round.snapped('63,4') + round.length('3') + round.axes('≈ 3,1', '≈ 2,6') + round.radius('= 4'),
+      roundArea: round.area('18π', '56,5') + round.area(null, '25,8'),
+      roundRule: round.rule.level + round.rule.less('30', '63,4') + round.rule.equal('63,4') + round.rule.more('80', '63,4'),
+      roundLabels: round.sideLabel('Konus') + round.shapeLabel('ellips', 'S ≈ 25,8'),
       ...Object.fromEntries(polygons.entries()),
       point: pointLabel('P'),
       place: pointPlace('A', 'B', '2,5'),

@@ -19,6 +19,7 @@ describe('tools', () => {
   it('reads the tool from the address', () => {
     expect(toolFromHash('#kesik')).toBe('kesik');
     expect(toolFromHash('#matrisa')).toBe('matrisa');
+    expect(toolFromHash('#aylanma')).toBe('aylanma');
     for (const hash of ['', '#', '#abc', '#KESIK', 'matrisa', '#matrisa/1']) {
       expect(toolFromHash(hash), hash).toBeNull();
     }

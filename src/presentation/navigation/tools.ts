@@ -1,4 +1,4 @@
-export const TOOLS = ['kesik', 'matrisa', 'funksiya', 'yzygiderlik', 'ahtimallyk'] as const;
+export const TOOLS = ['kesik', 'matrisa', 'funksiya', 'yzygiderlik', 'ahtimallyk', 'aylanma'] as const;
 export type Tool = (typeof TOOLS)[number];
 /** A tool, or the start page that leads to them. */
 export type Page = Tool | 'home';

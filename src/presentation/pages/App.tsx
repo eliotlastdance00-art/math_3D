@@ -6,11 +6,12 @@ import { ChancePage } from './ChancePage';
 import { CutPage } from './CutPage';
 import { HomePage } from './HomePage';
 import { MatrixPage } from './MatrixPage';
+import { RoundPage } from './RoundPage';
 import { SequencePage } from './SequencePage';
 import { SurfacePage } from './SurfacePage';
 
 /**
- * All five tools come in one file. Measured 2026-12-23 (slow 4G, phone CPU 4× slower, 5 runs):
+ * All six tools come in one file. Measured 2026-12-23 (slow 4G, phone CPU 4× slower, 5 runs):
  * a file per tool made the start page 0.2 s faster but each tool page 0.13–0.17 s slower, even with
  * the tool's file fetched early, and students mostly arrive on a tool page from a teacher's link.
  */
@@ -21,6 +22,7 @@ const PAGES: Record<PageName, ComponentType> = {
   funksiya: SurfacePage,
   yzygiderlik: SequencePage,
   ahtimallyk: ChancePage,
+  aylanma: RoundPage,
 };
 
 export function App() {
@@ -33,6 +35,7 @@ export function App() {
     funksiya: m.surface.pageTitle,
     yzygiderlik: m.sequence.pageTitle,
     ahtimallyk: m.chance.pageTitle,
+    aylanma: m.round.pageTitle,
   };
   const title = page === 'home' ? `Math 3D: ${titles.home}` : `${titles[page]} — Math 3D`;
   // What search results show under the title: the same words the start page uses for each page.

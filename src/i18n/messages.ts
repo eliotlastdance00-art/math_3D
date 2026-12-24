@@ -7,6 +7,7 @@ import type { Monotony } from '../domain/sequence';
 import type { Shape, Sign } from '../application/surfaceTask';
 import type { PresetName } from '../application/presets';
 import type { SizeMeaning } from '../application/sizes';
+import type { RoundKind, SectionKind } from '../domain/roundSolids';
 import type { SolidKind, SolidSpec } from '../domain/solids';
 import type { Language } from './language';
 import { en } from './locales/en';
@@ -51,7 +52,7 @@ export interface Messages {
   /** Names the menu of tools for screen readers. */
   toolGroup: string;
   /** Menu names: the school term in the reader's language. The brand already says 3D. */
-  tools: { kesik: string; matrisa: string; funksiya: string; yzygiderlik: string; ahtimallyk: string };
+  tools: { kesik: string; matrisa: string; funksiya: string; yzygiderlik: string; ahtimallyk: string; aylanma: string };
   matrix: {
     pageTitle: string;
     heading: string;
@@ -300,6 +301,38 @@ export interface Messages {
     problems: { failed: string; offline: string; limit: string };
     you: string;
     ai: string;
+  };
+  /** Round solids cut by a plane. */
+  round: {
+    pageTitle: string;
+    heading: string;
+    intro: string;
+    solidGroup: string;
+    solids: Record<RoundKind, string>;
+    sizeGroup: string;
+    sizeNames: { radius: string; height: string };
+    tilt: string;
+    planeHeight: string;
+    axisDistance: string;
+    centreDistance: string;
+    degrees: (value: string) => string;
+    /** The tilt slider when it stands for γ itself. */
+    snapped: (value: string) => string;
+    length: (value: string) => string;
+    /** Short names, for the picture's label. */
+    kinds: Record<SectionKind, string>;
+    /** What the section is, as a sentence. */
+    readout: Record<SectionKind, string>;
+    /** `a` and `b` carry their sign: "≈ 3,1" or "= 4". */
+    axes: (a: string, b: string) => string;
+    radius: (r: string) => string;
+    /** `exact` is a multiple of π such as "18π", when there is one. */
+    area: (exact: string | null, value: string) => string;
+    /** Why the cone's curve is what it is: θ against γ. */
+    rule: { level: string; less: (theta: string, gamma: string) => string; equal: (gamma: string) => string; more: (theta: string, gamma: string) => string };
+    sideLabel: (solid: string) => string;
+    shapeCaption: string;
+    shapeLabel: (kind: string, area: string) => string;
   };
   /** A link to the task on show, for a teacher to send. */
   share: {

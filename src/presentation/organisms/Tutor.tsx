@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import type { Step } from '../../application/solution/step';
 import { useI18n } from '../../i18n/I18nProvider';
-import type { Tool } from '../navigation/tools';
+import type { TutorRequest } from '../../../worker/src/request';
 import { stepText } from '../text/stepText';
 import { askTutor, LIMITS, TUTOR_URL, type TutorReply, type TutorTurn } from '../tutor/askTutor';
 
 interface Props {
-  tool: Tool;
+  /** Only the tools the tutor's server knows; Aýlanma joins it with its own step (design § 8, step 4). */
+  tool: TutorRequest['tool'];
   /** The task in words, as on the page: a new one starts a new talk. */
   task: string;
   answer: string;

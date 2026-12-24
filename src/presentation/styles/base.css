@@ -856,6 +856,12 @@ a.brand {
 .tool-picture .pip {
   fill: var(--ink);
 }
+.tool-picture .cut-curve {
+  fill: var(--cut);
+  fill-opacity: 0.35;
+  stroke: var(--cut);
+  stroke-width: 2;
+}
 .tool-picture .band {
   fill: var(--solid-high);
   opacity: 0.3;

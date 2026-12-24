@@ -43,6 +43,12 @@ export function ToolPicture({ tool }: { tool: Tool }) {
           ))}
         </>
       )}
+      {tool === 'aylanma' && (
+        <>
+          <polygon className="after" points="32,6 54,56 10,56" />
+          <ellipse className="cut-curve" cx="31" cy="40" rx="15" ry="5" transform="rotate(-24 31 40)" />
+        </>
+      )}
       {tool === 'ahtimallyk' && (
         <>
           {DIE(5, 14, [[6, 6], [12, 12], [18, 18]])}

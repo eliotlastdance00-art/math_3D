@@ -6,7 +6,7 @@ import { loadTool, TOOLS, type Tool } from '../navigation/tools';
 import { SiteHeader } from '../organisms/SiteHeader';
 import { HEXAGON } from '../scene/cubePicture';
 
-/** The start page: one surprising cut to begin with, and the five tools, each with what it does. */
+/** The start page: one surprising cut to begin with, and the six tools, each with what it does. */
 export function HomePage() {
   const { m } = useI18n();
   const h = m.home;
@@ -17,6 +17,7 @@ export function HomePage() {
     funksiya: m.surface.heading,
     yzygiderlik: m.sequence.heading,
     ahtimallyk: m.chance.heading,
+    aylanma: m.round.heading,
   };
 
   return (

@@ -221,7 +221,7 @@ for (const width of [360, 720, 1280]) {
 test('each page has a short description for search, in the language chosen', async ({ page }) => {
   const description = page.locator('meta[name="description"]');
   await page.goto('/');
-  await expect(description).toHaveAttribute('content', /^Bäş gural/);
+  await expect(description).toHaveAttribute('content', /^Alty gural/);
   await page.goto('/#ahtimallyk');
   await expect(description).toHaveAttribute('content', /^Oýun kublaryny/);
   await page.getByRole('button', { name: /^EN,/ }).click();
