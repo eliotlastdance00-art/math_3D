@@ -78,11 +78,18 @@ test('when the day\'s free allocation is used up, the page says when the tutor i
 
 test('every tool has the tutor, Kesik with the solid and its three points', async ({ page }) => {
   const sent = await fakeTutor(page);
-  for (const tool of ['kesik', 'matrisa', 'funksiya', 'yzygiderlik', 'ahtimallyk']) {
+  for (const tool of ['kesik', 'matrisa', 'funksiya', 'yzygiderlik', 'ahtimallyk', 'aylanma']) {
     await page.goto('about:blank');
     await page.goto(`/#${tool}`);
     await expect(tutor(page)).toHaveCount(1);
   }
+  // Aýlanma tells the tutor the solid and the plane, as the task gives them.
+  const given = (await page.locator('main .panel .given').textContent()) ?? '';
+  await tutor(page).getByText('AI mugallymdan sora').click();
+  await tutor(page).getByRole('button', { name: 'Nireden başlamaly?' }).click();
+  await expect(tutor(page).locator('.turn-tutor')).toHaveCount(1);
+  expect(sent.at(-1)).toMatchObject({ tool: 'aylanma' });
+  expect(sent.at(-1)!.task).toContain(given);
   await page.goto('about:blank');
   await page.goto('/#kesik');
   await tutor(page).getByText('AI mugallymdan sora').click();

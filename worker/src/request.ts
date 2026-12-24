@@ -1,7 +1,7 @@
 /** What the site sends the tutor: the task as the student sees it, its solution, and the talk so far. */
 export const LANGUAGES = ['tk', 'ru', 'en'] as const;
 export type Language = (typeof LANGUAGES)[number];
-export const TOOLS = ['kesik', 'matrisa', 'funksiya', 'yzygiderlik', 'ahtimallyk'] as const;
+export const TOOLS = ['kesik', 'matrisa', 'funksiya', 'yzygiderlik', 'ahtimallyk', 'aylanma'] as const;
 export type Tool = (typeof TOOLS)[number];
 
 export interface TutorTurn {

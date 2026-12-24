@@ -30,6 +30,12 @@ describe('the request', () => {
     expect(readRequest({ ...TASK, guess: '×5', turns: [...TASK.turns, { role: 'tutor', text: 'det A tap.' }, { role: 'student', text: '6?' }] })).not.toBeNull();
   });
 
+  it('is read for Aýlanma, the solids of revolution, and its rules name the topic', () => {
+    const round = { ...TASK, tool: 'aylanma', task: 'Kesigiň radiusy näçe?\nŞar: R = 5 sm. Tekizlik merkezden d = 3 sm uzaklykda geçýär.', answer: '4 sm' };
+    expect(readRequest(round)).toEqual(round);
+    expect(systemPrompt(round as TutorRequest)).toContain('solids of revolution');
+  });
+
   it('is refused when anything is missing, too long, or the student did not speak last', () => {
     const bad: unknown[] = [
       null,

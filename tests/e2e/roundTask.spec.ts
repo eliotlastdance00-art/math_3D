@@ -41,10 +41,9 @@ test('a guess opens the cut, the verdict and the worked solution', async ({ page
   await expect(cut(page)).toHaveCount(1);
   await expect(page.locator('.round-result .readout')).toBeVisible();
   await expect(chord(page)).toHaveCount(1);
-  await page.getByText('Çözülişi').click();
+  await page.getByText('Çözülişi', { exact: true }).click();
   await expect(panel(page).locator('.solution li').first()).toBeVisible();
-  // There is no AI tutor for Aýlanma yet.
-  await expect(panel(page).locator('.tutor')).toHaveCount(0);
+  await expect(panel(page).locator('.tutor')).toHaveCount(1);
 });
 
 /** The answer worked out from the words of the task alone, as the choice reads. */

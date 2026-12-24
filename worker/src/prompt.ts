@@ -12,6 +12,7 @@ const TOPICS: Record<Tool, string> = {
   funksiya: 'functions of two variables: surfaces, level curves, partial derivatives, tangent planes',
   yzygiderlik: 'limits of sequences, the ε-neighbourhood and n₀, monotone sequences',
   ahtimallyk: 'classical probability with dice and coins: outcomes, events, P(A)',
+  aylanma: "plane sections of solids of revolution (cylinder, cone, sphere): the conic sections, the plane's tilt θ against the cone's γ, the radius and area of a section",
 };
 
 /**

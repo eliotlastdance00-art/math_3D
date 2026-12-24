@@ -41,6 +41,7 @@ export function RoundTaskPanel({ task, ...rest }: Props) {
   return (
     <GuessPanel
       {...rest}
+      tool="aylanma"
       given={given}
       task={task}
       question={t.task.ask[question]}
