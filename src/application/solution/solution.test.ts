@@ -3,12 +3,15 @@ import { cut } from '../../domain/section';
 import { buildSolid } from '../../domain/solids';
 import { newChanceTask, FIRST_TASK } from '../chanceTask';
 import { newMatrixTask, type MatrixTask } from '../matrixTask';
+import { newRoundTask, type RoundTask } from '../roundTask';
+import { seeded as seededTask } from '../seed';
 import { newSequenceTask } from '../sequenceTask';
 import { DEFAULT_SPECS, KINDS } from '../solids';
 import { newSurfaceTask, type SurfaceTask } from '../surfaceTask';
 import { newTask } from '../task';
 import { chanceSolution } from './chanceSolution';
 import { matrixSolution } from './matrixSolution';
+import { roundSolution } from './roundSolution';
 import { sectionSolution } from './sectionSolution';
 import { sequenceSolution } from './sequenceSolution';
 import { num, type Step } from './step';
@@ -126,6 +129,65 @@ describe('Kesik', () => {
         const parts = steps.find(({ name }) => name === 'heron')!.math.slice(1).map((line) => Number(/S [=≈] ([\d.]+)$/.exec(line)?.[1]));
         expect(parts).toHaveLength(sides.length - 2);
         expect(Math.abs(parts.reduce((sum, part) => sum + part, 0) - area)).toBeLessThan(0.03);
+      }
+    }
+  });
+});
+
+describe('Aýlanma', () => {
+  const task = (question: RoundTask['question'], solid: RoundTask['solid'], tilt: number, at: number): RoundTask => ({ question, solid, plane: { tilt, at }, options: [], correct: 0 });
+  const names = (steps: readonly Step[]) => steps.map(({ name }) => name);
+
+  it('compares θ with γ = arctg(h/r) for the cone', () => {
+    const steps = roundSolution(task('coneCurve', { kind: 'cone', r: 4, h: 8 }, 30, 3));
+    expect(names(steps)).toEqual(['roundGamma', 'roundCompare']);
+    expect(lineOf(steps, 'roundGamma')).toContain('63.4');
+    expect(last(steps)).toBe('θ = 30° < γ ≈ 63.4°');
+    expect(last(roundSolution(task('coneCurve', { kind: 'cone', r: 5, h: 5 }, 45, 2)))).toBe('θ = γ = 45°');
+    expect(names(roundSolution(task('coneCurve', { kind: 'cone', r: 4, h: 8 }, 0, 3)))).toEqual(['roundLevel']);
+  });
+
+  it('finds the radius of the sphere’s cut by Pythagoras', () => {
+    const steps = roundSolution(task('sphereRadius', { kind: 'sphere', R: 13 }, 0, 8));
+    expect(names(steps)).toEqual(['roundRight', 'roundRoot']);
+    expect(lineOf(steps, 'roundRight')).toBe('r² = R² − d² = 13² − (−5)² = 169 − 25 = 144');
+    expect(last(steps)).toBe('r = √144 = 12');
+  });
+
+  it('takes the area of a circle or of a whole ellipse', () => {
+    const sphere = roundSolution(task('sectionArea', { kind: 'sphere', R: 13 }, 0, 18));
+    expect(names(sphere)).toEqual(['roundRight', 'roundCircleArea']);
+    expect(last(sphere)).toBe('S = πr² = 144π');
+    const cylinder = roundSolution(task('sectionArea', { kind: 'cylinder', r: 3, h: 12 }, 60, 6));
+    expect(names(cylinder)).toEqual(['roundAxes', 'roundEllipseArea']);
+    expect(lineOf(cylinder, 'roundAxes')).toBe('b = r = 3\na = r/cos θ = 3/cos 60° = 3/0.5 = 6');
+    expect(last(cylinder)).toBe('S = πab = π·6·3 = 18π');
+  });
+
+  it('checks the ends of the cylinder’s ellipse against both bases', () => {
+    const part = roundSolution(task('cylinderShape', { kind: 'cylinder', r: 4, h: 6 }, 60, 3));
+    expect(names(part)).toEqual(['roundReach']);
+    expect(part[0]?.math).toEqual(['r·tg θ = 4·tg 60° ≈ 6.9', '3 − 6.9 ≈ −3.9 < 0', '3 + 6.9 ≈ 9.9 > 6']);
+    const whole = roundSolution(task('cylinderShape', { kind: 'cylinder', r: 2, h: 8 }, 45, 4));
+    expect(whole[0]?.math).toEqual(['r·tg θ = 2·tg 45° = 2', '4 − 2 = 2 ≥ 0', '4 + 2 = 6 ≤ 8']);
+    expect(names(roundSolution(task('cylinderShape', { kind: 'cylinder', r: 3, h: 8 }, 90, 1.5)))).toEqual(['roundUpright']);
+    expect(names(roundSolution(task('cylinderShape', { kind: 'cylinder', r: 3, h: 8 }, 0, 2)))).toEqual(['roundLevel']);
+  });
+
+  it('ends with the answer of the task', () => {
+    for (let i = 0; i < ROUNDS; i++) {
+      const made = newRoundTask(seededTask(i));
+      const answer = made.options[made.correct]!;
+      const end = last(roundSolution(made));
+      if (answer.kind === 'length') expect(end).toMatch(new RegExp(`= ${answer.value}$`));
+      if (answer.kind === 'area') expect(end).toMatch(new RegExp(`= ${answer.value}π$`));
+      // A rounded end that would land on 0 or h is written with two decimals, so no line contradicts its sign.
+      if (made.question === 'cylinderShape' && made.plane.tilt % 90 !== 0) {
+        for (const line of roundSolution(made)[0]!.math.slice(1)) {
+          const [, value, sign, bound] = /([−\d.]+) ([<>≤≥]) ([\d.]+)$/.exec(line)!;
+          const x = Number(value!.replace('−', '-'));
+          expect(sign === '<' ? x < Number(bound) : sign === '>' ? x > Number(bound) : sign === '≤' ? x <= Number(bound) : x >= Number(bound), line).toBe(true);
+        }
       }
     }
   });

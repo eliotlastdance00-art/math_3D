@@ -1,5 +1,5 @@
 import type { Step } from '../../application/solution/step';
-import { withDecimalMark } from '../../i18n/format';
+import { workingLine } from '../../i18n/format';
 import { useI18n } from '../../i18n/I18nProvider';
 
 interface Props {
@@ -20,7 +20,7 @@ export function Solution({ steps, onToggle }: Props) {
             {m.solution.steps[name]}
             {math.map((line, j) => (
               <span key={j} className="working">
-                {withDecimalMark(line, language)
+                {workingLine(line, language)
                   .split('  ')
                   .map((part, k) => (
                     <span key={k}>{part} </span>

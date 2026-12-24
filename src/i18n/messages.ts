@@ -7,6 +7,7 @@ import type { Monotony } from '../domain/sequence';
 import type { Shape, Sign } from '../application/surfaceTask';
 import type { PresetName } from '../application/presets';
 import type { SizeMeaning } from '../application/sizes';
+import type { RoundQuestion, Shape as RoundShape } from '../application/roundTask';
 import type { RoundKind, SectionKind } from '../domain/roundSolids';
 import type { SolidKind, SolidSpec } from '../domain/solids';
 import type { Language } from './language';
@@ -336,6 +337,23 @@ export interface Messages {
     turnLabel: string;
     shapeCaption: string;
     shapeLabel: (kind: string, area: string) => string;
+    /** Task mode. The curves and shapes are named by `kinds`, lengths by `length`, the cone's reason by `rule`. */
+    task: {
+      solid: { cone: (r: string, h: string) => string; cylinder: (r: string, h: string) => string; sphere: (R: string) => string };
+      plane: {
+        level: (at: string) => string;
+        tilted: (theta: string, at: string) => string;
+        /** An upright plane, by its distance from the axis. */
+        upright: (distance: string) => string;
+        /** A sphere's plane, by its distance from the centre. */
+        centre: (distance: string) => string;
+      };
+      ask: Record<RoundQuestion, string>;
+      how: string;
+      /** value·π cm², or value cm² when withPi is false. */
+      area: (value: string, withPi: boolean) => string;
+      why: { sphere: string; sphereArea: string; ellipseArea: string; shape: Record<RoundShape, string> };
+    };
   };
   /** A link to the task on show, for a teacher to send. */
   share: {

@@ -10,7 +10,9 @@ export type StepName =
   | 'divideTop' | 'vanish' | 'topGrows' | 'bernoulli' | 'shrinks' | 'grows' | 'squeeze' | 'evenOdd' | 'twoLimits' | 'addTail'
   | 'distance' | 'solveInequality' | 'atEdge' | 'nextTerm' | 'subtract' | 'differenceSign' | 'whereSign' | 'firstTerms' | 'upAndDown'
   // Ähtimallyk
-  | 'allOutcomes' | 'waysToSum' | 'opposite' | 'sameValue' | 'evenValues' | 'coinPlaces' | 'divide' | 'compare';
+  | 'allOutcomes' | 'waysToSum' | 'opposite' | 'sameValue' | 'evenValues' | 'coinPlaces' | 'divide' | 'compare'
+  // Aýlanma
+  | 'roundGamma' | 'roundCompare' | 'roundRight' | 'roundRoot' | 'roundCircleArea' | 'roundAxes' | 'roundEllipseArea' | 'roundReach' | 'roundLevel' | 'roundUpright';
 
 /** One step of a worked solution: what is done, and the working as it is written on the board. */
 export interface Step {

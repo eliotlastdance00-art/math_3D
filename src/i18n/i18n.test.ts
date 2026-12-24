@@ -141,6 +141,14 @@ describe('messages', () => {
       roundArea: round.area('18π', '56,5') + round.area(null, '25,8'),
       roundRule: round.rule.level + round.rule.less('30', '63,4') + round.rule.equal('63,4') + round.rule.more('80', '63,4'),
       roundLabels: round.sideLabel('Konus') + round.shapeLabel('ellips', 'S ≈ 25,8'),
+      ...Object.fromEntries(Object.entries(round.task.ask).map(([key, text]) => [`roundAsk.${key}`, text])),
+      ...Object.fromEntries(Object.entries(round.task.why.shape).map(([key, text]) => [`roundWhyShape.${key}`, text])),
+      roundHow: round.task.how,
+      roundWhy: round.task.why.sphere + round.task.why.sphereArea + round.task.why.ellipseArea,
+      roundGiven:
+        round.task.solid.cone('4', '8') + round.task.solid.cylinder('3', '12') + round.task.solid.sphere('13') +
+        round.task.plane.level('3') + round.task.plane.tilted('30', '3') + round.task.plane.upright('1,5') + round.task.plane.centre('5'),
+      roundTaskArea: round.task.area('18', true) + round.task.area('18', false),
       ...Object.fromEntries(polygons.entries()),
       point: pointLabel('P'),
       place: pointPlace('A', 'B', '2,5'),
